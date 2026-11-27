@@ -27,6 +27,16 @@ button{font:inherit;font-weight:700;padding:.5em 1.1em;border:2px solid var(--ln
 .av::before{left:12px}.av::after{right:12px}
 .hat{position:absolute;top:-24px;left:0;right:0;text-align:center;font-size:30px;line-height:1}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;width:min(1100px,94vw)}
+/* Menü proportional: --u = 1px bei 915x412, größer am PC/Fernseher (nie kleiner als 1px) */
+#menu{--u:max(1px,min(100vh/412,100vw/915));font-size:calc(16*var(--u))}
+#menu h2{font-size:calc(26*var(--u))}
+#menu .tiles{gap:calc(14*var(--u));width:min(94vw,calc(1100*var(--u)))}
+#menu .tile{border-width:calc(3*var(--u));border-radius:calc(18*var(--u));padding:calc(14*var(--u));gap:calc(2*var(--u))}
+#menu .tile span{font-size:calc(30*var(--u))}
+#menu .tile b{font-size:calc(14*var(--u))}
+#menu>button{border-width:calc(2*var(--u));border-radius:calc(12*var(--u))}
+#menu #board{gap:calc(10*var(--u)) calc(22*var(--u))}
+#menu .bp{gap:calc(8*var(--u))}#menu .bp i{width:calc(16*var(--u));height:calc(16*var(--u))}#menu .bp canvas.pv{width:calc(30*var(--u));height:calc(38*var(--u))}
 .rows{width:min(640px,90vw);display:flex;flex-direction:column;gap:12px;font-size:1.35em}
 .rw{display:flex;justify-content:space-between;align-items:center;border:3px solid var(--ln);border-radius:14px;padding:14px 22px;background:#ffffff0d;cursor:pointer}
 .vb{display:inline-block;width:170px;height:14px;border-radius:7px;background:#ffffff26;vertical-align:middle;margin:0 12px;overflow:hidden}.vb u{display:block;height:100%;background:var(--gold)}
@@ -212,7 +222,7 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-11-27d';
+var VER='v2026-11-27e';
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Es geht gleich weiter…',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boSel:'◀ ▶ wählen · {A} bestätigen · {B} ändern',boHold:'🛡 {A} halten!',
  mute:'Ton an/aus (M)',fs:'Vollbild an/aus',err:'Fehler: ',line:'Zeile ',rot:'📱 ↻<br>Bitte quer drehen',
  credits:'Ein Spiel von Arox Games · Entwickelt von Aram Simon<br><b>Arcade Party</b> '+VER+' · Musik und Soundeffekte: im Spiel erzeugt<br>Schriften: Bungee, Rajdhani (Google Fonts) · QR-Code: qrcodejs (davidshimjs) · Handy-Verbindung: PeerJS (peerjs.com)'};
