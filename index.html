@@ -251,7 +251,7 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-11-28e';
+var VER='v2026-11-28f';
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Es geht gleich weiter…',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boSel:'◀ ▶ wählen · {A} bestätigen · {B} ändern',boHold:'🛡 {A} halten!',
  mute:'Ton an/aus (M)',fs:'Vollbild an/aus',err:'Fehler: ',line:'Zeile ',rot:'📱 ↻<br>Bitte quer drehen',
  credits:'Ein Spiel von Arox Games · Entwickelt von Aram Simon<br><b>Arcade Party</b> '+VER+' · Musik (Pixabay): „That Game Arcade“ von moodmode, „Retro Arcade Game Music“ von mondamusic, „Chiptune Medium Boss“ von nickpanek · Soundeffekte: im Spiel erzeugt<br>Schriften: Bungee, Rajdhani (Google Fonts) · QR-Code: qrcodejs (davidshimjs) · Handy-Verbindung: PeerJS (peerjs.com)'};
@@ -601,7 +601,7 @@ function startFlood(){const w=$('fl').contentWindow;let l=list();if(!l.length)re
  if(typeof w.startGame!=='function'||!w.PA){msg(TX_UI.flNoSrv);return}
  try{const sl=l.map(p=>({i:p.slot,co:p.co,tm:TMON?(p.tm||0):0,pad:p.id.startsWith('bot')?'bot':p.id.startsWith('gp')?+p.id.slice(2):p.id==='kb'?(TOUCHDEV?'ph:kb':null):'ph:'+p.id,ch:p.ch,hat:p.hat}));
   l.forEach(p=>{if(!fixed(p.id)||(p.id==='kb'&&TOUCHDEV))w.phoneIn(p.id,0)});try{w.initAudio()}catch(e){}
-  try{const r=REC[recKey(0)];w.PA.configure({rain:!!gset[0].rain,diff:gset[0].diff,best:r?(r.v|0):0,sfx:cfgG.sfx/100,mus:cfgG.mus/100*gvol(0)})}catch(e){}
+  try{const r=REC[recKey(0)];w.PA.configure({rain:!!gset[0].rain,diff:gset[0].diff,best:r?(r.v|0):0,sfx:cfgG.sfx/100,mus:SONG.bad.g?cfgG.mus/100*gvol(0):0})}catch(e){}
   w.startGame(sl)}catch(e){msg(TX_UI.flErrA+e.message+TX_UI.flErrB);return}
  fg={done:0,key:recKey(0)};show('flood');w.focus()}
 function floodRestart(){if(st!=='flood'||!fg)return;try{$('fl').contentWindow.PA.toMenu()}catch(e){}fg=null;startFlood()}
@@ -693,11 +693,11 @@ function audHook(w){try{const A=w.AudioContext||w.webkitAudioContext;if(!A||A.__
  H.prototype=A.prototype;H.__ap=1;w.AudioContext=H;if(w.webkitAudioContext)w.webkitAudioContext=H}catch(_){}}
 function audSync(){const off=audOff();for(const c of AUDC){if(c.state==='closed')continue;try{(off?c.suspend():c.__res()).catch(()=>{})}catch(_){}}}
 audHook(window);
-// Musik-Dateien (Pixabay, siehe TX.credits): m = Lobby/Menüs, g = alle Spiele, b = Boss-Rush. Flood hat eigene Musik. Spiele melden per songW() jedes Bild, dass ihre Musik laufen soll (sonst Pause/Ende = still); fehlt die Datei (offline), läuft die erzeugte Musik weiter.
+// Musik-Dateien (Pixabay, siehe TX.credits): m = Lobby/Menüs, g = alle Spiele, b = Boss-Rush. Flood: eigene Musik per configure(mus:0) aus, stattdessen g solange nicht pausiert. Spiele melden per songW() jedes Bild, dass ihre Musik laufen soll (sonst Pause/Ende = still); fehlt die Datei (offline), läuft die erzeugte Musik weiter.
 const SONGS={m:'moodmode-that-game-arcade-236111.mp3?v=1',g:'mondamusic-retro-arcade-game-music-512837.mp3?v=1',b:'nickpanek-chiptune-medium-boss-218095.mp3?v=1'},SONGV={m:.5,g:.45,b:.5},SONG={el:{},bad:{},w:null,wt:0,last:null,pend:0};
 function songEl(k){let a=SONG.el[k];if(!a){a=SONG.el[k]=new Audio();a.loop=true;a.preload='auto';a.addEventListener('error',()=>{SONG.bad[k]=1});a.src=SONGS[k]}return a}
 function songW(k){SONG.w=k;SONG.wt=performance.now();return !SONG.bad[k]}
-function songTick(){let k=performance.now()-SONG.wt<500?SONG.w:(GAMEST.includes(st)?null:'m');if(k&&(audOff()||cfgG.mus<=0||SONG.bad[k]))k=null;
+function songTick(){let k=performance.now()-SONG.wt<500?SONG.w:st==='flood'?(apPaused()?null:'g'):(GAMEST.includes(st)?null:'m');if(k&&(audOff()||cfgG.mus<=0||SONG.bad[k]))k=null;
  for(const j in SONG.el)if(j!==k&&!SONG.el[j].paused)SONG.el[j].pause();if(!k)return;
  const a=songEl(k);if(SONG.last!==k){try{a.currentTime=0}catch(_){}SONG.last=k}a.volume=Math.max(0,Math.min(1,SONGV[k]*cfgG.mus/100));
  if(a.paused&&!SONG.pend){SONG.pend=1;const p=a.play();if(p&&p.then)p.then(()=>{SONG.pend=0},()=>{SONG.pend=0});else SONG.pend=0}}
