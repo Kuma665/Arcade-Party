@@ -251,10 +251,10 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-11-28d';
+var VER='v2026-11-28e';
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Es geht gleich weiter…',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boSel:'◀ ▶ wählen · {A} bestätigen · {B} ändern',boHold:'🛡 {A} halten!',
  mute:'Ton an/aus (M)',fs:'Vollbild an/aus',err:'Fehler: ',line:'Zeile ',rot:'📱 ↻<br>Bitte quer drehen',
- credits:'Ein Spiel von Arox Games · Entwickelt von Aram Simon<br><b>Arcade Party</b> '+VER+' · Musik und Soundeffekte: im Spiel erzeugt<br>Schriften: Bungee, Rajdhani (Google Fonts) · QR-Code: qrcodejs (davidshimjs) · Handy-Verbindung: PeerJS (peerjs.com)'};
+ credits:'Ein Spiel von Arox Games · Entwickelt von Aram Simon<br><b>Arcade Party</b> '+VER+' · Musik (Pixabay): „That Game Arcade“ von moodmode, „Retro Arcade Game Music“ von mondamusic, „Chiptune Medium Boss“ von nickpanek · Soundeffekte: im Spiel erzeugt<br>Schriften: Bungee, Rajdhani (Google Fonts) · QR-Code: qrcodejs (davidshimjs) · Handy-Verbindung: PeerJS (peerjs.com)'};
 var TX_UI={menuH:'Was spielen wir?',setH:'⚙️ Einstellungen',pzH:'⏸ Pause',hsH:'🏆 Bestenliste',hsTot:'Gesamtwertung',hsRec:'Rekorde',resH:'Ergebnis',back:'Zurück',toLobby:'← Charakterauswahl',skip:'Überspringen',tourEnd:'Turnier beenden',cdH:'Alle bereit – los geht\'s!',cdNo:'Abbrechen (alle wieder auf „nicht bereit“)',tqGo:'Trotzdem starten',tqNo:'Teams ändern',botAdd:'+ Test-Spieler',botRem:'− Test-Spieler',
  pzGo:'Weiter',pzRs:'Neustart',pzQuit:'Zum Menü',pzDrop:'Ohne ',pzThem:'sie',pzOn:' weiter',setMus:'Musik',setSfx:'Soundeffekte',setTh:'Design',setVib:'Vibration',on:'An',off:'Aus',
  games:[['The Flood','Das Wasser steigt','🌊'],['Bomben-Chaos','Items, Events, Chaos!','💥'],['Sumo-Arena','Runter vom Podest!','🤼'],['Hindernisrennen','Wer ist zuerst im Ziel?','🏁','Hindernis&shy;rennen'],['Boss-Rush','Alle gegen die Bosse','🐲'],['Farbkrieg','Gebiet einkreisen!','🖌️'],['Zeichnen & Raten','Handy als Stift','🎨'],['Hochstapler','Wer blufft?','🕵️'],['Zufall','Das Schicksal wählt','🎲'],['Einstellungen','Musik, Effekte & Design','⚙️','Einstel&shy;lungen']]};
@@ -693,6 +693,15 @@ function audHook(w){try{const A=w.AudioContext||w.webkitAudioContext;if(!A||A.__
  H.prototype=A.prototype;H.__ap=1;w.AudioContext=H;if(w.webkitAudioContext)w.webkitAudioContext=H}catch(_){}}
 function audSync(){const off=audOff();for(const c of AUDC){if(c.state==='closed')continue;try{(off?c.suspend():c.__res()).catch(()=>{})}catch(_){}}}
 audHook(window);
+// Musik-Dateien (Pixabay, siehe TX.credits): m = Lobby/Menüs, g = alle Spiele, b = Boss-Rush. Flood hat eigene Musik. Spiele melden per songW() jedes Bild, dass ihre Musik laufen soll (sonst Pause/Ende = still); fehlt die Datei (offline), läuft die erzeugte Musik weiter.
+const SONGS={m:'moodmode-that-game-arcade-236111.mp3?v=1',g:'mondamusic-retro-arcade-game-music-512837.mp3?v=1',b:'nickpanek-chiptune-medium-boss-218095.mp3?v=1'},SONGV={m:.5,g:.45,b:.5},SONG={el:{},bad:{},w:null,wt:0,last:null,pend:0};
+function songEl(k){let a=SONG.el[k];if(!a){a=SONG.el[k]=new Audio();a.loop=true;a.preload='auto';a.addEventListener('error',()=>{SONG.bad[k]=1});a.src=SONGS[k]}return a}
+function songW(k){SONG.w=k;SONG.wt=performance.now();return !SONG.bad[k]}
+function songTick(){let k=performance.now()-SONG.wt<500?SONG.w:(GAMEST.includes(st)?null:'m');if(k&&(audOff()||cfgG.mus<=0||SONG.bad[k]))k=null;
+ for(const j in SONG.el)if(j!==k&&!SONG.el[j].paused)SONG.el[j].pause();if(!k)return;
+ const a=songEl(k);if(SONG.last!==k){try{a.currentTime=0}catch(_){}SONG.last=k}a.volume=Math.max(0,Math.min(1,SONGV[k]*cfgG.mus/100));
+ if(a.paused&&!SONG.pend){SONG.pend=1;const p=a.play();if(p&&p.then)p.then(()=>{SONG.pend=0},()=>{SONG.pend=0});else SONG.pend=0}}
+setInterval(songTick,200);
 function flWin(){try{return $('fl').contentWindow}catch(_){return null}}
 function apPaused(){if(st==='flood'){try{return flWin().eval("typeof state!=='undefined'?state:''")!=='play'}catch(_){return true}}return !!document.querySelector('section.on .on[id$="pz"]')}
 function apInGame(){return GAMEST.includes(st)&&!apPaused()}
@@ -998,11 +1007,11 @@ function bmNote(f,t0,d,ty,v){const o=bc.createOscillator(),g=bc.createGain();o.t
 function bmKick(t0){const o=bc.createOscillator(),g=bc.createGain();o.frequency.setValueAtTime(140,t0);o.frequency.exponentialRampToValueAtTime(45,t0+.12);g.gain.setValueAtTime(.4,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+.15);o.connect(g);g.connect(BMU.g);o.start(t0);o.stop(t0+.17)}
 function bmHat(t0,v,fr){if(!BMU.nz){const n=bc.sampleRate*.06|0,b=bc.createBuffer(1,n,bc.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);BMU.nz=b}
  const s=bc.createBufferSource(),f=bc.createBiquadFilter(),g=bc.createGain();s.buffer=BMU.nz;f.type='highpass';f.frequency.value=fr;g.gain.value=v;s.connect(f);f.connect(g);g.connect(BMU.g);s.start(t0)}
-function bmMus(){const B=BM;if(!B||B.done||B.pz||B.end!=null||cfgG.mus<=0||gvol(1)<=0){BMU.next=0;return}
+function bmMus(){const B=BM;if(!B||B.done||B.pz||B.end!=null||cfgG.mus<=0||gvol(1)<=0){BMU.next=0;return}const SK=songW('g');
  try{bc=bc||new(window.AudioContext||window.webkitAudioContext)();if(bc.state==='suspended')bc.resume();if(bc.state!=='running')return;
   if(!BMU.g){BMU.g=bc.createGain();BMU.g.connect(bc.destination)}
   BMU.g.gain.value=.5*cfgG.mus/100*gvol(1);
-  const now=bc.currentTime;if(!BMU.next||BMU.next<now-.3)BMU.next=now+.05;
+  if(SK){BMU.next=0;return}const now=bc.currentTime;if(!BMU.next||BMU.next<now-.3)BMU.next=now+.05;
   const pr=Math.min(1,B.t/B.sd),bpm=118+62*pr+(B.t>B.sd?16:0),sd=60/bpm/2;
   while(BMU.next<now+.25){const s=BMU.step++,k=s&7,t0=BMU.next,c=BMP[(s>>3)&3],r=82.41*Math.pow(2,c[0]/12);
    if(k!==1&&k!==3&&k!==5)bmNote(k===7?r*2:r,t0,sd*1.7,'triangle',.26);
@@ -1170,11 +1179,11 @@ const rcPZ=makePause({obj:()=>RC,zone:'rpz',note:'rpn',rows:'rpr',click:'rcPzCli
  drop:()=>rcLost().forEach(q=>q.out=1),restart:()=>launch(lastG==null?3:lastG)});
 const rcPause=(v,by)=>rcPZ.pause(v,by),rcPzClick=i=>rcPZ.click(i);
 GS.rc={input(p,dn){if(RC&&RC.pz)rcPZ.input(dn);else if(dn(16))rcPause(1,p.name)},pauseKey:r=>rcPZ.toggle(r),blur:()=>rcPZ.blur()};
-function rcMus(){const R=RC;if(!R||R.done||R.pz||R.end!=null||cfgG.mus<=0||gvol(3)<=0){BMU.next=0;return}
+function rcMus(){const R=RC;if(!R||R.done||R.pz||R.end!=null||cfgG.mus<=0||gvol(3)<=0){BMU.next=0;return}const SK=songW('g');
  try{bc=bc||new(window.AudioContext||window.webkitAudioContext)();if(bc.state==='suspended')bc.resume();if(bc.state!=='running')return;
   if(!BMU.g){BMU.g=bc.createGain();BMU.g.connect(bc.destination)}
   BMU.g.gain.value=.5*cfgG.mus/100*gvol(3);
-  const now=bc.currentTime;if(!BMU.next||BMU.next<now-.3)BMU.next=now+.05;
+  if(SK){BMU.next=0;return}const now=bc.currentTime;if(!BMU.next||BMU.next<now-.3)BMU.next=now+.05;
   const sd=60/(128+Math.min(24,R.t/6))/2;
   while(BMU.next<now+.25){const s=BMU.step++,k=s&7,t0=BMU.next,c=BMP[(s>>3)&3],r=110*Math.pow(2,c[0]/12);
    if(!(k&1))bmNote(r,t0,sd*1.5,'triangle',.26);
@@ -1346,11 +1355,11 @@ function mn(f,t0,d,ty,v){const o=bc.createOscillator(),g=bc.createGain();o.type=
 function mdrum(t0,f0,f1,v,d){const o=bc.createOscillator(),g=bc.createGain();o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(f1,t0+d*.8);g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(MU.g);o.start(t0);o.stop(t0+d+.02)}
 function mhat(t0,v){if(!MU.nz){const n=bc.sampleRate*.05|0,b=bc.createBuffer(1,n,bc.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(rnd()*2-1)*(1-i/n);MU.nz=b}
  const s=bc.createBufferSource(),f=bc.createBiquadFilter(),g=bc.createGain();s.buffer=MU.nz;f.type='highpass';f.frequency.value=7000;g.gain.value=v;s.connect(f);f.connect(g);g.connect(MU.g);s.start(t0)}
-function mus(){const B=SM;if(!B||B.done||B.pz||B.end!=null||cfgG.mus<=0||gvol(2)<=0){MU.next=0;return}
+function mus(){const B=SM;if(!B||B.done||B.pz||B.end!=null||cfgG.mus<=0||gvol(2)<=0){MU.next=0;return}const SK=songW('g');
  try{bc=bc||new(window.AudioContext||window.webkitAudioContext)();if(bc.state==='suspended')bc.resume();if(bc.state!=='running')return;
   if(!MU.g){MU.g=bc.createGain();MU.g.connect(bc.destination)}
   MU.g.gain.value=.5*cfgG.mus/100*gvol(2);
-  const now=bc.currentTime;if(!MU.next||MU.next<now-.3)MU.next=now+.05;
+  if(SK){MU.next=0;return}const now=bc.currentTime;if(!MU.next||MU.next<now-.3)MU.next=now+.05;
   const pr=Math.min(1,B.t/60),bpm=108+60*pr,sd=60/bpm/2;
   while(MU.next<now+.25){const s=MU.step++,k=s&7,t0=MU.next,ch=CH[(s>>3)&3],r=65.41*Math.pow(2,ch/12);
    if(k===0||k===3||k===4||k===6)mn(k===6?r*2:r,t0,sd*1.6,'triangle',.28);
@@ -1589,10 +1598,10 @@ function mn(f,t0,d,ty,v){const o=bc.createOscillator(),g=bc.createGain();o.type=
 function mkick(t0){const o=bc.createOscillator(),g=bc.createGain();o.frequency.setValueAtTime(140,t0);o.frequency.exponentialRampToValueAtTime(45,t0+.12);g.gain.setValueAtTime(.34,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+.15);o.connect(g);g.connect(MU.g);o.start(t0);o.stop(t0+.17)}
 function mhat(t0,v){if(!MU.nz){const n=bc.sampleRate*.05|0,b=bc.createBuffer(1,n,bc.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(rnd()*2-1)*(1-i/n);MU.nz=b}
  const s=bc.createBufferSource(),f=bc.createBiquadFilter(),g=bc.createGain();s.buffer=MU.nz;f.type='highpass';f.frequency.value=7000;g.gain.value=v;s.connect(f);f.connect(g);g.connect(MU.g);s.start(t0)}
-function mus(){const B=FK;if(!B||B.done||B.pz||B.end!=null||cfgG.mus<=0){MU.next=0;return}
+function mus(){const B=FK;if(!B||B.done||B.pz||B.end!=null||cfgG.mus<=0){MU.next=0;return}const SK=songW('g');
  try{bc=bc||new(window.AudioContext||window.webkitAudioContext)();if(bc.state==='suspended')bc.resume();if(bc.state!=='running')return;
   if(!MU.g){MU.g=bc.createGain();MU.g.connect(bc.destination)}MU.g.gain.value=.45*cfgG.mus/100;
-  const now=bc.currentTime;if(!MU.next||MU.next<now-.3)MU.next=now+.05;
+  if(SK){MU.next=0;return}const now=bc.currentTime;if(!MU.next||MU.next<now-.3)MU.next=now+.05;
   const pr=Math.min(1,B.t/B.tl),bpm=B.tl-B.t<10?168:120+24*pr,sd=60/bpm/2;
   while(MU.next<now+.25){const s=MU.step++,k=s&7,t0=MU.next,ch=CH[(s>>3)&3],r=87.31*Math.pow(2,ch/12);
    if(!(k&1))mn(k===4?r*1.5:r,t0,sd*1.4,'triangle',.26);
@@ -1974,11 +1983,11 @@ GS.bo={input(p,dn){if(!BO)return;if(BO.pz)PZ.input(dn);else if(dn(16))PZ.pause(1
 const MU={next:0,step:0,g:null};
 function mn(f,t0,d,ty,v){const o=bc.createOscillator(),g=bc.createGain();o.type=ty;o.frequency.setValueAtTime(f,t0);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(MU.g);o.start(t0);o.stop(t0+d+.03)}
 function mdrum(t0,f0,f1,v,d){const o=bc.createOscillator(),g=bc.createGain();o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(f1,t0+d*.8);g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(MU.g);o.start(t0);o.stop(t0+d+.02)}
-function mus(){const B=BO;if(!B||B.done||B.pz||B.end!=null||cfgG.mus<=0||gvol(2)<=0){MU.next=0;return}
+function mus(){const B=BO;if(!B||B.done||B.pz||B.end!=null||cfgG.mus<=0||gvol(2)<=0){MU.next=0;return}const SK=songW('b');
  try{bc=bc||new(window.AudioContext||window.webkitAudioContext)();if(bc.state==='suspended')bc.resume();if(bc.state!=='running')return;
   if(!MU.g){MU.g=bc.createGain();MU.g.connect(bc.destination)}
   MU.g.gain.value=.5*cfgG.mus/100*gvol(2);
-  const now=bc.currentTime;if(!MU.next||MU.next<now-.3)MU.next=now+.05;
+  if(SK){MU.next=0;return}const now=bc.currentTime;if(!MU.next||MU.next<now-.3)MU.next=now+.05;
   const ph=B.ph,bpm=96+22*ph,sd=60/bpm/2,AR=[0,0,3,0,5,3,7,3],CH=[0,-2,-4,-2];
   while(MU.next<now+.25){const s=MU.step++,k=s&7,t0=MU.next,ch=CH[(s>>3)&3],r=55*Math.pow(2,ch/12);
    if(k===0||k===3||k===4||k===6)mn(r,t0,sd*1.5,'sawtooth',.12);
