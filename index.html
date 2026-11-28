@@ -251,7 +251,7 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-11-28h';
+var VER='v2026-11-28i';
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Es geht gleich weiter…',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boSel:'◀ ▶ wählen · {A} bestätigen · {B} ändern',boHold:'🛡 {A} halten!',
  mute:'Ton an/aus (M)',fs:'Vollbild an/aus',err:'Fehler: ',line:'Zeile ',rot:'📱 ↻<br>Bitte quer drehen',
  credits:'Ein Spiel von Arox Games · Entwickelt von Aram Simon<br><b>Arcade Party</b> '+VER+' · Musik (Pixabay): „That Game Arcade“ von moodmode, „Retro Arcade Game Music“ von mondamusic, „Chiptune Medium Boss“ von nickpanek · Soundeffekte: im Spiel erzeugt<br>Schriften: Bungee, Rajdhani (Google Fonts) · QR-Code: qrcodejs (davidshimjs) · Handy-Verbindung: PeerJS (peerjs.com)'};
@@ -902,7 +902,7 @@ function bmMv(q,a,d,s){const c=q.c,n=[c[0],c[1]];n[a]+=d*s;
  else c[a]=d>0?Math.max(c[a],Math.min(n[a],k+.619)):Math.min(c[a],Math.max(n[a],k+.381))}
 function bmSlide(b,s){const[vx,vy]=b.v,nx=b.x+vx*s,ny=b.y+vy*s,ex=Math.floor(nx+vx*.5),ey=Math.floor(ny+vy*.5),cx=b.x|0,cy=b.y|0;
  if((ex!==cx||ey!==cy)&&(ex<0||ey<0||ex>=BW||ey>=BH||BM.g[ey*BW+ex]>0||BM.bo.some(o=>o!==b&&(o.x|0)===ex&&(o.y|0)===ey)||BM.pl.some(o=>o.al&&Math.abs(o.c[0]-ex-.5)<.88&&Math.abs(o.c[1]-ey-.5)<.88))){b.v=null;b.x=cx+.5;b.y=cy+.5}else{b.x=nx;b.y=ny}}
-function bmExp(b){const ix=BM.bo.indexOf(b);if(ix>=0)BM.bo.splice(ix,1);b.o.nb--;const cx=b.x|0,cy=b.y|0,add=(x,y)=>BM.fl.push({x,y,t:.6,o:b.o});add(cx,cy);beep(cfgG.sfx,1);
+function bmExp(b){const ix=BM.bo.indexOf(b);if(ix>=0)BM.bo.splice(ix,1);b.o.nb--;const cx=b.x|0,cy=b.y|0,add=(x,y)=>BM.fl.push({x,y,t:.7,o:b.o});add(cx,cy);beep(cfgG.sfx,1);
  BM.sh=Math.max(BM.sh,.3);bmFx(cx+.5,cy+.5,12,'#ffc83d',6);
  if(BM.g[cy*BW+cx]===2){BM.g[cy*BW+cx]=0;BM.cr.push({x:cx,y:cy,t:.28,r:Math.random()<.5?-1:1});bmFx(cx+.5,cy+.5,8,'#ff2d95',5)}
  for(const[dx,dy]of N4)for(let i=1;i<=b.r;i++){const x=cx+dx*i,y=cy+dy*i,k=y*BW+x;
@@ -930,7 +930,7 @@ function bmAI(q,dt){q.at=(q.at||0)-dt;if(q.at>0)return;const lv=gset[1].bots==nu
  if(q.nb<q.bo&&(lv>0||Math.random()<.45)&&N4.some(([a,b])=>foe((k%BW)+a,(k/BW|0)+b))){const d2=bmDanger({x:q.c[0],y:q.c[1],r:q.fi});
   if(bmPath(q,pass,n=>!d2.has(n))){bmBomb(q.p.id);return}}
  q.mv=bmPath(q,(n,x,y)=>pass(n,x,y)&&!dg.has(n),(n,x,y)=>!dg.has(n)&&N4.some(([a,b])=>foe(x+a,y+b)))||[0,0]}
-function bmGet(q,i){const x=q.c[0],y=q.c[1]-.8;if(q.an)q.an.hj=.38;
+function bmGet(q,i){const x=q.c[0],y=q.c[1]-.8;if(q.an)q.an.sq=.45;
  if(i===1){q.bo=Math.min(8,q.bo+1);bmPop(x,y,'+💣')}else if(i===2){q.fi=Math.min(9,q.fi+1);bmPop(x,y,'+🔥')}else if(i===3){q.sp=Math.min(5,q.sp+1);bmPop(x,y,'+👟')}
  else if(i===4){q.kick=1;bmPop(x,y,'👢 Kick!')}else if(i===5){q.sh=1;bmPop(x,y,'🛡️ Schild!','#7ff')}
  bmFx(q.c[0],q.c[1],8,'#ffc83d',4);beep(cfgG.sfx,0)}
@@ -982,7 +982,7 @@ function bmUpd(dt){const B=BM,S=B.pl;B.sh=Math.max(0,B.sh-dt);
  for(const m of B.mt)m.t-=dt;
  for(let i=B.mt.length;i--;)if(B.mt[i].t<=0){const m=B.mt.splice(i,1)[0];bmExp({x:m.x+.5,y:m.y+.5,r:1,o:{nb:1}})}
  B.fl=B.fl.filter(f=>(f.t-=dt)>0);
- for(const q of S)if(q.al&&B.fl.some(f=>f.x===(q.c[0]|0)&&f.y===(q.c[1]|0))){const was=q.al,fo=B.fl.find(f=>f.x===(q.c[0]|0)&&f.y===(q.c[1]|0));bmDie(q);if(was&&!q.al&&fo&&fo.o&&fo.o!==q)stb(fo.o.p,'k')}
+ for(const q of S)if(q.al&&B.fl.some(f=>f.t>.2&&f.x===(q.c[0]|0)&&f.y===(q.c[1]|0))){const was=q.al,fo=B.fl.find(f=>f.t>.2&&f.x===(q.c[0]|0)&&f.y===(q.c[1]|0));bmDie(q);if(was&&!q.al&&fo&&fo.o&&fo.o!==q)stb(fo.o.p,'k')}
  if(B.end==null){
   if(B.t>=B.nev){B.nev+=28+Math.random()*8;if(B.t<B.sd-12)bmEvent()}
   if(B.rain){B.rain.t-=dt;if(B.rain.t<=0){B.rain.t=.45;B.rain.n--;const al=S.filter(q=>q.al);let x,y;
@@ -1054,7 +1054,7 @@ function bmDraw(){const B=BM,cv=$('bc'),TF=Math.floor(Math.min(apPW()/BW,innerHe
  for(const m of B.mt){const X=m.x*T,Y=m.y*T,pl=.22+.2*Math.sin(now*18);c.fillStyle=`rgba(255,60,60,${pl})`;for(const[dx,dy]of[[0,0],...N4]){if(B.g[(m.y+dy)*BW+m.x+dx]===1||m.x+dx<0||m.y+dy<0||m.x+dx>=BW||m.y+dy>=BH)continue;c.fillRect(X+dx*T+T*.06,Y+dy*T+T*.06,T*.88,T*.88)}
   em('🎯',X+T*.5,Y+T*.5,.7);em('☄️',X+T*.5+m.t*T*1.5,Y+T*.5-m.t*T*5,1.1)}
  for(const cr of B.cr){const p=1-cr.t/.28,X=cr.x*T+T/2,Y=cr.y*T+T/2,sc=1-p*.55;c.save();c.globalAlpha=1-p;c.translate(X,Y+p*T*.15);c.rotate(cr.r*p*.6);c.scale(sc,sc);c.fillStyle='#ff2d95';rr(-T*.43,-T*.43,T*.86,T*.86,T*.16);c.fill();c.fillStyle='#ff8ac4';rr(-T*.36,-T*.38,T*.72,T*.18,T*.08);c.fill();c.restore()}
- for(const f of B.fl){const a=Math.min(1,f.t*3),X=f.x*T,Y=f.y*T;c.globalAlpha=a;c.fillStyle='#ff2d95';rr(X+T*.06,Y+T*.06,T*.88,T*.88,T*.2);c.fill();c.fillStyle='#ffc83d';rr(X+T*.2,Y+T*.2,T*.6,T*.6,T*.15);c.fill();c.fillStyle='#fff7c2';rr(X+T*.34,Y+T*.34,T*.32,T*.32,T*.1);c.fill();c.globalAlpha=1}
+ for(const f of B.fl){const a=f.t>.2?Math.min(1,.6+(f.t-.2)*4):f.t*1.25,X=f.x*T,Y=f.y*T;c.globalAlpha=a;c.fillStyle='#ff2d95';rr(X+T*.06,Y+T*.06,T*.88,T*.88,T*.2);c.fill();c.fillStyle='#ffc83d';rr(X+T*.2,Y+T*.2,T*.6,T*.6,T*.15);c.fill();c.fillStyle='#fff7c2';rr(X+T*.34,Y+T*.34,T*.32,T*.32,T*.1);c.fill();c.globalAlpha=1}
  for(const b of B.bo){const p=1+Math.sin(b.t*10)*.07,hot=b.t<.8&&(b.t*10|0)%2,X0=b.x*T,Y=b.y*T,ac=hot?'#ff2d95':'#18c9e8',ba=b.a||0,ps=ba<.25?Math.max(.01,bmBack(ba/.25)):1,jt=b.t<.8?Math.sin(now*70)*T*.016*(1.2-b.t):0,X=X0+jt,sxv=b.v?(b.v[0]?1.18:.88):1,syv=b.v?(b.v[0]?.88:1.18):1;c.save();c.translate(X,Y+T*.4);c.scale(ps*sxv,ps*syv);c.translate(-X,-Y-T*.4);c.fillStyle='#0b1226';c.beginPath();c.arc(X,Y+T*.04,T*.36*p,0,7);c.fill();c.strokeStyle=ac;c.lineWidth=T*.06;c.stroke();
   c.fillStyle='#ffffff55';c.beginPath();c.arc(X-T*.2,Y-T*.14,T*.06,0,7);c.fill();
   for(const s of[-1,1]){c.fillStyle='#fff';c.beginPath();c.arc(X+s*T*.12,Y+T*.02,T*.09,0,7);c.fill();c.fillStyle=hot?'#ff2d95':'#0b1226';c.beginPath();c.arc(X+s*T*.12,Y+T*(.03+(b.t<1?.03:0)),T*.045,0,7);c.fill()}
