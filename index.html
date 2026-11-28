@@ -251,7 +251,7 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-11-28';
+var VER='v2026-11-28b';
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Es geht gleich weiter…',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boSel:'◀ ▶ wählen · {A} bestätigen · {B} ändern',boHold:'🛡 {A} halten!',
  mute:'Ton an/aus (M)',fs:'Vollbild an/aus',err:'Fehler: ',line:'Zeile ',rot:'📱 ↻<br>Bitte quer drehen',
  credits:'Ein Spiel von Arox Games · Entwickelt von Aram Simon<br><b>Arcade Party</b> '+VER+' · Musik und Soundeffekte: im Spiel erzeugt<br>Schriften: Bungee, Rajdhani (Google Fonts) · QR-Code: qrcodejs (davidshimjs) · Handy-Verbindung: PeerJS (peerjs.com)'};
@@ -284,13 +284,13 @@ Object.assign(TX_UI,{teamN:['Team Rot','Team Blau','Team Grün','Team Gelb'],gHs
  edge:'⚠ Der Rand bricht weg!',sumoMin:'Sumo braucht mindestens 2 Spieler.',angry:'🔥 Der Drache wird wütend!',rage:'💢 WUTANFALL!',dragonWon:'💀 Der Drache hat gewonnen',bossWin:'🏆 Boss besiegt in ',bossLose:'💀 Niederlage',gear:'Ausrüstung wählen',
  lgXb:'<b>Xbox:</b> Steuerkreuz links/rechts Figur · hoch/runter Hut · ',lgPs:'<b>PlayStation:</b> Steuerkreuz links/rechts Figur · hoch/runter Hut · ',lgPad:'{B} / {X} Farbe · {A} bereit · nach „Bereit“ {B} abbrechen',lgMain:'◀ ▶ Figur · ▲ ▼ Hut · {B} Farbe · {A} bereit · nach „Bereit“ {B} abbrechen',
  lgEmo:'Emoji: 😀 / L2 / R2 halten (nach „Bereit“ auch L1 / R1) · Name: Handy oben antippen / Start / N',lgLeave:'Verlassen: Controller %Y · ✕ am Slot · am Handy Namen antippen → „Spiel verlassen“',lgTeam:'Team: <b>L1 / R1</b> (vor „Bereit“) · Taste <b>G</b> · ⚑ am Handy · ◀ ▶ am Slot',lgTouch:'Touch: Pfeile links · A bereit · B Farbe / Abbrechen · 😀 halten + Pfeil = Emoji',
- hct:{0:['🌊 The Flood','◀ ▶ laufen · ▲ oder {A} springen. Gemeinsam überleben, das Wasser steigt!'],1:['💥 Bomben-Chaos','◀ ▶ ▲ ▼ laufen · {A} = Bombe legen. Der letzte Überlebende gewinnt.'],2:['🤼 Sumo-Arena','◀ ▶ ▲ ▼ laufen · {A} = Dash · {B} = Block (kurz vor dem Treffer = Parade!). Wer von der schrumpfenden Plattform fliegt, ist raus.'],3:['🏁 Hindernisrennen','◀ ▶ laufen · {A} oder ▲ springen · {B} schubsen. Wer zuerst im Ziel ist, gewinnt. Wer rausfliegt, hilft dem Letzten mit {A} (Rückenwind).'],4:['🐲 Boss-Rush','Alle zusammen gegen den Drachen! Wähle deine Ausrüstung. {B} = Angriff, {B} halten = Spezial.'],5:['🖌️ Farbkrieg','◀ ▶ ▲ ▼ lenken · {A} = Sprint. Fahr aus deinem Gebiet und wieder zurück: alles Eingekreiste gehört dir! Fährt jemand über deine Spur, bist du kurz raus. Items: 🎨 färbt um dich herum · 🛡️ Spur unverwundbar · ⚡ schneller · ❄️ friert Gegner ein.']},
+ hct:{0:['🌊 The Flood','◀ ▶ laufen · ▲ oder {A} springen. Gemeinsam überleben, das Wasser steigt!'],1:['💥 Bomben-Chaos','◀ ▶ ▲ ▼ laufen · {A} = Bombe legen. Der letzte Überlebende gewinnt.'],2:['🤼 Sumo-Arena','◀ ▶ ▲ ▼ laufen · {A} = Dash · {B} = Block (kurz vor dem Treffer = Parade!). Wer von der schrumpfenden Plattform fliegt, ist raus.'],3:['🏁 Hindernisrennen','◀ ▶ laufen · {A} oder ▲ springen · {B} schubsen. Wer zuerst im Ziel ist, gewinnt. Wer rausfliegt, hilft dem Letzten mit {A} (Rückenwind).'],4:['🐲 Boss-Rush','Alle zusammen gegen den Drachen! Wähle deine Ausrüstung. {B} = Angriff, {B} halten = Spezial. Gefallene wiederbeleben: kurz neben ihnen stehen (💚 Heiler schneller).'],5:['🖌️ Farbkrieg','◀ ▶ ▲ ▼ lenken · {A} = Sprint. Fahr aus deinem Gebiet und wieder zurück: alles Eingekreiste gehört dir! Fährt jemand über deine Spur, bist du kurz raus. Items: 🎨 färbt um dich herum · 🛡️ Spur unverwundbar · ⚡ schneller · ❄️ friert Gegner ein.']},
  thint:{0:'Gemeinsam überleben, das Wasser steigt!',1:'{A} = Bombe. Der letzte Überlebende gewinnt.',2:'{A} = Dash · {B} = Block. Wer runterfliegt, ist raus.',4:'Gemeinsam gegen den Drachen: Schwert, Bogen oder Schild!',3:'{A} / ▲ springen · {B} schubsen. Wer zuerst im Ziel ist, gewinnt.', 5:'Gebiet einkreisen · {A} = Sprint. Fremde Spur kreuzen = Gegner raus!',d:'Tippe {A} so schnell du kannst!'}});
 TN.push(...TX_UI.teamN);
 /* Listen, Optionen, kurze Spieltexte (24.11.2026) */
 Object.assign(TX_UI,{chn:['Roboter','Katze','Eule','Hase','Küken','Fuchs','Alien','Geist','Bär','Pinguin','Drache','Einhorn','Kaktus','Krake','Frosch','Mumie'],hatn:['Zylinder','Krone','Propeller','Pirat','Mütze','Cowboy','Zauberer','Party','Kochmütze','Wikinger','Heiligenschein','Teufel','Sombrero','Eistüte','Kopfhörer','Quietscheente'],themes:['Standard','Retro','Neon','Weihnachten','Silvester'],dn:['Leicht','Normal','Schwer'],rzn:[[1000,'🕳️ Lücken-Hüpfer'],[1950,'🌀 Drehbalken'],[3100,'🎈 Wackel-Plattformen'],[3860,'⬅️ Laufband'],[4560,'🔨 Hammer-Halle'],[5700,'🪜 Himmelstreppe'],[6660,'⚠️ Wackel-Brücke'],[7340,'🏆 Endspurt']],
  opts:{0:[{k:'diff',n:'Schwierigkeit',v:['Leicht','Normal','Schwer']},{k:'rain',n:'Regen',v:['Aus','An']}],1:[{k:'bots',n:'Bot-Stärke',v:['Schwach','Normal','Stark']}],2:[{k:'sp',n:'Schrumpf-Tempo',v:['Gemütlich','Normal','Hektisch']},{k:'bots',n:'Bot-Stärke',v:['Schwach','Normal','Stark']}],3:[{k:'bots',n:'Bot-Stärke',v:['Schwach','Normal','Stark']}],4:[{k:'diff',n:'Boss-Stärke',v:['Leicht','Normal','Schwer']},{k:'bots',n:'Bot-Stärke',v:['Schwach','Normal','Stark']}], 5:[{k:'tl',n:'Rundenzeit',v:['60 s','90 s','120 s']},{k:'it',n:'Items',v:['Aus','An']},{k:'bots',n:'Bot-Stärke',v:['Schwach','Normal','Stark']}],11:[{k:'n',n:'Runden',v:['3 Runden','5 Runden','7 Runden']},{k:'pool',n:'Spiele',v:['Hauptspiele','Alle Spiele']}]},
- eqN:['Schwert','Bogen','Schild'],eqD:['Nahkampf','aus der Ferne','stoßen & betäuben'],uPts:'Punkte',uSec:'Sek.',uTaps:'Taps',rnd1:'Runde',rndN:'Runden',nmPl:'Spieler',tmCol:'Teamfarbe',noTeam:'Kein Team',go:'Los!',nmBot:'Bot ',tmScore:'Team-Punktzahl: ',connecting:'Verbinde…',interim:'Zwischenstand',pt1:'Punkt',draw:'Unentschieden',drawX:'🤝 Unentschieden!',drawH:'🤝 Unentschieden',wins:' gewinnt',
+ eqN:['Schwert','Bogen','Schild','Heiler'],eqD:['Nahkampf','aus der Ferne','stoßen & betäuben','heilt & belebt'],boRevd:'💚 Wieder da!',boHealT:' Heilung',boDmgT:' Schaden',boCool:'⏳',uPts:'Punkte',uSec:'Sek.',uTaps:'Taps',rnd1:'Runde',rndN:'Runden',nmPl:'Spieler',tmCol:'Teamfarbe',noTeam:'Kein Team',go:'Los!',nmBot:'Bot ',tmScore:'Team-Punktzahl: ',connecting:'Verbinde…',interim:'Zwischenstand',pt1:'Punkt',draw:'Unentschieden',drawX:'🤝 Unentschieden!',drawH:'🤝 Unentschieden',wins:' gewinnt',
  plop:'Plumps!',finish:'ZIEL',goBig:'LOS!',parry:'PARADE!',blocked:'Geblockt!',clash:'Zusammenprall!',voteA:'✔ nochmal',voteB:'✔ Menü',ready:'✔ bereit',tourWinT:'🏆 Turniersieger: ',tourWinner:'🏆 Turniersieger',winnerBig:'🏆 SIEGER!',winner:'🏆 Sieger',bossDown:'🏆 BOSS BESIEGT!',sudden:'🔥 SUDDEN DEATH!',
  fkCd:'Kreis fahren = Fläche gehört dir · Fremde Spur kreuzen = Gegner raus',fk10:'⏱ 10 s · Neues Gebiet ×2!',fkTime:'⏱ Zeit!',fkNoLand:'Kein Gebiet mehr!',fkIt:['Farbbombe!','Schild!','Turbo!','Frost!'],fkLoot:'Beute! +'});
 Object.assign(TX_UI,{mqJoin:'Handys: mitspielen',qrScan:'Handys: QR-Code scannen.',teamsL:'🎲 Teams',bkAll:'Alle müssen danach wieder „Bereit“ drücken.',noPts:'Noch keine Punkte. Spielt eine Runde!',noRecs:'Noch keine Rekorde. Spielt eine Runde!',hatEdit:'▲▼ ändern · ▶ weiter · ◀ zurück',free:'frei',
@@ -1723,8 +1723,9 @@ function rcLoop(now){{const fw=flWin();if(fw)fw.APHOLD=!!(st==='rc'&&RC&&RC.pz&&
 /* ===== Boss-Rush: alle zusammen gegen den Drachen. Rollen: Schild / Angriff / Heilung ===== */
 (function(){
 const W=1280,H=720,FY=610,rnd=Math.random,hyp=Math.hypot,
- ROLE=['🛡 Schild','🏹 Bogen','⚔ Schwert'],RIC=['🛡','🏹','⚔'],
- BSK=[.65,1,1.3],DIF=[.75,1,1.3],CHG=1.3,SW0=.72,SW1=.95,PERF=.35,SMAX=100,SDR=38,SRG=24;
+ ROLE=['🛡 Schild','🏹 Bogen','⚔ Schwert','💚 Heiler'],RIC=['🛡','🏹','⚔','💚'],
+ BSK=[.65,1,1.3],DIF=[.75,1,1.3],CHG=1.3,SW0=.72,SW1=.95,PERF=.35,SMAX=100,SDR=38,SRG=24,
+ RVT=2,RVR=75,HCDT=7,HRG=450,HKR=280;/* Wiederbeleben: Dauer s, Reichweite; Heiler: Abklingzeit Heilkreis, Reichweite Heilstrahl/Heilkreis */
 let BO=null;
 
 /* --- Helfer --- */
@@ -1742,6 +1743,12 @@ function hurtBoss(q,d,txt){const B=BO;if(B.stun>0)d*=1.5;d=Math.round(d);B.hp=Ma
 function hurt(q,d){if(q.hp<=0)return;q.hp=Math.max(0,q.hp-d);q.hf=.25;pop(q.x,q.y-110,'-'+Math.round(d),'#ff4d4d');fx(q.x,q.y-50,8,'#ff4d4d',180,.4);padBuzz(q.p);beep(cfgG.sfx,1,180);
  if(q.hp<=0){q.fl=1;stb(q.p,'d');fx(q.x,q.y-50,18,pcol(q.p),260,.7);pop(q.x,q.y-130,'☠','#fff');if(!alive().length&&BO.end==null)lose()}}
 function heal(q,t,n){const a=Math.min(n,100-t.hp);if(a<=0)return 0;t.hp+=a;q.heal+=a;pop(t.x,t.y-110,'+'+Math.round(a),'#4dff9d');fx(t.x,t.y-60,4,'#4dff9d',90,.4);return a}
+/* Wiederbeleben: Lebende neben Gefallenen füllen den Ring (Heiler doppelt so schnell), ohne Helfer läuft er langsam zurück */
+function revTick(dt,B){for(const d of B.pl){if(d.hp>0||d.gone)continue;let k=0;
+  for(const q of B.pl)if(q.hp>0&&Math.abs(q.x-d.x)<RVR)k=Math.max(k,q.role===3?2:1);
+  d.rv=k?d.rv+dt*k:Math.max(0,d.rv-dt*.5);
+  if(d.rv>=RVT){for(const q of B.pl)if(q.hp>0&&Math.abs(q.x-d.x)<RVR)q.rev++;revive(d)}}}
+function revive(d){d.hp=50;d.fl=0;d.rv=0;d.inv=1.5;d.y=FY+8;d.vy=0;d.on=1;d.chg=0;d.bh=0;pop(d.x,d.y-130,TX_UI.boRevd,'#4dff9d');fx(d.x,d.y-60,20,'#4dff9d',260,.6);beep(cfgG.sfx,0,660)}
 function out(q){q.gone=1;q.hp=0;q.fl=1;q.hold=0;q.ch=0;if(!alive().length&&BO.end==null)lose()}
 
 /* --- Update --- */
@@ -1758,6 +1765,8 @@ function upd(dt){const B=BO,S=B.pl;B.sh=Math.max(0,B.sh-dt*1.8);B.hf=Math.max(0,
  for(const q of S){q.hcd=Math.max(0,q.hcd-dt);q.bcd=Math.max(0,q.bcd-dt);q.acd=Math.max(0,q.acd-dt);q.sl=Math.max(0,q.sl-dt);
   if(q.hp<=0){q.hold=false;q.ch=0;continue}
   arMove(q,dt,B)}
+ revTick(dt,B);
+ for(const h of B.hl)h.t-=dt;B.hl=B.hl.filter(h=>h.t>0);
  arShots(dt,B);arBoss(dt,B);
  /* Boss */
  if(B.stun>0)B.stun-=dt;
@@ -1765,7 +1774,7 @@ function upd(dt){const B=BO,S=B.pl;B.sh=Math.max(0,B.sh-dt*1.8);B.hf=Math.max(0,
 function win(){const B=BO;B.end=3.4;B.won=1;B.atk=null;B.bn=null;B.tm=Math.round(B.t*10)/10;banner(TX_UI.bossDown);jingle()}
 function lose(){const B=BO;B.end=3.4;B.won=0;B.atk=null;banner(TX_UI.dragonWon)}
 function fin(){const B=BO;B.done=1;
- const rows=B.pl.map(q=>({p:q.p,v:Math.round(q.dmg+q.blk*1.2+q.heal*1.5),txt:'⚔ '+Math.round(q.dmg)+' Schaden'}));
+ const rows=B.pl.map(q=>({p:q.p,v:Math.round(q.dmg+q.blk*1.2+q.heal*1.5+q.rev*60),txt:q.role===3?'💚 '+Math.round(q.heal)+TX_UI.boHealT:'⚔ '+Math.round(q.dmg)+TX_UI.boDmgT}));
  const hr=B.pl.filter(q=>!q.bot),rec=B.won&&hr.length&&B.dfi>0?{gi:4,v:Math.round(B.t),who:hr.map(q=>q.p.name).join(' + ').slice(0,24),low:1}:null;
  award(rows,(B.won?TX_UI.bossWin+Math.round(B.t)+' s':TX_UI.bossLose)+(T||!stAw().length?'':' · '+stAw().join(' · ')),rec,'max')}
 
@@ -1777,8 +1786,12 @@ window.boPzClick=i=>PZ.click(i);
 /* --- Arena: laufen, springen, schießen --- */
 const SPC=.8;
 function arMove(q,dt,B){let l=0,r=0,j=0,bh=false;
- if(q.bot){if(q.hp>0){const tx=q.role!==1?B.bx-185-(q.i%3)*14:B.bx-340-(q.i%4)*46;if(Math.abs(q.x-tx)>12){if(q.x<tx)r=1;else l=1}
-  if(q.on&&rnd()<dt*.4/q.sk)j=1;q.at-=dt;if(q.at<=0&&Math.abs(q.x-tx)<60){if(q.scd<=0&&rnd()<.22)useSpecial(q);else useMain(q);q.at=.4+rnd()*.5/q.sk}
+ if(q.bot){if(q.hp>0){let tx=q.role===1?B.bx-340-(q.i%4)*46:q.role===3?B.bx-460-(q.i%3)*30:B.bx-185-(q.i%3)*14;
+  /* Gefallene wiederbeleben: hingehen, wenn man der nächste Lebende ist (Heiler immer) */
+  for(const d of B.pl){if(d.hp>0||d.gone)continue;const dq=Math.abs(d.x-q.x);
+   if(q.role===3||!B.pl.some(o=>o!==q&&o.hp>0&&Math.abs(d.x-o.x)<dq)){tx=d.x;break}}
+  if(Math.abs(q.x-tx)>12){if(q.x<tx)r=1;else l=1}
+  if(q.on&&rnd()<dt*.4/q.sk)j=1;q.at-=dt;if(q.at<=0&&Math.abs(q.x-tx)<60){if(q.scd<=0&&(q.role!==3||q.hcd<=0)&&rnd()<.22)useSpecial(q);else useMain(q);q.at=.4+rnd()*.5/q.sk}
   for(const f of B.fb)if(f.x>q.x&&f.x-q.x<240&&f.y>FY-120&&q.on)j=1;
   for(const w of B.wv)if(w.x>q.x&&w.x-q.x<200&&q.on&&rnd()<.75*q.sk+.2)j=1;
   for(const m of B.mt)if(Math.abs(m.x-q.x)<85&&m.t<m.W+.5){if(q.x<=m.x){l=1;r=0}else{r=1;l=0}}}}
@@ -1798,10 +1811,18 @@ function melee(q,reach,d,col){const B=BO;(B.sl=B.sl||[]).push({x:q.x,y:q.y-55,di
 function useMain(q){const B=BO;if(!B||B.sel||B.cd>0||B.end!=null||q.hp<=0||q.acd>0||q.spin>0)return;
  if(q.role===1){q.acd=.35;arrow(q,0,20);beep(cfgG.sfx*.4,0,880+rnd()*120)}
  else if(q.role===2){q.acd=.45;melee(q,95,35,'255,255,255');beep(cfgG.sfx*.5,0,300)}
+ else if(q.role===3){q.acd=.5;/* Heilstrahl zum am stärksten verletzten Mitspieler in Reichweite + schwache Heilkugel auf den Boss */
+  let t=null;for(const o of B.pl)if(o!==q&&o.hp>0&&o.hp<100&&Math.abs(o.x-q.x)<HRG&&(!t||o.hp<t.hp))t=o;
+  if(t&&heal(q,t,9))B.hl.push({a:q,b:t,t:.25});
+  (B.sht=B.sht||[]).push({x:q.x+q.dir*30,y:q.y-75,vx:q.dir*620,vy:0,q,t:0,d:8,k:'h'});beep(cfgG.sfx*.4,0,990)}
  else{q.acd=.5;melee(q,75,15,'127,255,255');beep(cfgG.sfx*.5,1,260)}}
 function useSpecial(q){const B=BO;if(!B||B.sel||B.cd>0||B.end!=null||q.hp<=0||q.scd>0||q.spin>0)return;q.scd=.3;q.acd=.5;
  if(q.role===1){arrow(q,-120,25);arrow(q,0,25);arrow(q,120,25);beep(cfgG.sfx*.7,0,1100)}
  else if(q.role===2){q.spin=.6;q.sh=0;q.vy=-1150;q.on=0;beep(cfgG.sfx*.7,0,500)}
+ else if(q.role===3){/* Heilkreis: alle in der Nähe +25 (auch selbst), Gefallene halb wiederbelebt */
+  if(q.hcd>0){pop(q.x,q.y-150,TX_UI.boCool,'#cfc8ff');return}q.hcd=HCDT;
+  for(const o of B.pl){if(Math.abs(o.x-q.x)>=HKR||o.gone)continue;if(o.hp>0)heal(q,o,25);else o.rv=Math.max(o.rv,RVT*.5)}
+  fx(q.x,q.y-50,30,'#4dff9d',420,.6);beep(cfgG.sfx*.7,0,780)}
  else{(B.sht=B.sht||[]).push({x:q.x+q.dir*40,y:q.y-65,vx:q.dir*560,vy:0,q,t:0,d:40,k:'s',stun:1.6});beep(cfgG.sfx*.7,1,330)}}
 function bossHit(q,d){const B=BO;if(B.stun>0)d=Math.round(d*1.5);B.hp=Math.max(0,B.hp-d);B.hf=.18;q.dmg+=d;if(d>=40)B.sh=Math.max(B.sh,.3);
  pop(B.bx+(rnd()-.5)*120,B.by-60,''+d,d>=40?'#ffc83d':'#fff');fx(B.bx-60,B.by,5,pcol(q.p),230,.35);if(B.hp<=0&&B.end==null)win()}
@@ -1841,7 +1862,7 @@ function arDraw(c,B,now,G){if(B.end!=null)return;const a=B.cur,bl=.45+.35*Math.s
  c.restore()}
 
 /* --- Ausrüstung wählen (vor jedem Kampf) --- */
-const EQ=[{r:2,ic:'⚔',n:TX_UI.eqN[0],d:TX_UI.eqD[0]},{r:1,ic:'🏹',n:TX_UI.eqN[1],d:TX_UI.eqD[1]},{r:0,ic:'🛡',n:TX_UI.eqN[2],d:TX_UI.eqD[2]}],LEQ={};
+const EQ=[{r:2,ic:'⚔',n:TX_UI.eqN[0],d:TX_UI.eqD[0]},{r:1,ic:'🏹',n:TX_UI.eqN[1],d:TX_UI.eqD[1]},{r:0,ic:'🛡',n:TX_UI.eqN[2],d:TX_UI.eqD[2]},{r:3,ic:'💚',n:TX_UI.eqN[3],d:TX_UI.eqD[3]}],LEQ={};
 function eqSet(q,i){q.pi=(i+EQ.length)%EQ.length;q.role=EQ[q.pi].r}
 function selIn(p,dn){const q=BO.pl.find(q=>q.p.id===p.id);if(!q)return;
  if(dn(8)||dn(128)){q.ok=0;return}
@@ -1866,7 +1887,8 @@ function drawSel(c,B){c.save();c.textAlign='center';c.lineWidth=5;c.strokeStyle=
   c.font='500 15px Rajdhani,sans-serif';c.fillStyle='#cfc8ff';c.fillText(e.d,x,y+33);
   c.font='700 18px Rajdhani,sans-serif';c.fillStyle=q.ok?'#4dff9d':'#ffc83d';c.fillText(q.ok?TX_UI.ready:'◀      ▶',x,y+54)}
  c.font='700 26px Rajdhani,sans-serif';c.fillStyle='#f6f3ff';c.fillText(Math.ceil(B.selT)+' s',W/2,H-20);c.restore()}
-window.boRole=id=>{const q=BO&&BO.pl.find(q=>q.p.id===id);return q?(BO.sel?(q.ok?5:4):q.role+1):0};
+window.boRole=id=>{const q=BO&&BO.pl.find(q=>q.p.id===id);return q?(BO.sel?(q.ok?5:4):q.role===3?6:q.role+1):0};/* Pad: 1-3 Rollen, 4/5 Auswahl, 6 Heiler */
+window.boS=()=>BO;/* für Tests */
 GS.bo={input(p,dn){if(!BO)return;if(BO.pz)PZ.input(dn);else if(dn(16))PZ.pause(1,p.name);else if(BO.sel)selIn(p,dn);},
  pauseKey:r=>PZ.toggle(r),blur:()=>PZ.blur()};
 
@@ -1930,10 +1952,15 @@ function draw(){const B=BO,cv=$('boc'),sc=Math.min(apPW()/W,innerHeight/H);
   else{c.translate(0,-Math.abs(Math.sin(now*3+q.i))*(q.hold?0:2));if((q.hf>0||q.inv>0)&&Math.floor(now*30)%2)c.globalAlpha=.5}
   try{const w=$('fl').contentWindow,S=k*4;c.save();c.scale(S,S);c.translate(-13,-38);w.PA.drawRacer(c,q.p.co,q.p.ch,q.p.hat,q.vx,q.vy,q.on,q.dir,0,TMON&&q.p.tm?TRGB[q.p.tm-1]:null);c.restore()}catch(_){c.drawImage(q.spr,14,2,116,158,-58*k,-152*k,116*k,158*k);}c.restore();c.globalAlpha=1;
   /* Rollen-Symbol + Name */
-  c.textAlign='center';c.font='28px sans-serif';c.fillStyle=dead?'#ffffff66':['#7fffff','#ffc83d','#4dff9d'][q.role];c.fillText(RIC[q.role],x,y+jy-152*k-22);
+  c.textAlign='center';c.font='28px sans-serif';c.fillStyle=dead?'#ffffff66':['#7fffff','#ffc83d','#4dff9d','#9dffcf'][q.role];c.fillText(RIC[q.role],x,y+jy-152*k-22);
   c.font='700 20px Rajdhani,sans-serif';c.lineWidth=4;c.strokeStyle='#0b0820';const nm=(TMON&&q.p.tm?TG[q.p.tm-1]+' ':'')+q.p.name.slice(0,8);c.strokeText(nm,x,y+30);c.fillStyle=pcol(q.p);c.fillText(nm,x,y+30);
   /* Lebensbalken */
   c.fillStyle='#0008';c.fillRect(x-34,y+46,68,9);c.fillStyle=q.hp>50?'#4dff9d':q.hp>25?'#ffc83d':'#ff4d4d';c.fillRect(x-34,y+46,68*q.hp/100,9);
+  if(q.role===3&&!dead&&q.hcd>0){c.fillStyle='#0008';c.fillRect(x-34,y+58,68,5);c.fillStyle='#9dffcf';c.fillRect(x-34,y+58,68*(1-q.hcd/HCDT),5)}
+  /* Wiederbelebe-Ring über Gefallenen */
+  if(dead&&!q.gone&&B.end==null){const p=q.rv/RVT;c.strokeStyle='#0008';c.lineWidth=8;c.beginPath();c.arc(x,y-60,34,0,7);c.stroke();
+   if(p>0){c.strokeStyle='#4dff9d';G('#4dff9d',12);c.beginPath();c.arc(x,y-60,34,-Math.PI/2,-Math.PI/2+6.283*p);c.stroke();G('transparent',0)}
+   c.font='34px sans-serif';c.globalAlpha=p>0?1:.5+.5*Math.abs(Math.sin(now*4));c.fillText('💚',x,y-60);c.globalAlpha=1}
   if(q.chg>.12){const cr=q.chg>=SPC;c.strokeStyle=cr?(Math.floor(now*14)%2?'#ffffff':'#ffc83d'):'#18c9e8';c.lineWidth=5;G(c.strokeStyle,cr?18:8);c.beginPath();c.arc(x,y+jy-48,46,-Math.PI/2,-Math.PI/2+6.283*Math.min(1,q.chg/SPC));c.stroke();G('transparent',0)}
   if(q.spin>0){c.strokeStyle='#fff';c.lineWidth=7;c.lineCap='round';for(let h=0;h<2;h++){c.beginPath();c.arc(x,y+jy-50,66,now*18+h*Math.PI,now*18+h*Math.PI+2.2);c.stroke()}c.lineCap='butt'}
   /* Rollenanzeige */
@@ -1944,7 +1971,8 @@ function draw(){const B=BO,cv=$('boc'),sc=Math.min(apPW()/W,innerHeight/H);
   if(q.role===1&&q.ch>0){const r=q.ch;c.strokeStyle=r>=SW0&&r<=SW1?'#4dff9d':r>1?'#ff4d4d':'#18c9e8';c.lineWidth=6;G(c.strokeStyle,14);c.beginPath();c.arc(x,y-70,40,-Math.PI/2,-Math.PI/2+6.283*Math.min(1,r));c.stroke();G('transparent',0)}
   if(q.role===1&&q.ch>0&&q.ch<=1){c.strokeStyle='#4dff9d';c.lineWidth=2;c.beginPath();c.arc(x,y-70,46,-Math.PI/2+6.283*SW0,-Math.PI/2+6.283*SW1);c.stroke()}}
  /* Schüsse */
- for(const s of B.sht||[]){const cl=pcol(s.q.p);if(s.k==='s'){c.fillStyle='#7fffff';G('#7fffff',16);c.beginPath();c.roundRect(s.x-14,s.y-20,28,40,8);c.fill()}else{c.fillStyle=cl;G(cl,12);c.beginPath();c.ellipse(s.x,s.y,14,5,0,0,7);c.fill()}G('transparent',0)}
+ for(const h of B.hl){c.globalAlpha=h.t/.25;c.strokeStyle='#4dff9d';c.lineWidth=6;G('#4dff9d',14);c.beginPath();c.moveTo(h.a.x,h.a.y-75);c.lineTo(h.b.x,h.b.y-60);c.stroke();G('transparent',0);c.globalAlpha=1}
+ for(const s of B.sht||[]){const cl=pcol(s.q.p);if(s.k==='s'){c.fillStyle='#7fffff';G('#7fffff',16);c.beginPath();c.roundRect(s.x-14,s.y-20,28,40,8);c.fill()}else if(s.k==='h'){c.fillStyle='#9dffcf';G('#4dff9d',14);dis(s.x,s.y,11);c.fill()}else{c.fillStyle=cl;G(cl,12);c.beginPath();c.ellipse(s.x,s.y,14,5,0,0,7);c.fill()}G('transparent',0)}
  for(const z of B.sl||[]){c.globalAlpha=Math.max(0,z.t/.18);c.strokeStyle='rgb('+z.col+')';c.lineWidth=9;c.lineCap='round';const a0=z.dir>0?-1.1:Math.PI-1.1;c.beginPath();c.arc(z.x+z.dir*20,z.y,z.rc*.7,a0,a0+2.2);c.stroke();c.lineCap='butt';c.globalAlpha=1}
  /* Bolzen */
  for(const b of B.bolts){const p=1-b.t/.22;c.fillStyle=b.c;G(b.c,14);dis(b.x+(B.bx-b.x)*p,b.y+(B.by-b.y)*p,10);c.fill();G('transparent',0)}
@@ -1966,11 +1994,11 @@ function loop(now){{const fw=flWin();if(fw)fw.APHOLD=!!(st==='bo'&&BO&&BO.pz&&!B
 
 window.startBoss=function(){let l=list();if(!l.length)return;while(l.length<3&&l.length<8){const c=l.length;addBot();l=list();if(l.length===c)break}
  if(!T)ST={};cdL=-1;const o=gset[4]||{},bs=BSK[o.bots!=null?o.bots:1],df=DIF[o.diff!=null?o.diff:1],n=l.length,RO=[1,0,2];
- const pl=l.map((p,i)=>{const pi0=p.id.startsWith('bot')?Math.floor(rnd()*3):LEQ[p.id]!=null?LEQ[p.id]:i%3;const spr=document.createElement('canvas');spr.width=144;spr.height=184;drawPv(spr,TMON&&p.tm?Object.assign({},p,{trgb:TRGB[p.tm-1]}):p);
-  return{p,i,bot:p.id.startsWith('bot'),role:EQ[pi0].r,pi:pi0,ok:0,bw:.6+rnd()*2,x:W*(i+1)/(n+1),y:FY+8,vx:0,vy:0,on:1,dir:1,chg:0,bh:0,spin:0,scd:0,inv:0,hp:100,fl:0,hf:0,hold:false,ph:0,ht:9,sta:SMAX,sl:0,ch:0,acd:0,hcd:0,bcd:0,go:0,tg:.8,at:rnd()*.4,dmg:0,blk:0,heal:0,spr,sk:bs*(.85+rnd()*.25)}});
+ const pl=l.map((p,i)=>{const pi0=p.id.startsWith('bot')?Math.floor(rnd()*EQ.length):LEQ[p.id]!=null?LEQ[p.id]%EQ.length:i%EQ.length;const spr=document.createElement('canvas');spr.width=144;spr.height=184;drawPv(spr,TMON&&p.tm?Object.assign({},p,{trgb:TRGB[p.tm-1]}):p);
+  return{p,i,bot:p.id.startsWith('bot'),role:EQ[pi0].r,pi:pi0,ok:0,bw:.6+rnd()*2,x:W*(i+1)/(n+1),y:FY+8,vx:0,vy:0,on:1,dir:1,chg:0,bh:0,spin:0,scd:0,inv:0,hp:100,fl:0,hf:0,hold:false,ph:0,ht:9,sta:SMAX,sl:0,ch:0,acd:0,hcd:0,bcd:0,go:0,tg:.8,at:rnd()*.4,dmg:0,blk:0,heal:0,rv:0,rev:0,spr,sk:bs*(.85+rnd()*.25)}});
  const na=Math.max(1,pl.filter(q=>q.role===1).length),mx=Math.round(5500*na*df/10)*10;
  const stars=[];for(let i=0;i<70;i++)stars.push({x:rnd()*W,y:rnd()*H,f:1+rnd()*2,p:rnd()*6});
- BO={sel:1,selT:25,dfi:o.diff!=null?o.diff:1,pl,pa:[],tx:[],bolts:[],stars,bn:null,sh:0,hf:0,bx:W-210,by:480,hp:mx,mx,df,ph:0,atk:null,cdn:1e9,nx:2.5,cur:null,fb:[],wv:[],mt:[],stun:0,t:0,t0:0,cd:3,end:null,won:0,done:0,pz:0,pzi:0,last:performance.now()};
+ BO={sel:1,selT:25,dfi:o.diff!=null?o.diff:1,pl,pa:[],tx:[],bolts:[],hl:[],stars,bn:null,sh:0,hf:0,bx:W-210,by:480,hp:mx,mx,df,ph:0,atk:null,cdn:1e9,nx:2.5,cur:null,fb:[],wv:[],mt:[],stun:0,t:0,t0:0,cd:3,end:null,won:0,done:0,pz:0,pzi:0,last:performance.now()};
  show('bo');requestAnimationFrame(loop)};
 })();
 
