@@ -40,6 +40,26 @@ button{font:inherit;font-weight:700;padding:.5em 1.1em;border:2px solid var(--ln
 #hs .hsg ol{gap:calc(8*var(--u))}
 #hs ol li{gap:calc(12*var(--u));border-left-width:calc(10*var(--u));padding:calc(8*var(--u)) calc(16*var(--u));border-radius:calc(10*var(--u))}
 #hs ol li canvas.pv{width:calc(38*var(--u));height:calc(48*var(--u))}
+#res,#trn,#tfin{font-size:calc(16*var(--u))}
+#res h2,#trn h2,#tfin h2{font-size:calc(26*var(--u))}
+#res button,#trn button,#tfin button{border-width:calc(2*var(--u));border-radius:calc(12*var(--u))}
+#res #rmw{gap:calc(12*var(--u))!important}
+#res ol{width:min(90vw,calc(560*var(--u)));gap:calc(10*var(--u))}
+#res ol li{gap:calc(12*var(--u));border-left-width:calc(10*var(--u));padding:calc(8*var(--u)) calc(16*var(--u));border-radius:calc(10*var(--u))}
+#res ol li canvas.pv{width:calc(38*var(--u));height:calc(48*var(--u))}
+#res #rv,#trn #trp,#tfin #tfs,#tfin #tfr{width:min(94vw,calc(920*var(--u)));gap:calc(6*var(--u)) calc(12*var(--u))}
+#res #rv span,#trn #trp span,#tfin #tfs span,#tfin #tfr span{border-width:calc(2*var(--u));padding:calc(3*var(--u)) calc(12*var(--u))}
+#trn,#tfin{gap:1vh}
+#trn .tg{font-size:calc(28*var(--u))}
+#trn #trq{gap:calc(14*var(--u));font-size:calc(22*var(--u))}
+#trn h3{font-size:calc(18*var(--u));margin-bottom:calc(10*var(--u))}
+#trn #trl,#tfin #tfl{width:min(94vw,calc(920*var(--u)));gap:calc(8*var(--u)) calc(18*var(--u))}
+#trn #trl li,#tfin #tfl li{gap:calc(12*var(--u));border-left-width:calc(10*var(--u));padding:calc(2*var(--u)) calc(10*var(--u));border-radius:calc(10*var(--u))}
+#trn #trl li canvas.pv,#tfin #tfl li canvas.pv{width:calc(24*var(--u));height:calc(30*var(--u))}
+#tfin #tfl li small.vl{margin-left:calc(12*var(--u))}
+#tfin #tfw{gap:calc(28*var(--u))}
+#tfin .tw{gap:calc(6*var(--u));font-size:calc(22*var(--u))}
+#tfin .tw canvas.pv{width:calc(64*var(--u));height:calc(82*var(--u))}
 #menu .tiles{gap:calc(14*var(--u));width:min(94vw,calc(1100*var(--u)))}
 #menu .tile{border-width:calc(3*var(--u));border-radius:calc(18*var(--u));padding:calc(14*var(--u));gap:calc(2*var(--u))}
 #menu .tile span{font-size:calc(30*var(--u))}
@@ -231,7 +251,7 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-11-27f';
+var VER='v2026-11-28';
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Es geht gleich weiter…',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boSel:'◀ ▶ wählen · {A} bestätigen · {B} ändern',boHold:'🛡 {A} halten!',
  mute:'Ton an/aus (M)',fs:'Vollbild an/aus',err:'Fehler: ',line:'Zeile ',rot:'📱 ↻<br>Bitte quer drehen',
  credits:'Ein Spiel von Arox Games · Entwickelt von Aram Simon<br><b>Arcade Party</b> '+VER+' · Musik und Soundeffekte: im Spiel erzeugt<br>Schriften: Bungee, Rajdhani (Google Fonts) · QR-Code: qrcodejs (davidshimjs) · Handy-Verbindung: PeerJS (peerjs.com)'};
