@@ -251,7 +251,7 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-12-01';
+var VER='v2026-12-01b';
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Es geht gleich weiter…',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boSel:'◀ ▶ wählen · {A} bestätigen · {B} ändern',boHold:'🛡 {A} halten!',
  mute:'Ton an/aus (M)',fs:'Vollbild an/aus',err:'Fehler: ',line:'Zeile ',rot:'📱 ↻<br>Bitte quer drehen',
  credits:'Ein Spiel von Arox Games · Entwickelt von Aram Simon<br><b>Arcade Party</b> '+VER+' · Musik (Pixabay): „That Game Arcade“ von moodmode, „Retro Arcade Game Music“ von mondamusic, „Chiptune Medium Boss“ von nickpanek · Soundeffekte: im Spiel erzeugt<br>Schriften: Bungee, Rajdhani (Google Fonts) · QR-Code: qrcodejs (davidshimjs) · Handy-Verbindung: PeerJS (peerjs.com)'};
@@ -1734,7 +1734,7 @@ function rcLoop(now){{const fw=flWin();if(fw)fw.APHOLD=!!(st==='rc'&&RC&&RC.pz&&
 const W=1280,H=720,FY=610,rnd=Math.random,hyp=Math.hypot,
  ROLE=['🛡 Schild','🏹 Bogen','⚔ Schwert','💚 Heiler'],RIC=['🛡','🏹','⚔','💚'],
  BSK=[.65,1,1.3],DIF=[.75,1,1.3],CHG=1.3,SW0=.72,SW1=.95,PERF=.35,SMAX=100,SDR=38,SRG=24,
- RVT=2,RVR=75,HCDT=7,HRG=450,HKR=280,/* Wiederbeleben: Dauer s, Reichweite; Heiler: Abklingzeit Heilkreis, Reichweite Heilstrahl/Heilkreis */
+ RVT=2,RVR=75,HCDT=10,HRG=450,HKR=280,/* Wiederbeleben: Dauer s, Reichweite; Heiler: Abklingzeit Heilkreis, Reichweite Heilstrahl/Heilkreis */
  /* Bosse (Namen in TX_UI.boN) mit je 3 Angriffen: Phase 0 nur die ersten zwei. NBL = Boss-Folge je Option „Bosse 1/2/4“, NBF = Lebensfaktor je Boss */
  BOS=[{ic:'🐲',at:['fire','wave','rain']},{ic:'🤖',at:['laser','bomb','wave2']},{ic:'❄️',at:['shard','icicle','snow']},{ic:'👻',at:['ghost','curse','wave3']}],
  NBL=[[0],[0,3],[0,1,2,3]],NBF=[1,.7,.5],
@@ -1843,7 +1843,7 @@ const shielding=()=>BO.pl.filter(q=>q.role===0&&q.hp>0&&q.hold&&q.sl<=0&&q.sta>0
 const bn=()=>TX_UI.boN[BO.bl[BO.bi]];
 const busy=()=>BO.sel||BO.cd>0||BO.end!=null||BO.kill!=null;
 /* Boss Nr. B.bi vorbereiten: Leben nach Spielerzahl, Stärke, Boss-Anzahl und Position in der Folge */
-function bossInit(B){B.bo=BOS[B.bl[B.bi]];B.mx=B.hp=Math.round(3000*B.pl.length*B.df*NBF[B.nbi]*(1+.1*B.bi)/10)*10;B.pw=B.df**.5*(1+.08*B.bi);
+function bossInit(B){B.bo=BOS[B.bl[B.bi]];B.mx=B.hp=Math.round(2200*B.pl.length**.85*B.df*NBF[B.nbi]*(1+.1*B.bi)/10)*10;B.pw=B.df**.5*(1+.08*B.bi);
  B.ph=0;B.stun=0;B.si=0;B.cur=null;B.nx=2.5;B.fb=[];B.wv=[];B.mt=[];B.lz=[];B.sht=[];B.sl=[];
  B.bx=BXR;B.by=480;B.fd=-1;B.mv=null;B.mvT=MVT[0]+rnd()*3;B.rst=0;B.ra=0;B.wsh=0;B.ent=0}
 /* Boss-Seite: fd = Richtung, in die seine Angriffe fliegen (-1 = Boss rechts). Spielfeld vor dem Boss: fx0..fx1, Vorderkante fr */
@@ -1953,15 +1953,15 @@ function useMain(q){const B=BO;if(!B||busy()||q.hp<=0||q.acd>0||q.spin>0)return;
  else if(q.role===2){q.acd=.45;melee(q,95,35,'255,255,255');beep(cfgG.sfx*.5,0,300)}
  else if(q.role===3){q.acd=.5;/* Heilstrahl zum am stärksten verletzten Mitspieler in Reichweite + schwache Heilkugel auf den Boss */
   let t=null;for(const o of B.pl)if(o!==q&&o.hp>0&&o.hp<o.mh&&Math.abs(o.x-q.x)<HRG&&(!t||o.hp<t.hp))t=o;
-  if(t&&heal(q,t,9))B.hl.push({a:q,b:t,t:.25});
+  if(t){/* zweiter Heiler am selben Ziel heilt nur halb */const h=t.hbT>B.t-.6&&t.hbq!==q?2:4;t.hbT=B.t;t.hbq=q;if(heal(q,t,h))B.hl.push({a:q,b:t,t:.25})}
   (B.sht=B.sht||[]).push({x:q.x+q.dir*30,y:q.y-75,vx:q.dir*620,vy:0,q,t:0,d:8,k:'h'});beep(cfgG.sfx*.4,0,990)}
  else{q.acd=.5;melee(q,75,15,'127,255,255');beep(cfgG.sfx*.5,1,260)}}
 function useSpecial(q){const B=BO;if(!B||busy()||q.hp<=0||q.scd>0||q.spin>0)return;q.scd=.3;q.acd=.5;
  if(q.role===1){arrow(q,-120,25);arrow(q,0,25);arrow(q,120,25);beep(cfgG.sfx*.7,0,1100)}
  else if(q.role===2){q.spin=.6;q.sh=0;q.vy=-1150;q.on=0;beep(cfgG.sfx*.7,0,500)}
- else if(q.role===3){/* Heilkreis: alle in der Nähe +25 (auch selbst), Gefallene halb wiederbelebt */
+ else if(q.role===3){/* Heilkreis: alle in der Nähe +20 (auch selbst), Gefallene halb wiederbelebt */
   if(q.hcd>0){pop(q.x,q.y-150,TX_UI.boCool,'#cfc8ff');return}q.hcd=HCDT;
-  for(const o of B.pl){if(Math.abs(o.x-q.x)>=HKR||o.gone)continue;if(o.hp>0)heal(q,o,25);else o.rv=Math.max(o.rv,RVT*.5)}
+  for(const o of B.pl){if(Math.abs(o.x-q.x)>=HKR||o.gone)continue;if(o.hp>0)heal(q,o,20);else o.rv=Math.max(o.rv,RVT*.5)}
   fx(q.x,q.y-50,30,'#4dff9d',420,.6);beep(cfgG.sfx*.7,0,780)}
  else{(B.sht=B.sht||[]).push({x:q.x+q.dir*40,y:q.y-65,vx:q.dir*560,vy:0,q,t:0,d:40,k:'s',stun:1.6});beep(cfgG.sfx*.7,1,330)}}
 /* ws = Treffer auf die Schwachstelle: doppelter Schaden, eigene Zahl und Funken */
