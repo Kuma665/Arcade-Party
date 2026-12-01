@@ -251,7 +251,7 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-12-01h';
+var VER='v2026-12-01i';
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Es geht gleich weiter…',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boSel:'◀ ▶ wählen · {A} bestätigen · {B} ändern',boHold:'🛡 {A} halten!',
  mute:'Ton an/aus (M)',fs:'Vollbild an/aus',err:'Fehler: ',line:'Zeile ',rot:'📱 ↻<br>Bitte quer drehen',
  credits:'Ein Spiel von Arox Games · Entwickelt von Aram Simon<br><b>Arcade Party</b> '+VER+' · Musik (Pixabay): „That Game Arcade“ von moodmode, „Retro Arcade Game Music“ von mondamusic, „Chiptune Medium Boss“ von nickpanek · Soundeffekte: im Spiel erzeugt<br>Schriften: Bungee, Rajdhani (Google Fonts) · QR-Code: qrcodejs (davidshimjs) · Handy-Verbindung: PeerJS (peerjs.com)'};
@@ -493,7 +493,7 @@ function onMsg(m){if(m&&m.b&&typeof m.id==='string'&&!/^bot/.test(m.id))apKindSe
  if(HG){hgIn(p,dn);return}
  if(st==='flood'&&(!fixed(m.id)||(m.id==='kb'&&TOUCHDEV))){try{$('fl').contentWindow.phoneIn(m.id,p.b)}catch(e){}}
  if(st==='lobby'&&!fixed(p.id)&&((p.b^old)&16384))cycTm(p.id,1);
- if(st==='lobby'){if(dn(512)&&!ned)cycTm(p.id,1);else if(dn(1024)&&!ned)cycTm(p.id,-1);else if(ned&&p.id===ned.id)nedIn(dn);else if(ned&&ned.id===p.id){}else if(dn(16)&&/^gp/.test(p.id)){openNe(p.id)}else if(dn(4)){p.rd=!p.rd;readySnd(p.rd);render();push();checkReady()}else if(p.rd&&dn(8)){p.rd=false;readySnd(false);render();push();checkReady()}else if(p.rd&&(dn(1)||dn(2)||dn(32)||dn(64)||dn(128))){}else if(dn(1)){p.ch=(p.ch+15)%16;render()}else if(dn(2)){p.ch=(p.ch+1)%16;render()}else if(dn(32)){p.hat=((p.hat+2)%17)-1;render()}else if(dn(8)){cyc(p.id,'co',1)}else if(dn(128)){cyc(p.id,'co',-1)}else if(dn(64)){p.hat=((p.hat+17)%17)-1;render()}}
+ if(st==='lobby'){if(dn(512)&&!ned)cycTm(p.id,1);else if(dn(1024)&&!ned)cycTm(p.id,-1);else if(ned&&p.id===ned.id)nedIn(dn);else if(ned&&ned.id===p.id){}else if(dn(16)&&/^gp/.test(p.id)){openNe(p.id)}else if(dn(4)){p.rd=!p.rd;readySnd(p.rd);render();push();checkReady()}else if(p.rd&&dn(8)){p.rd=false;readySnd(false);render();push();checkReady()}else if(p.rd&&(dn(1)||dn(2)||dn(32)||dn(64)||dn(128))){}else if(dn(1)){p.ch=(p.ch+15)%16;saveLook(p);render()}else if(dn(2)){p.ch=(p.ch+1)%16;saveLook(p);render()}else if(dn(32)){p.hat=((p.hat+2)%17)-1;saveLook(p);render()}else if(dn(8)){cyc(p.id,'co',1)}else if(dn(128)){cyc(p.id,'co',-1)}else if(dn(64)){p.hat=((p.hat+17)%17)-1;saveLook(p);render()}}
  else if(st==='menu'){if(BK){if(p.id===BK){if(dn(4))bkYes();else if(dn(8))bkNo()}}else{if(dn(1))mv(-1,0);if(dn(2))mv(1,0);if(dn(32))mv(0,-1);if(dn(64))mv(0,1);if(dn(4))tileA(cur);else if(dn(8)&&!p.id.startsWith('bot'))bkOpen(p)}}
  else if(st==='set'||st==='pre'){const key=dn(1)?'l':dn(2)?'r':dn(32)?'u':dn(64)?'d':dn(4)?'a':dn(8)?'b':'';if(key)(st==='set'?setIn:preIn)(key)}
  else if(GS[st]){GS[st].input(p,dn)}
