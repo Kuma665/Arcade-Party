@@ -251,7 +251,7 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-12-01e';
+var VER='v2026-12-01f';
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Es geht gleich weiter…',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boSel:'◀ ▶ wählen · {A} bestätigen · {B} ändern',boHold:'🛡 {A} halten!',
  mute:'Ton an/aus (M)',fs:'Vollbild an/aus',err:'Fehler: ',line:'Zeile ',rot:'📱 ↻<br>Bitte quer drehen',
  credits:'Ein Spiel von Arox Games · Entwickelt von Aram Simon<br><b>Arcade Party</b> '+VER+' · Musik (Pixabay): „That Game Arcade“ von moodmode, „Retro Arcade Game Music“ von mondamusic, „Chiptune Medium Boss“ von nickpanek · Soundeffekte: im Spiel erzeugt<br>Schriften: Bungee, Rajdhani (Google Fonts) · QR-Code: qrcodejs (davidshimjs) · Handy-Verbindung: PeerJS (peerjs.com)'};
@@ -288,7 +288,7 @@ Object.assign(TX_UI,{teamN:['Team Rot','Team Blau','Team Grün','Team Gelb'],gHs
  thint:{0:'Gemeinsam überleben, das Wasser steigt!',1:'{A} = Bombe. Der letzte Überlebende gewinnt.',2:'{A} = Dash · {B} = Block. Wer runterfliegt, ist raus.',4:'Gemeinsam gegen den Drachen: Schwert, Bogen oder Schild!',3:'{A} / ▲ springen · {B} schubsen. Wer zuerst im Ziel ist, gewinnt.', 5:'Gebiet einkreisen · {A} = Sprint. Fremde Spur kreuzen = Gegner raus!',d:'Tippe {A} so schnell du kannst!'}});
 TN.push(...TX_UI.teamN);
 /* Listen, Optionen, kurze Spieltexte (24.11.2026) */
-Object.assign(TX_UI,{chn:['Roboter','Katze','Eule','Hase','Küken','Fuchs','Alien','Geist','Bär','Pinguin','Drache','Einhorn','Kaktus','Krake','Frosch','Mumie'],hatn:['Zylinder','Krone','Propeller','Pirat','Mütze','Cowboy','Zauberer','Party','Kochmütze','Wikinger','Heiligenschein','Teufel','Sombrero','Eistüte','Kopfhörer','Quietscheente'],themes:['Standard','Retro','Neon','Weihnachten','Silvester'],dn:['Leicht','Normal','Schwer'],rzn:[[1000,'🕳️ Lücken-Hüpfer'],[1950,'🌀 Drehbalken'],[3100,'🎈 Wackel-Plattformen'],[3860,'⬅️ Laufband'],[4560,'🔨 Hammer-Halle'],[5700,'🪜 Himmelstreppe'],[6660,'⚠️ Wackel-Brücke'],[7340,'🏆 Endspurt']],
+Object.assign(TX_UI,{chn:['Roboter','Katze','Eule','Hase','Küken','Fuchs','Alien','Geist','Bär','Pinguin','Drache','Einhorn','Kaktus','Krake','Frosch','Mumie'],hatn:['Zylinder','Krone','Propeller','Pirat','Mütze','Cowboy','Zauberer','Party','Kochmütze','Wikinger','Heiligenschein','Teufel','Sombrero','Eistüte','Kopfhörer','Quietscheente'],themes:['Standard','Retro','Neon','Weihnachten','Silvester'],dn:['Leicht','Normal','Schwer'],rzn:[[1000,'🕳️ Lücken-Hüpfer'],[1950,'🌀 Drehbalken'],[3100,'🎈 Wackel-Plattformen'],[3860,'⬅️ Laufband'],[4600,'🦶 Stampfer-Gang'],[5420,'🔨 Hammer-Halle'],[6600,'🪜 Himmelstreppe'],[7560,'⚠️ Wackel-Brücke'],[8240,'🔀 Gabelung'],[9240,'🏆 Endspurt']],rcut:'⬆ Abkürzung',
  opts:{0:[{k:'diff',n:'Schwierigkeit',v:['Leicht','Normal','Schwer']},{k:'rain',n:'Regen',v:['Aus','An']}],1:[{k:'bots',n:'Bot-Stärke',v:['Schwach','Normal','Stark']}],2:[{k:'sp',n:'Schrumpf-Tempo',v:['Gemütlich','Normal','Hektisch']},{k:'bots',n:'Bot-Stärke',v:['Schwach','Normal','Stark']}],3:[{k:'diff',n:'Schwierigkeit',v:['Leicht','Normal','Schwer']},{k:'bots',n:'Bot-Stärke',v:['Schwach','Normal','Stark']}],4:[{k:'nb',n:'Bosse',v:['1 Boss','2 Bosse','4 Bosse']},{k:'diff',n:'Boss-Stärke',v:['Leicht','Normal','Schwer']},{k:'bots',n:'Bot-Stärke',v:['Schwach','Normal','Stark']}], 5:[{k:'tl',n:'Rundenzeit',v:['60 s','90 s','120 s']},{k:'it',n:'Items',v:['Aus','An']},{k:'bots',n:'Bot-Stärke',v:['Schwach','Normal','Stark']}],11:[{k:'n',n:'Runden',v:['3 Runden','5 Runden','7 Runden']},{k:'pool',n:'Spiele',v:['Hauptspiele','Alle Spiele']}]},
  eqN:['Schwert','Bogen','Schild','Heiler'],eqD:['Nahkampf','aus der Ferne','stoßen & betäuben','heilt & belebt'],boRevd:'💚 Wieder da!',boHealT:' Heilung',boDmgT:' Schaden',boCool:'⏳',uPts:'Punkte',uSec:'Sek.',uTaps:'Taps',rnd1:'Runde',rndN:'Runden',nmPl:'Spieler',tmCol:'Teamfarbe',noTeam:'Kein Team',go:'Los!',nmBot:'Bot ',tmScore:'Team-Punktzahl: ',connecting:'Verbinde…',interim:'Zwischenstand',pt1:'Punkt',draw:'Unentschieden',drawX:'🤝 Unentschieden!',drawH:'🤝 Unentschieden',wins:' gewinnt',
  plop:'Plumps!',finish:'ZIEL',goBig:'LOS!',parry:'PARADE!',blocked:'Geblockt!',clash:'Zusammenprall!',voteA:'✔ nochmal',voteB:'✔ Menü',ready:'✔ bereit',tourWinT:'🏆 Turniersieger: ',tourWinner:'🏆 Turniersieger',winnerBig:'🏆 SIEGER!',winner:'🏆 Sieger',bossDown:'🏆 BOSS BESIEGT!',sudden:'🔥 SUDDEN DEATH!',
@@ -341,7 +341,7 @@ let REC={},TOT={},HSL=[];
 try{const s=JSON.parse(localStorage.getItem('pa_hs')||'null');if(s){REC=s.r||{};TOT=s.t||{}}}catch(e){}
 const saveHS=()=>{try{localStorage.setItem('pa_hs',JSON.stringify({r:REC,t:TOT}))}catch(e){}};
 const unitOf=i=>(i===0||String(i).startsWith('0-'))?TX_UI.uPts:(i===3||i===4||/^[34]-/.test(i))?TX_UI.uSec:i===5?'%':TX_UI.uTaps;
-const DN=TX_UI.dn,recKey=i=>i===0?'0-'+gset[0].diff+'-'+(gset[0].rain?1:0):i===4&&gset[4].nb?'4-'+gset[4].nb:i===3&&gset[3].diff!=null&&gset[3].diff!==1?'3-'+gset[3].diff:String(i);
+const DN=TX_UI.dn,recKey=i=>i===0?'0-'+gset[0].diff+'-'+(gset[0].rain?1:0):i===4&&gset[4].nb?'4-'+gset[4].nb:i===3?'3b-'+(gset[3].diff!=null?gset[3].diff:1):String(i);
 let mqOk=0;let GV={n:Date.now()%1e9,p:[40]},cdL=-1;function gbuzz(p){GV={n:GV.n+1,p};list().forEach(q=>{push1(q);gpRumble(q.id,p)})}
 function cdTick(n){if(n===cdL)return;cdL=n;gbuzz(n>0?[40]:[180])}
 let RV={},RVt=0;
@@ -377,7 +377,7 @@ function addTot(p,pt){if(p.id.startsWith('bot'))return;const e=TOT[p.name]||(TOT
 function renderHS(){
  HSL=Object.entries(TOT).sort((a,b)=>b[1].pts-a[1].pts).slice(0,8).map(([n,e])=>({name:n,pts:e.pts,n:e.n,slot:e.slot||0,ch:e.ch,hat:e.hat==null?-1:e.hat}));
  $('hstot').innerHTML=HSL.length?HSL.map((e,i)=>`<li style="--c:${COL[e.slot%16]}"><span class="n">${i+1}.</span><canvas class="pv" width="144" height="184" data-hs="${i}"></canvas>${esc(e.name)} <small>${e.n} ${e.n===1?TX_UI.rnd1:TX_UI.rndN}</small><b>${e.pts}</b></li>`).join(''):'<li style="--c:var(--ln)"><small>'+TX_UI.noPts+'</small></li>';
- const rs=[];GAMES.forEach((g,i)=>{if(i===0)[0,1,2].forEach(d=>[1,0].forEach(r=>{if(REC['0-'+d+'-'+r])rs.push([g[2]+' '+g[0]+' · '+DN[d]+(r?TX_UI.rain:TX_UI.noRain),'0-'+d+'-'+r,0])}));else if(i===4)['4','4-1','4-2'].forEach((k,b)=>{if(REC[k])rs.push([g[2]+' '+g[0]+' · '+TX_UI.opts[4][0].v[b],k,4])});else if(i===3)['3-0','3','3-2'].forEach((k,d)=>{if(REC[k])rs.push([g[2]+' '+g[0]+' Â· '+DN[d],k,3])});else if(REC[i])rs.push([g[2]+' '+g[0],String(i),i])});
+ const rs=[];GAMES.forEach((g,i)=>{if(i===0)[0,1,2].forEach(d=>[1,0].forEach(r=>{if(REC['0-'+d+'-'+r])rs.push([g[2]+' '+g[0]+' · '+DN[d]+(r?TX_UI.rain:TX_UI.noRain),'0-'+d+'-'+r,0])}));else if(i===4)['4','4-1','4-2'].forEach((k,b)=>{if(REC[k])rs.push([g[2]+' '+g[0]+' · '+TX_UI.opts[4][0].v[b],k,4])});else if(i===3)['3b-0','3b-1','3b-2'].forEach((k,d)=>{if(REC[k])rs.push([g[2]+' '+g[0]+' · '+DN[d],k,3])});else if(REC[i])rs.push([g[2]+' '+g[0],String(i),i])});
  $('hsrec').innerHTML=rs.length?rs.map(x=>{const r=REC[x[1]];return `<li style="--c:var(--gold)"><span>${esc(x[0])}</span> <small>${esc(r.who)}</small><b>${r.v} ${unitOf(x[2])}</b></li>`}).join(''):'<li style="--c:var(--ln)"><small>'+TX_UI.noRecs+'</small></li>'}
 const CHN=TX_UI.chn,HATN=TX_UI.hatn;
 const TCO=[0,8,2,4],SUBS={0:[5,12,3],2:[11,9],4:[15,5],8:[1,6]};
@@ -1077,32 +1077,67 @@ function bmDraw(){const B=BM,cv=$('bc'),TF=Math.floor(Math.min(apPW()/BW,innerHe
  if(B.end!=null){const w=B.pl.find(q=>q.al);c.font=`${T*1.1}px Bungee,sans-serif`;c.fillStyle='#ffc83d';c.fillText(w?'🏆 '+(TMON&&w.p.tm?TN[w.p.tm-1]:w.p.name):TX_UI.draw,W/2,H/2)}G('transparent',0)}
 
 /* ===== Hindernisrennen (Watschel-Stil, 2D, bis 8 Spieler) ===== */
-const RW=1280,RH=720,RFIN=7800,RGY=560,RCP=[[300,560],[1100,560],[1980,560],[3000,560],[3920,560],[4620,560],[5620,560],[6140,440],[6560,540],[7400,560]],
+const RW=1280,RH=720,RFIN=9700,RGY=560,RCP=[[300,560],[1100,560],[1980,560],[3000,560],[3920,560],[4620,560],[5440,560],[6520,560],[7040,440],[7460,540],[8300,560]],
 RZN=TX_UI.rzn;
 let RC=null;
-/* Schwierigkeit (gset[3].diff): sp Grundtempo der Hindernisse, ramp Zuwachs bis zum Ziel, L Balkenlänge, mp Plattformtempo, cv Laufband, ft Fallplatten-Wartezeit, pw/st/inv Treffer (Rückstoß immer nach hinten), buf Zeitpuffer unter Balken, hm max. Hammer-Tempo */
-const RDF=[{sp:.85,ramp:0,L:115,mp:.9,cv:.75,ft:.7,pw:.85,st:.32,inv:1.6,buf:.3,hm:1},{sp:1,ramp:.35,L:124,mp:1,cv:1,ft:.55,pw:1,st:.4,inv:1.3,buf:.2,hm:1.4},{sp:1.3,ramp:.5,L:124,mp:1.4,cv:1,ft:.4,pw:1.3,st:.5,inv:1.1,buf:.1,hm:1.45}];
+/* Schwierigkeit (gset[3].diff): sp Grundtempo der Hindernisse, ramp Zuwachs bis zum Ziel, L Balkenlänge, mp Plattformtempo, cv Laufband, ft Fallplatten-Wartezeit, pw/st/inv Treffer (Rückstoß immer nach hinten), buf Zeitpuffer unter Balken, hm max. Hammer-Tempo,
+   su/ss/sr Stampfer oben warten/wackeln/hochfahren (s), pi Schieber-Pause (s) */
+const RDF=[{sp:.85,ramp:0,L:115,mp:.9,cv:.75,ft:.7,pw:.85,st:.32,inv:1.6,buf:.3,hm:1,su:2,ss:.65,sr:1.5,pi:1.9},{sp:1,ramp:.35,L:124,mp:1,cv:1,ft:.55,pw:1,st:.4,inv:1.3,buf:.2,hm:1.4,su:1.5,ss:.5,sr:1.2,pi:1.4},{sp:1.3,ramp:.5,L:124,mp:1.4,cv:1,ft:.4,pw:1.3,st:.5,inv:1.1,buf:.1,hm:1.45,su:1,ss:.4,sr:.9,pi:.9}];
 const rcDf=()=>RDF[gset[3]&&gset[3].diff!=null?gset[3].diff:1]||RDF[1];
 function rcLevel(){const S=[],D=rcDf(),
  gr=(x,w,cv)=>S.push({x,y:RGY,w,h:RH-RGY,k:'g',cv:(cv||0)*D.cv,dx:0}),
  pf=(x,y,w)=>S.push({x,y,w,h:22,k:'p',cv:0,dx:0}),
  mp=(x,y,w,amp,sp,ph)=>S.push({bx:x,x,y,w,h:22,k:'m',amp,sp:sp*D.mp,ph,cv:0,dx:0}),
  ft=(x,w)=>S.push({x,y:RGY,by:RGY,w,h:22,k:'f',st:0,tm:0,vy:0,cv:0,dx:0});
- /* 1 Start · 2 Lücken-Hüpfer · 3 Drehbalken · 4 Wackel-Plattformen · 5 Laufband · 6 Hammer-Halle · 7 Himmelstreppe · 8 Wackel-Brücke · 9 Endspurt */
+ /* 1 Start · 2 Lücken-Hüpfer · 3 Drehbalken · 4 Wackel-Plattformen · 5 Laufband · 6 Stampfer-Gang · 7 Hammer-Halle · 8 Himmelstreppe · 9 Wackel-Brücke · 10 Gabelung · 11 Endspurt */
  gr(0,950);gr(1040,230);gr(1360,210);gr(1660,200);gr(1950,1080);
  /* Wackel-Plattformen: jede Lücke höchstens ~165 px (Sprungweite ~180), Abpassen hilft, ist aber nie Pflicht */
  mp(3110,560,150,35,1.3,0);mp(3340,525,150,45,1.1,2);mp(3570,490,150,40,1.4,4);
- gr(3800,760,-90);gr(4560,1100);
- pf(5750,540,110);pf(5930,490,110);pf(6110,440,110);mp(6300,480,100,40,1.4,0);pf(6510,540,110);
- ft(6690,110);ft(6840,110);ft(6990,110);ft(7140,110);gr(7340,760);
+ gr(3800,760,-90);gr(4560,2000);
+ pf(6650,540,110);pf(6830,490,110);pf(7010,440,110);mp(7200,480,100,40,1.4,0);pf(7410,540,110);
+ ft(7590,110);ft(7740,110);ft(7890,110);ft(8040,110);
+ /* Gabelung (01.12.2026): unten Laufband gegen die Laufrichtung (sicher, langsamer), oben über eine Stufe auf schmale Plattformen (y 400, vom Boden aus nicht erreichbar) mit Schiebern; wer runtergestoßen wird, landet auf dem Laufband */
+ gr(8240,200);gr(8440,720,-120);gr(9160,840);
+ pf(8380,480,100);pf(8540,400,90);pf(8740,400,90);pf(8940,400,90);pf(9150,400,100);
  /* Fairness (01.12.2026): Balken-Ende reicht nur bis 530 (Trefferzone ~±50 px um die Achse), Hämmer mit ~80 px sicherer Lücke dazwischen und überspringbar */
  /* Tempo steigt zum Ziel hin (ramp). Balken-Drehzahl wird so begrenzt, dass das sichere Fenster immer zum Durchlaufen reicht (inkl. Laufband + 0,2 s Puffer). */
  const fx=x=>D.sp*(1+D.ramp*x/RFIN),
-  B=[[2260,1.5,0],[2560,-1.7,1.5],[2860,1.9,3],[4200,1.3,0],[7480,1.9,0],[7700,-2.1,1]].map(([x,w,a0])=>{
+  B=[[2260,1.5,0],[2560,-1.7,1.5],[2860,1.9,3],[4200,1.3,0],[9380,1.9,0],[9600,-2.1,1]].map(([x,w,a0])=>{
    const g=S.find(s=>s.k==='g'&&x>=s.x&&x<s.x+s.w),v=190+(g?g.cv:0),dx=Math.sqrt(Math.max(0,(D.L+20)**2-131**2)),
     wm=(Math.PI-2*Math.atan(dx/131))/((2*dx+26)/v+D.buf);
    return{x,y:410,L:D.L,w:Math.sign(w)*Math.min(Math.abs(w)*fx(x),wm),a0}});
- return{S,B,H:[4780,5140,5500].map((x,i)=>({x,y:270,L:260,A:.8,T:2.6/Math.min(D.hm,fx(x)),ph:i*1.9}))}}
+ return{S,B,H:[5680,6040,6400].map((x,i)=>({x,y:270,L:260,A:.8,T:2.6/Math.min(D.hm,fx(x)),ph:i*1.9})),
+  /* Stampfer (Mitte x, Breite w, Unterkante oben top, Phase ph als Anteil der Periode) und Schieber (Gehäuse links bei ax, Höhe y) */
+  T:[4800,5060,5320].map((x,i)=>({x,w:120,top:300,ph:[0,.37,.71][i],lk:0})),P:[8644,8844,9044].map((ax,i)=>({ax,y:381,ph:i*.33}))}}
+/* Gefahren als reine Funktion der Zeit (gleich für Treffer, Zeichnen und Bot-Vorausschau). Stampfer: [Unterkante, Phase 0 oben/1 wackelt/2 fällt/3 unten/4 fährt hoch] */
+const RSG=2600,RSD=.35,RPE=76;
+function stY(s,t){const D=RC.df||RDF[1],fa=Math.sqrt(2*(RGY-s.top)/RSG),P=D.su+D.ss+fa+RSD+D.sr;let u=((t/P+s.ph)%1+1)%1*P;
+ if(u<D.su)return[s.top,0];u-=D.su;if(u<D.ss)return[s.top,1];u-=D.ss;if(u<fa)return[Math.min(RGY,s.top+.5*RSG*u*u),2];u-=fa;if(u<RSD)return[RGY,3];u-=RSD;return[RGY-(RGY-s.top)*u/D.sr,4]}
+/* Schieber: [Ausfahrweite, Phase 0 drin/1 Warnung/2 schießt raus/3 hält/4 fährt zurück] */
+function psE(p,t){const D=RC.df||RDF[1],P=D.pi+1.35;let u=((t/P+p.ph)%1+1)%1*P;
+ if(u<D.pi)return[0,0];u-=D.pi;if(u<.45)return[6,1];u-=.45;if(u<.1)return[6+(RPE-6)*u/.1,2];u-=.1;if(u<.35)return[RPE,3];u-=.35;return[RPE*(1-u/.45),4]}
+const hmP=(h,t)=>{const th=h.A*Math.sin(Math.PI*2*t/h.T+h.ph);return[h.x+Math.sin(th)*h.L,h.y+Math.cos(th)*h.L]};
+/* Figurenkasten (x,y = links oben, 26×38) zur Zeit t: Treffer? -> [Rückstoß, Hochwurf] oder 0. Hammer: Kugel r 36 gegen leicht verkleinerten Kasten. */
+function rcHz(x,y,t){const R=RC;
+ for(const h of R.H){if(Math.abs(h.x-x)>330)continue;const[hx,hy]=hmP(h,t),nx=Math.max(x+3,Math.min(x+23,hx)),ny=Math.max(y+3,Math.min(y+35,hy));if(Math.hypot(nx-hx,ny-hy)<36)return[340,280]}
+ for(const s of R.T){if(x+23<s.x-s.w/2||x+3>s.x+s.w/2)continue;if(stY(s,t)[0]>y+3)return[300,180]}
+ for(const p of R.P){if(x+3>p.ax||x+23<p.ax-RPE-12)continue;const e=psE(p,t)[0];if(e>10&&x+23>p.ax-e-12&&y+3<p.y+16&&y+35>p.y-16)return[380,60]}
+ return 0}
+/* Bot-Hilfen: oberste Fläche unter den Füßen f bei x (Zeit T), Sprung zur höheren Stufe in der Gabelung */
+const RSL=[];/* Flächen in Bot-Nähe (wird pro Entscheidung neu gefüllt) */
+function rcSurf(cx,f,T,L){let b=1e9;for(const s of L||RC.S){if(s.k==='f'&&s.st>=2)continue;const sx=s.k==='m'?s.bx+s.amp*Math.sin(T*s.sp+s.ph):s.x;if(cx>sx-9&&cx<sx+s.w+9&&s.y>=f-8&&s.y<b)b=s.y}return b}
+function rcUpJ(cx,f){if(cx<8200||cx>9300)return 0;for(const s of RC.S)if(s.k==='p'&&s.y<f-50&&s.y>f-100&&s.x>cx+40&&s.x<cx+90)return 1;return 0}
+/* Vorausschau-Plan: w0 s stehen bleiben, dann laufen; ja = Sprung ja s nach dem Loslaufen (null = nur nötige Sprünge an Kanten/Stufen).
+   Ergebnis: Zeit bis zum ersten Treffer/Absturz, 1e9 = H s lang sicher */
+function rcSim(q,w0,ja,H){const R=RC,v=235*q.sk,cv=(q.on&&q.ground&&q.ground.cv)||0;let x=q.x,f=q.y+38,vy=q.on?0:q.vy,on=q.on,jd=ja==null;
+ for(let t=0;t<H;t+=.05){const T=R.t+t,cx=x+13,run=t>=w0-1e-6;
+  if(on&&run){if(!jd&&t-w0>=ja-1e-6){jd=1;vy=-570;on=false}else if(rcSurf(cx+46,f,T,RSL)-f>110||(q.ai.up&&rcUpJ(cx,f))){vy=-570;on=false}}
+  x+=((run?v:0)+(on?cv:0))*.05;
+  if(on&&rcSurf(x+13,f-2,T,RSL)>f+2)on=false;
+  if(!on){vy=Math.min(vy+75,900);const nf=f+vy*.05;if(vy>=0){const g=rcSurf(x+13,f,T,RSL);if(g<=nf){f=g;vy=0;on=true}else f=nf}else f=nf}
+  if(f>720||rcHz(x,f-38,T+.05))return t+.05}
+ return 1e9}
+const RPW=[0,.15,.3,.5],RPJ=[null,0,.1,.2,.3,.45,.6];
 const rcFx=(x,y,n,c,sp,L)=>{for(let i=0;i<n;i++){const a=Math.random()*6.283,v=(.3+Math.random())*sp*60;RC.pa.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-120,t:L||.6,L:L||.6,c,s:3+Math.random()*4})}};
 const rcPop=(x,y,s,c)=>RC.tx.push({x,y,s,c:c||'#ffc83d',t:1.6})
 const RZ=2.2;/* maximales Rauszoomen: 2.2-fache Bildbreite */
@@ -1126,9 +1161,20 @@ function rcBot(q,dt){const R=RC;q.at-=dt;
   /* Balken abpassen: vor der Achse warten, solange ein Ende nach unten zeigt oder gleich zeigen wird; Hammer überspringen, wenn die Kugel tief und nah ist */
   for(const b of R.B){const d=b.x-cx;if(d<15||d>150)continue;const v=235*q.sk+((q.ground&&q.ground.cv)||0);
    for(let t=0;t<1.6;t+=.08){const e=d-v*t;if(e<-65)break;if(e<65&&Math.abs(Math.sin(b.a0+b.w*(R.t+t)))>.88){q.ai.w=1;break}}}
-  for(const h of R.H){const th=h.A*Math.sin(Math.PI*2*R.t/h.T+h.ph),hx=h.x+Math.sin(th)*h.L,hy=h.y+Math.cos(th)*h.L;if(hy>440&&Math.abs(hx-cx)<120)q.ai.j=1}
+  /* Gabelung: starke Bots nehmen öfter den oberen Weg */
+  if(q.ai.up==null&&cx>8100)q.ai.up=Math.random()<Math.max(.1,Math.min(.9,(q.sk-.7)/.4));
+  if(q.ai.up&&q.on&&rcUpJ(cx,f)){q.ai.j=1;q.ai.hj=.3}
+  /* Hammer, Stampfer, Schieber: ersten Plan nehmen, der 1,2 s sicher ist (sonst den, der am längsten hält) */
+  if(R.H.some(h=>Math.abs(h.x-cx)<420)||R.T.some(s=>s.x-cx>-90&&s.x-cx<300)||R.P.some(p=>p.ax-cx>-30&&p.ax-cx<300&&Math.abs(p.y-f)<120)){
+   RSL.length=0;for(const s of R.S)if(s.x+s.w>cx-120&&s.x<cx+420+(s.amp||0))RSL.push(s);
+   let bw=0,bj=null,bs=-1;
+   pl:for(const w0 of RPW)for(const ja of RPJ){if(ja===0&&w0===0&&!q.on)continue;const s=rcSim(q,w0,ja,1.2);if(s>bs){bs=s;bw=w0;bj=ja}if(s>=1e9)break pl}
+   if(bw>0){q.ai.w=1;q.ai.j=0}else if(bj===0){q.ai.j=1;q.ai.w=0;q.ai.hj=.3}}
   q.ai.s=0;if(Math.random()<.05)for(const o of R.pl)if(o!==q&&!o.out&&!o.fin&&(o.x-q.x)>0&&(o.x-q.x)<50&&Math.abs(o.y-q.y)<40)q.ai.s=1}
- return{l:0,r:q.ai.w?0:1,j:q.ai.j|0,s:q.ai.s|0}}
+ q.ai.hj=(q.ai.hj||0)-dt;
+ /* Beim Warten Position halten (sonst schiebt ein Laufband den Bot immer wieder zurück) */
+ if(!q.ai.w)q.ai.wx=null;else if(q.ai.wx==null)q.ai.wx=q.x;
+ return{l:0,r:q.ai.w?(q.x<q.ai.wx-4?1:0):1,j:(q.ai.j||q.ai.hj>0)|0,s:q.ai.s|0}}
 function rcPlayer(q,dt){const R=RC,f=q.fin,b=q.bot?0:((P[q.p.id]||{}).b|0),
  inp=f?{l:0,r:0,j:0,s:0}:q.bot?rcBot(q,dt):{l:b&1,r:b&2,j:(b&4)||(b&32),s:(b&8)||(b&128)};
  q.inv=Math.max(0,q.inv-dt);q.gr=Math.max(0,(q.gr||0)-dt);q.cdS=Math.max(0,q.cdS-dt);q.st=Math.max(0,q.st-dt);q.sq*=Math.exp(-dt*9);
@@ -1171,10 +1217,10 @@ function rcUpd(dt){const R=RC;R.tt+=dt;
  rcPush();
  for(const q of R.pl){if(q.out||q.fin)continue;const cx=q.x+13,cy=q.y+19;
   for(const b of R.B){const a=b.a0+b.w*R.t,dx=Math.cos(a)*b.L,dy=Math.sin(a)*b.L;if(rcSeg(cx,cy,b.x-dx,b.y-dy,b.x+dx,b.y+dy)<20)rcHit(q,-1,300,260)}
-  /* Hammer: Kugel (r 36) gegen leicht verkleinerten Figurenkasten statt großzügigem Kreis um die Mitte */
-  for(const h of R.H){const ph=Math.PI*2*R.t/h.T+h.ph,th=h.A*Math.sin(ph),hx=h.x+Math.sin(th)*h.L,hy=h.y+Math.cos(th)*h.L,
-   nx=Math.max(q.x+3,Math.min(q.x+23,hx)),ny=Math.max(q.y+3,Math.min(q.y+35,hy));
-   if(Math.hypot(nx-hx,ny-hy)<36)rcHit(q,-1,340,280)}}
+  /* Hammer, Stampfer, Schieber (rcHz) */
+  const hz=rcHz(q.x,q.y,R.t);if(hz)rcHit(q,-1,hz[0],hz[1])}
+ /* Stampfer-Aufprall: Staub + dumpfer Ton, nur wenn im Bild */
+ for(const s of R.T){const k=stY(s,R.t)[1];if(k===3&&s.lk===2&&s.x>R.cam-80&&s.x<R.cam+R.vw+80){rcFx(s.x-s.w/2,RGY-4,6,'#c8bef0',4,.5);rcFx(s.x+s.w/2,RGY-4,6,'#c8bef0',4,.5);beep(cfgG.sfx*.7,1,70)}s.lk=k}
  const act=R.pl.filter(q=>!q.out&&!q.fin),set=act.length?act:R.pl.filter(q=>!q.out);
  for(const q of R.pl){if(!q.out||q.bot)continue;const bb=(P[q.p.id]||{}).b|0,dnA=(bb&4)&&!q.fh;q.fh=!!(bb&4);q.fcd=Math.max(0,(q.fcd||0)-dt);if(dnA&&q.fcd<=0&&act.length&&R.go){const t=act.reduce((a,z)=>z.x<a.x?z:a);t.bst=2;q.fcd=6;rcPop(t.x,t.y-50,TX_UI.tailwind+q.p.name.slice(0,8),'#7fe3ff');padBuzz(q.p);beep(cfgG.sfx,0,660)}}
  if(set.length){const ref=Math.max(...set.map(q=>q.x)),rear=Math.min(...set.map(q=>q.x));R.ref=ref;
@@ -1182,7 +1228,7 @@ function rcUpd(dt){const R=RC;R.tt+=dt;
   /* Erst rauszoomen: die Bildbreite wächst mit dem Abstand zwischen Erstem und Letztem (bis RZ). Erst wenn das nicht mehr reicht, fliegt der Letzte raus. */
   const vt=Math.max(RW*1.15,Math.min(RW*RZ,ref-rear+160));R.vw+=(vt-R.vw)*Math.min(1,dt*(vt>R.vw?6:1.5));
   const VW=R.vw,lo=ref-VW+90,hi=rear-70,pref=ref-VW*.5;
-  let tg=Math.max(lo,Math.min(hi,pref));tg=Math.max(0,Math.min(tg,8100-VW));R.cam+=(tg-R.cam)*Math.min(1,dt*5)}
+  let tg=Math.max(lo,Math.min(hi,pref));tg=Math.max(0,Math.min(tg,RFIN+300-VW));R.cam+=(tg-R.cam)*Math.min(1,dt*5)}
  if(R.end==null){if(R.fT!=null)R.tl=15-(R.t-R.fT);
   if((R.fT!=null&&R.tl<=0)||!act.length||R.t>180){R.end=3;bmJingle()}}
  else if((R.end-=dt)<=0)rcFin()}
@@ -1230,10 +1276,27 @@ function rcDraw(){const R=RC,cv=$('rcv'),sc=Math.min(apPW()/RW,innerHeight/RH),p
    c.fillStyle=s.cv?'#ffc83d':'#18c9e8';c.fillRect(s.x,s.y,s.w,8);
    if(s.cv){c.fillStyle='#1a1030';const d=Math.sign(s.cv),x0=s.x+((R.tt*s.cv)%32+32)%32-32;for(let x=x0;x+16<=s.x+s.w;x+=32){if(x<s.x)continue;c.beginPath();c.moveTo(x+(d<0?14:4),s.y+1);c.lineTo(x+(d<0?4:14),s.y+4);c.lineTo(x+(d<0?14:4),s.y+7);c.fill()}}}
   else{c.fillStyle=s.k==='m'?'#18c9e8':s.k==='f'?(s.st===1?'#ff4a2e':'#ff8c28'):'#ff2d95';c.beginPath();c.roundRect(s.x+sh,s.y,s.w,s.h,8);c.fill();c.fillStyle='#ffffff55';c.fillRect(s.x+6+sh,s.y+3,s.w-12,4)}}
+ /* Stampfer: Schatten wird beim Fallen dunkler, Wackeln = Warnung */
+ for(const s of R.T){if(s.x<cam-200||s.x>cam+VW+200)continue;const[b,k]=stY(s,R.t),sh=k===1?Math.sin(R.tt*55)*3:0,x0=s.x-s.w/2+sh,w=s.w;
+  c.fillStyle='rgba(0,0,0,'+(.18+.4*(b-s.top)/(RGY-s.top)).toFixed(2)+')';c.beginPath();c.ellipse(s.x,RGY+3,w*.55,7,0,0,7);c.fill();
+  c.fillStyle='#4b3f8f';c.fillRect(s.x-7+sh,0,14,b-110);c.fillStyle='#c8bef044';c.fillRect(s.x-3+sh,0,4,b-110);
+  c.fillStyle=k===1?'#5c4bb0':'#3a2f7a';c.beginPath();c.roundRect(x0,b-110,w,110,12);c.fill();
+  c.fillStyle='#ffc83d';c.fillRect(x0,b-22,w,22);c.fillStyle='#1a1030';
+  for(let i=0;i<w;i+=24){c.beginPath();c.moveTo(x0+i,b);c.lineTo(x0+Math.min(w,i+12),b);c.lineTo(x0+Math.min(w,i+24),b-22);c.lineTo(x0+Math.min(w,i+12),b-22);c.fill()}
+  for(const ex of[-24,24]){c.fillStyle='#fff';c.beginPath();c.arc(s.x+ex+sh,b-66,12,0,7);c.fill();c.fillStyle=k===1?'#ff4a2e':'#1a1030';c.beginPath();c.arc(s.x+ex+sh,b-61,6,0,7);c.fill()}
+  c.strokeStyle='#1a1030';c.lineWidth=5;c.beginPath();c.moveTo(s.x-38+sh,b-86);c.lineTo(s.x-12+sh,b-78);c.moveTo(s.x+38+sh,b-86);c.lineTo(s.x+12+sh,b-78);c.stroke()}
+ /* Schieber: Licht grün = ruhig, blinkt = gleich, rot = draußen */
+ for(const p of R.P){if(p.ax<cam-150||p.ax>cam+VW+150)continue;const[e,k]=psE(p,R.t),tr=k===1?Math.sin(R.tt*60)*2:0;
+  c.fillStyle='#4b3f8f';c.fillRect(p.ax+12,0,6,p.y-18);
+  c.fillStyle='#c8bef0';c.fillRect(p.ax-e,p.y-4,e+4,8);
+  c.fillStyle='#ff2d95';c.beginPath();c.roundRect(p.ax-e-12+tr,p.y-16,14,32,4);c.fill();c.fillStyle='#ffc83d';c.fillRect(p.ax-e-12+tr,p.y-16,4,32);
+  c.fillStyle='#3a2f7a';c.beginPath();c.roundRect(p.ax,p.y-18,30,36,6);c.fill();
+  c.fillStyle=k===0?'#3ddc6a':k===1&&Math.sin(R.tt*30)<0?'#ffc83d':'#ff4a2e';c.beginPath();c.arc(p.ax+15,p.y,6,0,7);c.fill()}
+ if(cam+VW>8200&&cam<8500){c.fillStyle='#c8bef0';c.fillRect(8318,470,4,90);T(TX_UI.rcut,8320,462,'700 24px Rajdhani,sans-serif','#3ddc6a','center')}
  for(const b of R.B){if(b.x<cam-200||b.x>cam+VW+200)continue;const a=b.a0+b.w*R.t,dx=Math.cos(a)*b.L,dy=Math.sin(a)*b.L;
   c.lineCap='round';c.strokeStyle='#ff2d95';c.lineWidth=16;c.beginPath();c.moveTo(b.x-dx,b.y-dy);c.lineTo(b.x+dx,b.y+dy);c.stroke();c.strokeStyle='#ffc83d';c.lineWidth=6;c.stroke();c.lineCap='butt';
   c.fillStyle='#fff';c.beginPath();c.arc(b.x,b.y,9,0,7);c.fill()}
- for(const h of R.H){if(h.x<cam-450||h.x>cam+VW+450)continue;const th=h.A*Math.sin(Math.PI*2*R.t/h.T+h.ph),hx=h.x+Math.sin(th)*h.L,hy=h.y+Math.cos(th)*h.L;
+ for(const h of R.H){if(h.x<cam-450||h.x>cam+VW+450)continue;const[hx,hy]=hmP(h,R.t);
   c.fillStyle='#4b3f8f';c.fillRect(h.x-14,h.y-14,28,14);c.strokeStyle='#c8bef0';c.lineWidth=5;c.beginPath();c.moveTo(h.x,h.y);c.lineTo(hx,hy);c.stroke();
   c.shadowColor='#ff2d95';c.shadowBlur=16*apFX;c.fillStyle='#ff2d95';c.beginPath();c.arc(hx,hy,36,0,7);c.fill();c.shadowBlur=0;c.fillStyle='#ffffff55';c.beginPath();c.arc(hx-10,hy-12,10,0,7);c.fill();
   c.strokeStyle='#ffc83d';c.lineWidth=4;c.beginPath();c.arc(hx,hy,36,0,7);c.stroke()}
@@ -1735,7 +1798,7 @@ window.startFk=function(){let l=list();if(!l.length)return;if(l.length<2){addBot
 
 function startRace(){if(!T)ST={};cdL=-1;const l=list();if(!l.length)return;const lv=rcLevel();
  const pl=l.map(p=>({p,bot:p.id.startsWith('bot'),x:60+p.slot*44,y:RGY-38,vx:0,vy:0,on:true,ground:null,dir:1,st:0,inv:0,cdS:0,sq:0,rot:0,sh:0,jh:0,buf:0,coy:.1,cp:0,fin:0,ft:0,out:0,sk:(.82+Math.random()*.16)*[.86,1,1.1][gset[3].bots],at:0,ai:{}}));
- RC={S:lv.S,B:lv.B,H:lv.H,df:rcDf(),pl,order:[],pa:[],tx:[],cam:0,vw:RW,cd:3,t:0,tt:0,fT:null,tl:15,end:null,done:0,pz:0,pzi:0,go:0,last:performance.now(),
+ RC={S:lv.S,B:lv.B,H:lv.H,T:lv.T,P:lv.P,df:rcDf(),pl,order:[],pa:[],tx:[],cam:0,vw:RW,cd:3,t:0,tt:0,fT:null,tl:15,end:null,done:0,pz:0,pzi:0,go:0,last:performance.now(),
   stars:Array.from({length:90},()=>[Math.random()*RW,Math.random()*420,1+Math.random()*2,.2+Math.random()*.6])};
  show('rc');requestAnimationFrame(rcLoop)}
 function rcLoop(now){{const fw=flWin();if(fw)fw.APHOLD=!!(st==='rc'&&RC&&RC.pz&&!RC.done)}if(st!=='rc'||!RC||RC.done)return;const dt0=Math.min(.05,(now-RC.last)/1000);RC.last=now;let dt=dt0;if(RC.slo>0){RC.slo-=dt0;dt=dt0*.3}
