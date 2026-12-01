@@ -251,7 +251,7 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-12-01g';
+var VER='v2026-12-01h';
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Es geht gleich weiter…',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boSel:'◀ ▶ wählen · {A} bestätigen · {B} ändern',boHold:'🛡 {A} halten!',
  mute:'Ton an/aus (M)',fs:'Vollbild an/aus',err:'Fehler: ',line:'Zeile ',rot:'📱 ↻<br>Bitte quer drehen',
  credits:'Ein Spiel von Arox Games · Entwickelt von Aram Simon<br><b>Arcade Party</b> '+VER+' · Musik (Pixabay): „That Game Arcade“ von moodmode, „Retro Arcade Game Music“ von mondamusic, „Chiptune Medium Boss“ von nickpanek · Soundeffekte: im Spiel erzeugt<br>Schriften: Bungee, Rajdhani (Google Fonts) · QR-Code: qrcodejs (davidshimjs) · Handy-Verbindung: PeerJS (peerjs.com)'};
@@ -288,7 +288,7 @@ Object.assign(TX_UI,{teamN:['Team Rot','Team Blau','Team Grün','Team Gelb'],gHs
  thint:{0:'Gemeinsam überleben, das Wasser steigt!',1:'{A} = Bombe. Der letzte Überlebende gewinnt.',2:'{A} = Dash · {B} = Block. Wer runterfliegt, ist raus.',4:'Gemeinsam gegen den Drachen: Schwert, Bogen oder Schild!',3:'{A} / ▲ springen · {B} schubsen. Wer zuerst im Ziel ist, gewinnt.', 5:'Gebiet einkreisen · {A} = Sprint. Fremde Spur kreuzen = Gegner raus!',d:'Tippe {A} so schnell du kannst!'}});
 TN.push(...TX_UI.teamN);
 /* Listen, Optionen, kurze Spieltexte (24.11.2026) */
-Object.assign(TX_UI,{chn:['Roboter','Katze','Eule','Hase','Küken','Fuchs','Alien','Geist','Bär','Pinguin','Drache','Einhorn','Kaktus','Krake','Frosch','Mumie'],hatn:['Zylinder','Krone','Propeller','Pirat','Mütze','Cowboy','Zauberer','Party','Kochmütze','Wikinger','Heiligenschein','Teufel','Sombrero','Eistüte','Kopfhörer','Quietscheente'],themes:['Standard','Retro','Neon','Weihnachten','Silvester'],dn:['Leicht','Normal','Schwer'],rzn:[[1000,'🕳️ Lücken-Hüpfer'],[1950,'🌀 Drehbalken'],[3100,'🎈 Wackel-Plattformen'],[3860,'⬅️ Laufband'],[4600,'🦶 Stampfer-Gang'],[5420,'🔨 Hammer-Halle'],[6600,'🪜 Himmelstreppe'],[7560,'⚠️ Wackel-Brücke'],[8240,'🥊 Schieber-Finale'],[9240,'🏆 Endspurt']],
+Object.assign(TX_UI,{chn:['Roboter','Katze','Eule','Hase','Küken','Fuchs','Alien','Geist','Bär','Pinguin','Drache','Einhorn','Kaktus','Krake','Frosch','Mumie'],hatn:['Zylinder','Krone','Propeller','Pirat','Mütze','Cowboy','Zauberer','Party','Kochmütze','Wikinger','Heiligenschein','Teufel','Sombrero','Eistüte','Kopfhörer','Quietscheente'],themes:['Standard','Retro','Neon','Weihnachten','Silvester'],dn:['Leicht','Normal','Schwer'],rzn:[[1000,'🕳️ Lücken-Hüpfer'],[1950,'🌀 Drehbalken'],[3100,'🎈 Wackel-Plattformen'],[3860,'⬅️ Laufband'],[4600,'🦶 Stampfer-Gang'],[5420,'🔨 Hammer-Halle'],[6600,'🪜 Himmelstreppe'],[7560,'⚠️ Wackel-Brücke'],[8240,'🥊 Schieber-Finale'],[9350,'🏆 Endspurt']],
  opts:{0:[{k:'diff',n:'Schwierigkeit',v:['Leicht','Normal','Schwer']},{k:'rain',n:'Regen',v:['Aus','An']}],1:[{k:'bots',n:'Bot-Stärke',v:['Schwach','Normal','Stark']}],2:[{k:'sp',n:'Schrumpf-Tempo',v:['Gemütlich','Normal','Hektisch']},{k:'bots',n:'Bot-Stärke',v:['Schwach','Normal','Stark']}],3:[{k:'diff',n:'Schwierigkeit',v:['Leicht','Normal','Schwer']},{k:'bots',n:'Bot-Stärke',v:['Schwach','Normal','Stark']}],4:[{k:'nb',n:'Bosse',v:['1 Boss','2 Bosse','4 Bosse']},{k:'diff',n:'Boss-Stärke',v:['Leicht','Normal','Schwer']},{k:'bots',n:'Bot-Stärke',v:['Schwach','Normal','Stark']}], 5:[{k:'tl',n:'Rundenzeit',v:['60 s','90 s','120 s']},{k:'it',n:'Items',v:['Aus','An']},{k:'bots',n:'Bot-Stärke',v:['Schwach','Normal','Stark']}],11:[{k:'n',n:'Runden',v:['3 Runden','5 Runden','7 Runden']},{k:'pool',n:'Spiele',v:['Hauptspiele','Alle Spiele']}]},
  eqN:['Schwert','Bogen','Schild','Heiler'],eqD:['Nahkampf','aus der Ferne','stoßen & betäuben','heilt & belebt'],boRevd:'💚 Wieder da!',boHealT:' Heilung',boDmgT:' Schaden',boCool:'⏳',uPts:'Punkte',uSec:'Sek.',uTaps:'Taps',rnd1:'Runde',rndN:'Runden',nmPl:'Spieler',tmCol:'Teamfarbe',noTeam:'Kein Team',go:'Los!',nmBot:'Bot ',tmScore:'Team-Punktzahl: ',connecting:'Verbinde…',interim:'Zwischenstand',pt1:'Punkt',draw:'Unentschieden',drawX:'🤝 Unentschieden!',drawH:'🤝 Unentschieden',wins:' gewinnt',
  plop:'Plumps!',finish:'ZIEL',goBig:'LOS!',parry:'PARADE!',blocked:'Geblockt!',clash:'Zusammenprall!',voteA:'✔ nochmal',voteB:'✔ Menü',ready:'✔ bereit',tourWinT:'🏆 Turniersieger: ',tourWinner:'🏆 Turniersieger',winnerBig:'🏆 SIEGER!',winner:'🏆 Sieger',bossDown:'🏆 BOSS BESIEGT!',sudden:'🔥 SUDDEN DEATH!',
@@ -1077,12 +1077,12 @@ function bmDraw(){const B=BM,cv=$('bc'),TF=Math.floor(Math.min(apPW()/BW,innerHe
  if(B.end!=null){const w=B.pl.find(q=>q.al);c.font=`${T*1.1}px Bungee,sans-serif`;c.fillStyle='#ffc83d';c.fillText(w?'🏆 '+(TMON&&w.p.tm?TN[w.p.tm-1]:w.p.name):TX_UI.draw,W/2,H/2)}G('transparent',0)}
 
 /* ===== Hindernisrennen (Watschel-Stil, 2D, bis 8 Spieler) ===== */
-const RW=1280,RH=720,RFIN=9700,RGY=560,RCP=[[300,560],[1100,560],[1980,560],[3000,560],[3920,560],[4620,560],[5440,560],[6520,560],[7040,440],[7460,540],[8300,560]],
+const RW=1280,RH=720,RFIN=10080,RGY=560,RCP=[[300,560],[1100,560],[1980,560],[3000,560],[3920,560],[4620,560],[5440,560],[6520,560],[7040,440],[7460,540],[8300,560],[9420,560]],
 RZN=TX_UI.rzn;
 let RC=null;
-/* Schwierigkeit (gset[3].diff): sp Grundtempo der Hindernisse, ramp Zuwachs bis zum Ziel, L Balkenlänge, mp Plattformtempo, cv Laufband, ft Fallplatten-Wartezeit, pw/st/inv Treffer (Rückstoß immer nach hinten), buf Zeitpuffer unter Balken, hm max. Hammer-Tempo,
+/* Schwierigkeit (gset[3].diff): sp Grundtempo der Hindernisse, ramp Zuwachs bis zum Ziel, L Balkenlänge, mp Plattformtempo, cv Laufband, ft Fallplatten-Wartezeit, pw/st Treffer (Rückstoß immer nach hinten; kein Schutz danach, nur 0,15 s gegen Doppeltreffer), buf Zeitpuffer unter Balken, hm max. Hammer-Tempo,
    su/ss/sr Stampfer oben warten/wackeln/hochfahren (s), pi Schieber-Pause (s) */
-const RDF=[{sp:.85,ramp:0,L:115,mp:.9,cv:.75,ft:.7,pw:.85,st:.32,inv:1.6,buf:.3,hm:1,su:2,ss:.65,sr:1.5,pi:1.9},{sp:1,ramp:.35,L:124,mp:1,cv:1,ft:.55,pw:1,st:.4,inv:1.3,buf:.2,hm:1.4,su:1.5,ss:.5,sr:1.2,pi:1.4},{sp:1.3,ramp:.5,L:124,mp:1.4,cv:1,ft:.4,pw:1.3,st:.5,inv:1.1,buf:.1,hm:1.45,su:1,ss:.4,sr:.9,pi:.9}];
+const RDF=[{sp:.85,ramp:0,L:115,mp:.9,cv:.75,ft:.7,pw:.85,st:.32,buf:.3,hm:1,su:2,ss:.65,sr:1.5,pi:1.9},{sp:1,ramp:.35,L:124,mp:1,cv:1,ft:.55,pw:1,st:.4,buf:.2,hm:1.4,su:1.5,ss:.5,sr:1.2,pi:1.4},{sp:1.3,ramp:.5,L:124,mp:1.4,cv:1,ft:.4,pw:1.3,st:.5,buf:.1,hm:1.45,su:1,ss:.4,sr:.9,pi:.9}];
 const rcDf=()=>RDF[gset[3]&&gset[3].diff!=null?gset[3].diff:1]||RDF[1];
 function rcLevel(){const S=[],D=rcDf(),
  gr=(x,w,cv)=>S.push({x,y:RGY,w,h:RH-RGY,k:'g',cv:(cv||0)*D.cv,dx:0}),
@@ -1097,12 +1097,12 @@ function rcLevel(){const S=[],D=rcDf(),
  pf(6650,540,110);pf(6830,490,110);pf(7010,440,110);mp(7200,480,100,40,1.4,0);pf(7410,540,110);
  ft(7590,110);ft(7740,110);ft(7890,110);ft(8040,110);
  /* Schieber-Finale (01.12.2026): über eine Stufe auf schmale Plattformen über dem Abgrund, Schieber stoßen nach links; Sturz = Neustart am Checkpoint davor */
- gr(8240,200);gr(9160,840);
+ gr(8240,200);gr(9350,1070);
  pf(8380,480,100);pf(8540,400,100);pf(8740,400,100);pf(8940,400,100);pf(9140,400,110);
  /* Fairness (01.12.2026): Balken-Ende reicht nur bis 530 (Trefferzone ~±50 px um die Achse), Hämmer mit ~80 px sicherer Lücke dazwischen und überspringbar */
  /* Tempo steigt zum Ziel hin (ramp). Balken-Drehzahl wird so begrenzt, dass das sichere Fenster immer zum Durchlaufen reicht (inkl. Laufband + 0,2 s Puffer). */
  const fx=x=>D.sp*(1+D.ramp*x/RFIN),
-  B=[[2260,1.5,0],[2560,-1.7,1.5],[2860,1.9,3],[4200,1.3,0],[9380,1.9,0],[9600,-2.1,1]].map(([x,w,a0])=>{
+  B=[[2260,1.5,0],[2560,-1.7,1.5],[2860,1.9,3],[4200,1.3,0],[9760,1.9,0],[9980,-2.1,1]].map(([x,w,a0])=>{
    const g=S.find(s=>s.k==='g'&&x>=s.x&&x<s.x+s.w),v=190+(g?g.cv:0),dx=Math.sqrt(Math.max(0,(D.L+20)**2-131**2)),
     wm=(Math.PI-2*Math.atan(dx/131))/((2*dx+26)/v+D.buf);
    return{x,y:410,L:D.L,w:Math.sign(w)*Math.min(Math.abs(w)*fx(x),wm),a0}});
@@ -1143,20 +1143,20 @@ const rcPop=(x,y,s,c)=>RC.tx.push({x,y,s,c:c||'#ffc83d',t:1.6})
 const RZ=2.2;/* maximales Rauszoomen: 2.2-fache Bildbreite */
 function rcKo(q){const R=RC;q.out=1;q.ko=1;padBuzz(q.p);const x=R.cam+60,y=Math.max(120,Math.min(620,q.y));rcFx(x,y,14,'#ff2d95',6,.6);rcPop(x,y,'💨 '+q.p.name.slice(0,8)+TX_UI.isOut,'#ff7ab8');beep(cfgG.sfx,0)};
 function rcSeg(px,py,x1,y1,x2,y2){const dx=x2-x1,dy=y2-y1,t=Math.max(0,Math.min(1,((px-x1)*dx+(py-y1)*dy)/(dx*dx+dy*dy)));return Math.hypot(px-x1-t*dx,py-y1-t*dy)}
-function rcHit(q,dx,pw,up){if(q.inv>0||q.st>.25||q.fin)return;const D=RC.df||RDF[1];q.vx=dx*pw*D.pw;q.vy=-up;q.st=D.st;q.on=false;q.ground=null;q.inv=D.inv;padBuzz(q.p);rcFx(q.x+13,q.y+19,10,'#ffffff',5);beep(cfgG.sfx,1)}
+function rcHit(q,dx,pw,up){if(q.inv>0||q.st>.25||q.fin)return;const D=RC.df||RDF[1];q.vx=dx*pw*D.pw;q.vy=-up;q.st=D.st;q.on=false;q.ground=null;q.inv=.15;padBuzz(q.p);rcFx(q.x+13,q.y+19,10,'#ffffff',5);beep(cfgG.sfx,1)}
 function rcShove(q){const R=RC;rcFx(q.x+13+q.dir*18,q.y+19,6,'#ffc83d',4,.3);beep(cfgG.sfx,0);
  for(const o of R.pl){if(o===q||o.out||o.fin)continue;const dx=(o.x-q.x)*q.dir,dy=Math.abs(o.y-q.y);
   if(dx>0&&dx<58&&dy<46){o.vx=-160;o.vy=-260;stb(q.p,'s');padBuzz(o.p);o.st=.35;o.on=false;o.ground=null;o.inv=Math.max(o.inv,.2);rcFx(o.x+13,o.y+19,8,'#ffffff',5);rcPop(o.x,o.y-20,'💥')}}}
 function rcRespawn(q,left){const R=RC;let k=q.cp,c=RCP[k];
  const ref=Math.max(c[0],...R.pl.filter(z=>z!==q&&!z.out&&!z.fin).map(z=>z.x));
  if(ref-(c[0]-70)+90>RW*RZ)return rcKo(q);
- q.gr=1.4;q.x=c[0]-13+(q.p.slot-3.5)*6;q.y=c[1]-38-160;q.vx=0;q.vy=0;q.st=0;q.inv=1.6;q.on=false;q.ground=null;q.cp=Math.max(q.cp,k);
+ q.gr=1.4;q.x=c[0]-13+(q.p.slot-3.5)*6;q.y=c[1]-38-160;q.vx=0;q.vy=0;q.st=0;q.inv=.6;q.on=false;q.ground=null;q.cp=Math.max(q.cp,k);
  rcFx(q.x+13,q.y+19,12,'#18c9e8',5,.5);if(!left)rcPop(q.x,q.y+60,TX_UI.plop,'#ff7ab8')}
 function rcBot(q,dt){const R=RC;q.at-=dt;
  if(q.at<=0){q.at=.08;const f=q.y+38,cx=q.x+13,ahead=x=>{let b=1e9;for(const s of R.S){if(s.k==='f'&&s.st>=2)continue;if(x>s.x&&x<s.x+s.w&&s.y>=f-30&&s.y<b)b=s.y}return b};
   /* Lücke: nur springen, wenn drüben etwas zum Landen ist (Wackel-Plattformen abwarten), nach 1,5 s Warten trotzdem */
   const g1=ahead(cx+46);q.ai.j=g1-f>110&&g1<1e8?1:0;q.ai.w=0;
-  if(g1>1e8){let ok=!q.on;for(const s of R.S){if(s.k==='f'&&s.st>=2)continue;const sx=s.k==='m'?s.bx+s.amp*Math.sin((R.t+.55)*s.sp+s.ph):s.x;if(sx<cx+150&&sx+s.w>cx+130&&s.y>f-100&&s.y<f+60){ok=1;break}}
+  if(g1>1e8){let ok=!q.on;for(const s of R.S){if(s.k==='f'&&s.st>=2)continue;const sx=s.k==='m'?s.bx+s.amp*Math.sin((R.t+.55)*s.sp+s.ph):s.x;if(sx<cx+150&&sx+s.w>cx+130&&s.y>f-100&&s.y<f+180){ok=1;break}}
    if(ok||(q.ai.wt=(q.ai.wt||0)+.08)>3){q.ai.j=1;q.ai.wt=0}else q.ai.w=1}
   /* Balken abpassen: vor der Achse warten, solange ein Ende nach unten zeigt oder gleich zeigen wird; Hammer überspringen, wenn die Kugel tief und nah ist */
   for(const b of R.B){const d=b.x-cx;if(d<15||d>150)continue;const v=235*q.sk+((q.ground&&q.ground.cv)||0);
