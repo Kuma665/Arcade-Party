@@ -15,13 +15,39 @@ section{position:absolute;inset:0;padding:3vh 4vw;display:none;flex-direction:co
 section.on{display:flex}
 small{color:var(--mu);font-weight:600}
 button{font:inherit;font-weight:700;padding:.5em 1.1em;border:2px solid var(--ln);border-radius:12px;background:transparent;color:var(--tx);cursor:pointer}
-.join{display:flex;align-items:center;gap:24px}
-#qr{display:none;background:#fff;padding:8px;border-radius:10px;line-height:0;min-width:166px;min-height:166px}
-.grid8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;width:min(960px,94vw)}
-.sl{min-width:0;overflow:hidden;position:relative;border:3px dashed var(--ln);border-radius:20px;padding:12px 8px 8px;text-align:center;color:var(--mu);min-height:150px}
-.sl .ph{visibility:hidden;pointer-events:none}.sl .fr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.sl.in{border:3px solid var(--c);background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--tx)}
-.sl.rd{box-shadow:0 0 0 4px var(--c),0 0 28px var(--c)}
+/* Lobby: feste Breite 1200, #lw wird als Ganzes auf den Bildschirm skaliert (fit) */
+#lw{position:absolute;left:50%;width:1200px;margin-left:-600px;font-size:20px;display:flex;flex-direction:column;align-items:center;gap:12px;transform-origin:top center}
+.lbT{display:grid;grid-template-columns:330px 1fr 150px;align-items:center;width:100%}.lbT h1{font-size:80px;line-height:1.1;text-align:center;white-space:nowrap}
+.join{display:flex;align-items:center;gap:14px;line-height:1.15}.join small{display:block;font-size:14px;overflow-wrap:anywhere;margin-top:4px}
+#qr{display:none;background:#fff;padding:8px;border-radius:12px;line-height:0;width:166px;height:166px;flex:none}
+#slots{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:4px;width:1200px;height:404px;padding:0 16px 12px;border:4px solid #fff;border-radius:28px;overflow:hidden;box-shadow:0 8px 0 #2a1070,0 16px 36px #0008;
+ background:linear-gradient(#0000 45%,#12072fd9 72%),repeating-conic-gradient(from 0deg at 50% 62%,#ffffff12 0 9deg,#0000 9deg 18deg),linear-gradient(#a04dff,#43209e)}
+#slots .fr{flex:0 0 46px;height:46px;margin:0 3px 14px;border:3px dashed #ffffff55;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#ffffff99;font-size:24px}
+.lbE{position:absolute;inset:0 0 70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:400 40px/1.1 Bungee,Impact,sans-serif;text-align:center;text-shadow:3px 3px 0 #2a1070}.lbE small{font:700 24px Rajdhani,sans-serif;color:#fff}
+.sl{--f:158px;position:relative;flex:0 1 240px;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center}
+.n5 .sl{--f:136px}.n7 .sl{--f:120px}.n7 .cr .hn{font-size:15px}
+.sl::before{content:'';position:absolute;left:0;right:0;top:0;height:250px;background:linear-gradient(color-mix(in srgb,var(--c) 75%,transparent),color-mix(in srgb,var(--c) 12%,transparent));clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);opacity:.6}
+.sl.rd::before{opacity:1}
+.sl>*{position:relative}
+.sl .nm,.sl .nmi,.sl .nme{max-width:94%;padding:2px 14px;border-radius:999px;background:#0b0820b0;border:2px solid var(--c);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25;z-index:2}
+.sl .nmi{width:86%}
+.fg{position:relative;width:var(--f);height:calc(var(--f)*1.278);margin:-4px 0 calc(var(--f)*-.06)}
+.fg::before{content:'';position:absolute;left:6%;right:6%;top:75%;height:17%;border-radius:50%;background:color-mix(in srgb,var(--c) 70%,#fff);box-shadow:0 6px 0 color-mix(in srgb,var(--c) 55%,#12072f)}
+.sl.rd .fg::before{box-shadow:0 6px 0 color-mix(in srgb,var(--c) 55%,#12072f),0 0 34px var(--c)}
+.fg span{position:absolute;inset:0;display:block}.sl canvas.pv{width:100%;height:100%;transform-origin:50% 82%;animation:lbI 2.2s ease-in-out infinite}
+.sl.rd canvas.pv{animation:lbJ .55s cubic-bezier(.3,.1,.6,1) infinite alternate}
+@keyframes lbI{0%,100%{transform:none}50%{transform:scale(1.025,.965)}}
+@keyframes lbJ{0%{transform:scale(1.09,.88)}25%{transform:scale(.97,1.04)}100%{transform:translateY(-17%) rotate(4deg)}}
+.lbN{animation:lbN .75s both}.lbH{animation:lbH .4s both}
+@keyframes lbN{0%{transform:translateY(-330px) rotate(-25deg)}55%{transform:none}70%{transform:translateY(-34px) rotate(6deg)}85%{transform:none}92%{transform:translateY(-9px)}100%{transform:none}}
+@keyframes lbH{0%{transform:scale(.7,1.25)}45%{transform:translateY(-26px) scale(1.12,.95)}100%{transform:none}}
+.lv{position:absolute!important;top:8px;right:8px;z-index:3;opacity:.5}.lv:hover{opacity:1;background:#ff2d95}
+.cw{position:absolute!important;top:6px;left:8px;font-size:32px;line-height:1;transform:rotate(-14deg);z-index:3;filter:drop-shadow(0 2px 4px #000a)}
+.cr{display:flex;align-items:center;justify-content:center;gap:2px;width:96%;max-width:200px;height:25px}.cr .hn{flex:1;min-width:0;font-size:17px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sw{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:-1px;box-shadow:0 0 0 2px #ffffff55}
+.sl.rd .cr{visibility:hidden}
+.rb{max-width:98%;overflow:hidden;text-overflow:ellipsis;margin-top:6px;padding:5px 16px;font-size:18px;border:2px solid #ffffff55;border-radius:999px;background:#ffffff1f;color:var(--tx);white-space:nowrap}.rb:hover{background:#ffffff38}.rb.ok{background:#3ddc6a;border-color:#3ddc6a;color:#06210f}.rb.ed{font-size:13px;padding:7px 8px}
+#legend{text-align:center;line-height:1.35;color:var(--tx)}#legend small{display:block;font-size:14px}
 .av{width:58px;height:58px;border-radius:50% 50% 42% 42%;background:var(--c);margin:0 auto 6px;position:relative}
 .av::before,.av::after{content:'';position:absolute;top:21px;width:12px;height:15px;background:#fff;border-radius:50%;box-shadow:inset 0 -5px 0 #1a1030}
 .av::before{left:12px}.av::after{right:12px}
@@ -92,31 +118,20 @@ button{font:inherit;font-weight:700;padding:.5em 1.1em;border:2px solid var(--ln
 .bar{display:flex;align-items:center;gap:10px}.bar div{height:22px;border-radius:11px;background:var(--c);min-width:6px;transition:width .1s}
 .bar span{width:130px;text-align:right}
 #fl{position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;z-index:5;background:#000}#fl.on{visibility:visible}
-.dp{display:grid;grid-template-columns:24px 62px 24px;grid-template-rows:22px 79px 22px;gap:3px;justify-content:center;align-items:center;justify-items:center;margin:4px 0 2px}
-.dp canvas.pv{grid-area:2/2}
 .ab{width:22px;height:22px;padding:0;border:0;border-radius:50%;background:#ffffff26;color:#fff;font-size:10px;line-height:22px;text-align:center}
 .ab.pill{width:auto;min-width:22px;padding:0 7px;border-radius:11px;font-size:11px;font-weight:700}
-.sl .lv{position:absolute;top:6px;right:6px;z-index:3;opacity:.55}.sl .lv:hover{opacity:1;background:#ff2d95}
 .ab:hover{background:#ffffff55}.ab:disabled{opacity:.3;cursor:default}.ab:disabled:hover{background:#ffffff26}
-.ab.u{grid-area:1/2}.ab.l{grid-area:2/1}.ab.r{grid-area:2/3}.ab.d{grid-area:3/2}
-.sl .cw{position:absolute;top:12px;left:6px;font-size:1.5em;line-height:1;transform:rotate(-14deg);z-index:2;filter:drop-shadow(0 2px 4px #000a)}
-.sl .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
-.sl .fn{overflow:hidden;text-overflow:ellipsis;font-size:.8em;color:var(--mu);white-space:nowrap;line-height:1.2}
-.cr{display:flex;align-items:center;justify-content:center;gap:2px}.cr .hn{width:126px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}.sw{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:-1px;box-shadow:0 0 0 2px #ffffff55}
-.rb{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;margin:6px auto 0;padding:5px 10px;font-size:.78em;border:2px solid #ffffff55;border-radius:999px;background:#ffffff14;color:var(--tx);white-space:nowrap}.rb:hover{background:#ffffff30}.rb.ok{background:#3ddc6a;border-color:#3ddc6a;color:#06210f}
-.sl .hn{display:block;font-size:.8em;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
-#legend{display:grid;grid-template-columns:repeat(2,auto);gap:3px 28px;font-size:.72em;line-height:1.25;color:var(--mu);text-align:left;max-width:96vw}#legend b{color:var(--tx)}#legend .t{grid-column:1/-1;text-align:center}
 .nmi{text-transform:uppercase;display:block;width:68%;margin:0 auto;background:transparent;border:0;border-bottom:1px dashed #ffffff66;color:var(--tx);font:inherit;font-weight:700;text-align:center;padding:0;line-height:1.2;outline:0}
 .nmi:focus{border-bottom:1px solid var(--gold)}
 .nme{display:flex;flex-wrap:wrap;justify-content:center;font-weight:700;line-height:1.2;min-height:1.2em}
 .nme span{min-width:.55em;text-align:center;border-bottom:2px solid #ffffff55;margin:0 1px}
 .nme span.ac{color:var(--gold);border-bottom-color:var(--gold)}
-.nmh{font-size:.62em;color:#b5aee6;text-align:center;line-height:1.25;margin-top:2px}
+.nmh{font-size:.62em;color:#fff;text-align:center;line-height:1.25;margin-top:2px}
 #cd{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;box-sizing:border-box;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2vh;background:#0b0820d9;backdrop-filter:blur(4px);z-index:80}
 #cd.on{display:flex}
 #bm,#rc,#sm,#bo,#fk{padding:0;gap:0;justify-content:center}
 #cdn{font-family:Bungee,Impact,sans-serif;font-size:clamp(90px,26vmin,260px);color:var(--gold);line-height:1;text-shadow:6px 6px 0 #ff2d95}
-canvas.pv{width:54px;height:69px}.sl canvas.pv{width:62px;height:79px}.bp canvas.pv{width:30px;height:38px}ol li canvas.pv{width:38px;height:48px}
+canvas.pv{width:54px;height:69px}.bp canvas.pv{width:30px;height:38px}ol li canvas.pv{width:38px;height:48px}
 ol{padding:0;margin:0;list-style:none;display:flex;flex-direction:column;gap:10px;width:min(560px,90vw);font-size:1.3em}
 ol li{display:flex;gap:12px;align-items:center;border-left:10px solid var(--c);background:#ffffff10;padding:8px 16px;border-radius:10px}
 ol li b{margin-left:auto;color:var(--gold)}
@@ -126,7 +141,6 @@ h3{font-family:Bungee,Impact,sans-serif;font-weight:400;margin:0 0 10px;font-siz
 .hsg ol li{flex-wrap:wrap}
 .hsg ol li span.n{width:1.6em;color:var(--mu)}
 .rc{color:var(--gold)}
-.sl.in.tm{border-color:var(--tm)}.sl.tm::before{content:'';position:absolute;left:0;right:0;top:0;height:9px;background:var(--tm)}
 .tmb{display:inline-block;font-size:.62em;padding:1px 9px;border-radius:999px;background:var(--t);color:#14102e;margin-left:6px;vertical-align:middle;font-weight:700}
 @media(max-width:700px){.hsg{grid-template-columns:1fr}}
 #emf{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
@@ -178,7 +192,6 @@ h3{font-family:Bungee,Impact,sans-serif;font-weight:400;margin:0 0 10px;font-siz
 #tpc{position:fixed;top:max(4px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:71;display:flex;gap:6px}
 #tpc button{width:32px;height:32px;padding:0;border-radius:50%;border:1px solid #ffffff44;background:#0b082066;color:#fff;font-size:15px;opacity:.5}
 
-#lw{display:flex;flex-direction:column;align-items:center;gap:2.2vh;width:100%;transform-origin:top center}
 /* QR im Menue */
 #mq{position:fixed;right:14px;bottom:14px;z-index:6;display:none;flex-direction:column;align-items:center;gap:3px;font-size:.7em;color:var(--mu)}#mq.on{display:flex}#mqc{background:#fff;padding:5px;border-radius:8px;line-height:0}
 /* Tipp */
@@ -207,17 +220,11 @@ body.th4::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none
 body.apmenu #tp{display:none}
 .fw{display:flex;flex-direction:column;align-items:center;gap:inherit;width:100%;transform-origin:top center}
 .rw .rwa{display:inline-block;padding:0 .35em;cursor:pointer}
-.grid8.g8{grid-template-columns:repeat(8,minmax(0,1fr));width:1640px;max-width:none}
-.grid8.g8 .sl:nth-child(n+5){min-height:150px;padding:12px 8px 8px}.grid8.g8 .sl:nth-child(n+5) .ph{display:block}
-.grid8:not(:has(.sl.in:nth-child(n+5))) .sl:nth-child(n+5){min-height:60px;padding:4px}
-.grid8:not(:has(.sl.in:nth-child(n+5))) .sl:nth-child(n+5) .ph{display:none}
 </style></head><body><div id="mq"><div id="mqc"></div><span data-kx="mqJoin"></span></div><div id="emf"></div><div id="ew"></div>
 
 <section id="lobby" class="on">
- <h1>Arcade Party</h1>
- <div class="join"><div id="qr"></div><div><div data-kx="qrScan"></div><small id="qu">Verbinde… Mit Controller oder Tastatur geht es auch ohne.</small></div></div>
- <div class="grid8" id="slots"></div>
- <div id="tmc" style="min-height:1.4em;line-height:1.4em;visibility:hidden;color:var(--mu);font-size:1.05em;text-align:center">&nbsp;</div>
+ <div class="lbT"><div class="join"><div id="qr"></div><div><div data-kx="qrScan"></div><small id="qu"></small></div></div><div><h1>Arcade Party</h1><div id="tmc" style="min-height:1.4em;line-height:1.4em;margin-top:8px;visibility:hidden;text-align:center">&nbsp;</div></div></div>
+ <div id="slots"></div>
  <div id="legend"></div>
  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button onclick="addBot()" data-kx="botAdd"></button><button onclick="removeBot()" data-kx="botRem"></button><span style="display:inline-flex;align-items:center;gap:4px;border:2px solid var(--ln);border-radius:14px;padding:2px 6px"><small data-kx="teamsL"></small><button onclick="shuffleTeams(2)" style="padding:.15em .65em;border-radius:9px">2</button><button onclick="shuffleTeams(3)" style="padding:.15em .65em;border-radius:9px">3</button><button onclick="shuffleTeams(4)" style="padding:.15em .65em;border-radius:9px">4</button><button onclick="clearTeams()" title="Teams aus" style="padding:.15em .65em;border-radius:9px">✕</button></span></div>
 </section>
@@ -262,11 +269,11 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-12-23c';
+var VER='v2026-12-23d';
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Es geht gleich weiter…',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boSel:'◀ ▶ wählen · {A} bestätigen · {B} ändern',boHold:'🛡 {A} halten!',
  mute:'Ton an/aus (M)',fs:'Vollbild an/aus',err:'Fehler: ',line:'Zeile ',rot:'📱 ↻<br>Bitte quer drehen',
  credits:'Ein Spiel von Arox Games · Entwickelt von Aram Simon<br><b>Arcade Party</b> '+VER+' · Musik (Pixabay): „That Game Arcade“ von moodmode, „Retro Arcade Game Music“ von mondamusic, „Chiptune Medium Boss“ von nickpanek · Soundeffekte: im Spiel erzeugt<br>Schriften: Bungee, Rajdhani (Google Fonts) · QR-Code: qrcodejs (davidshimjs) · Handy-Verbindung: PeerJS (peerjs.com)'};
-var TX_UI={mPlay:'Spielen {A}',mOpen:'Öffnen {A}',setH:'⚙️ Einstellungen',pzH:'⏸ Pause',hsH:'🏆 Bestenliste',hsTot:'Gesamtwertung',hsRec:'Rekorde',resH:'Ergebnis',back:'Zurück',skip:'Überspringen',tourEnd:'Turnier beenden',cdH:'Alle bereit – los geht\'s!',cdNo:'Abbrechen (alle wieder auf „nicht bereit“)',tqGo:'Trotzdem starten',tqNo:'Teams ändern',botAdd:'+ Test-Spieler',botRem:'− Test-Spieler',
+var TX_UI={mPlay:'Spielen {A}',mOpen:'Öffnen {A}',setH:'⚙️ Einstellungen',pzH:'⏸ Pause',hsH:'🏆 Bestenliste',hsTot:'Gesamtwertung',hsRec:'Rekorde',resH:'Ergebnis',back:'Zurück',skip:'Überspringen',tourEnd:'Turnier beenden',cdH:'Alle bereit – los geht\'s!',cdNo:'Abbrechen (alle wieder auf „nicht bereit“)',tqGo:'Trotzdem starten',tqNo:'Teams ändern',botAdd:'+ Bot',botRem:'− Bot',
  pzGo:'Weiter',pzRs:'Neustart',pzQuit:'Zum Menü',pzDrop:'Ohne ',pzThem:'sie',pzOn:' weiter',setMus:'Musik',setSfx:'Soundeffekte',setTh:'Design',setVib:'Vibration',on:'An',off:'Aus',
  games:[['The Flood','Das Wasser steigt','🌊'],['Bomben-Chaos','Items, Events, Chaos!','💥'],['Sumo-Arena','Runter vom Podest!','🤼'],['Hindernisrennen','Wer ist zuerst im Ziel?','🏁','Hindernis&shy;rennen'],['Boss-Rush','Alle gegen die Bosse','🐲'],['Farbkrieg','Gebiet einkreisen!','🖌️'],['Zeichnen & Raten','Handy als Stift','🎨'],['Hochstapler','Wer blufft?','🕵️'],['Zufall','Das Schicksal wählt','🎲'],['Einstellungen','Musik, Effekte & Design','⚙️','Einstel&shy;lungen']]};
 const COL=['#ff2e4d','#22e4ff','#39ff6a','#ff4fd8','#ffe13c','#ff8c28','#aa6eff','#ebf0ff','#3d7bff','#c6ff3d','#c27a3d','#19e6b4','#ffb08a','#cf3cff','#4a4668','#eaa100'],CN=['Rot','Cyan','Grün','Pink','Gelb','Orange','Lila','Weiß','Blau','Limette','Braun','Türkis','Pfirsich','Orchidee','Graphit','Gold'],HAT=['🎩','👑','🎀','🧢','🎓','🤠','🪖','👒'];
@@ -285,7 +292,7 @@ function cycTm(id,d){const p=P[id];if(!p||lk(p)||list().length<2)return;p.tm=((p
 Object.assign(TX_UI,{teamN:['Team Rot','Team Blau','Team Grün','Team Gelb'],gHs:['Bestenliste','Rekorde & Gesamt','🏆'],gFig:['Figuren','Andere Figur, Farbe oder Hut','🎭'],gTour:['Turnier','Mehrere Spiele am Stück','🏅'],
  noOpp:' · noch kein Gegner',trsA:'Start in ',trsB:' s · 🔮 Tipps ',tipOk:'🔮 Richtig getippt: ',tipNone:'🔮 Niemand hat richtig getippt',rain:' · Regen',noRain:' · ohne Regen',
  nmTouch:'Touch',nmKb:'Tastatur',nmGp:'Controller ',errFig:'Die Figuren konnten nicht geladen werden. Drücke F12 und schau im Konsolen-Tab nach roten Fehlern.',bkQ:': Zurück zur Charakterauswahl?',
- noHat:'kein Hut',rdDone:' fertig · ',rdAbort:' Abbruch',rdOk:'✔ Bereit · ',rdCancel:' abbrechen',rdAsk:'Bereit? · ',rdPress:' drücken',
+ noHat:'kein Hut',rdDone:' OK · ',rdAbort:' Nein',rdOk:'✔ Bereit!',rdAsk:'Bereit? ',lobE:'Wer spielt mit?',lobS:'Handy: QR-Code scannen · Controller oder Tastatur: Taste drücken',
  tourWin:'Wer nach allen Runden die meisten Punkte hat, gewinnt das Turnier.',recFor:'🏆 Rekord für diese Einstellung: ',noRec:'Noch kein Rekord für diese Einstellung',tqA:'Teams ungleich: ',tqB:' – trotzdem starten?',
  lostA:'Verbindung verloren: ',lostB:'. Das Handy verbindet sich von selbst wieder.',pby:' hat pausiert',newRec:'Neuer Rekord!',rec:'Rekord: ',round:'Runde ',of:' von ',
  flNoSrv:'The Flood wurde vom Server nicht geliefert. Beende den Server (Strg+C), nimm die neue server.js und starte „node server.js“ neu. Prüfe, dass flood.html im selben Ordner liegt.',flErrA:'The Flood konnte nicht gestartet werden: ',flErrB:'. Öffne die Seite über http://localhost:3000 (nicht per Doppelklick) und prüfe, ob flood.html im Ordner liegt.',
@@ -293,18 +300,18 @@ Object.assign(TX_UI,{teamN:['Team Rot','Team Blau','Team Grün','Team Gelb'],gHs
  quTouch:'Am Handy: Touch-Tasten unten drücken, dann bist du dabei. Weitere Spieler: Controller oder Handys (QR-Code).',tourNone:'Zum Turnier braucht es mindestens einen Spieler.',
  koN:' K.o.',ko10:'⏱ 10 s · K.o.s zählen ×2!',koBack:'zurück in ',koBm:'A = 💣 Bombe · Die meisten K.o.s gewinnen!',koSm:'A = Dash · B = Block · Schubs die anderen runter!',shieldBr:'Schild kaputt!',bombParty:'🎉 BOMBENPARTY! Alle +💣 +🔥',isOut:' ist raus!',tailwind:'🌬️ Rückenwind von ',finAt:'. im Ziel · ',outAt:'raus · ',pctDone:' % geschafft',notFin:'nicht im Ziel',left:'⏱ noch ',
  edge:'⚠ Der Rand bricht weg!',sumoMin:'Sumo braucht mindestens 2 Spieler.',angry:'🔥 Der {n} wird wütend!',rage:'💢 WUTANFALL!',dragonWon:'💀 Der {n} hat gewonnen',bossWin:'🏆 Boss besiegt in ',bossWinN:'🏆 Alle {k} Bosse besiegt in ',bossOf:' Bosse besiegt',bossLose:'💀 Niederlage',gear:'Ausrüstung wählen',upT:'Belohnung wählen',boN:['Drache','Roboter','Eisriese','Geisterkönig'],boArr:'Der {n} erscheint!',boDownN:'💥 {n} besiegt!',boNext:'Nächster Boss: ',boCnt:'Boss ',boFrz:'❄ Langsam!',boStun:'💫 Betäubt! 1,5× Schaden',upN:['Stärke','Zähigkeit','Tempo','Flink','Rüstung','Retter'],upD:['+25 % Schaden','+30 max. Leben','+20 % Laufen','+30 % Angriffe','Treffer −25 %','Beleben +60 %'],
- lgXb:'<b>Xbox:</b> Steuerkreuz links/rechts Figur · hoch/runter Hut · ',lgPs:'<b>PlayStation:</b> Steuerkreuz links/rechts Figur · hoch/runter Hut · ',lgPad:'{B} / {X} Farbe · {A} bereit · nach „Bereit“ {B} abbrechen',lgMain:'◀ ▶ Figur · ▲ ▼ Hut · {B} Farbe · {A} bereit · nach „Bereit“ {B} abbrechen',
- lgEmo:'Emoji: 😀 / L2 / R2 halten (nach „Bereit“ auch L1 / R1) · Name: Handy oben antippen / Start / N',lgLeave:'Verlassen: Controller %Y · ✕ am Slot · am Handy Namen antippen → „Spiel verlassen“',lgTeam:'Team: <b>L1 / R1</b> (vor „Bereit“) · Taste <b>G</b> · ⚑ am Handy · ◀ ▶ am Slot',lgTouch:'Touch: Pfeile links · A bereit · B Farbe / Abbrechen · 😀 halten + Pfeil = Emoji',
+ lgMain:'◀ ▶ Figur · ▲ ▼ Hut · {B} Farbe · {A} Bereit',
+ lgMore:'<b>Controller:</b> Team L1 / R1 · Name Start · Emoji L2 / R2 halten · Verlassen {Y} &nbsp; <b>Tastatur:</b> Team G · Name N &nbsp; <b>Handy:</b> Team ⚑ · Name oben antippen',
  hct:{0:['🌊 The Flood','◀ ▶ laufen · ▲ oder {A} springen. Gemeinsam überleben, das Wasser steigt!'],1:['💥 Bomben-Chaos','◀ ▶ ▲ ▼ laufen · {A} = Bombe legen. Wer getroffen wird, ist nach 3 Sekunden zurück. Die meisten K.o.s gewinnen!'],2:['🤼 Sumo-Arena','◀ ▶ ▲ ▼ laufen · {A} = Dash · {B} = Block (kurz vor dem Treffer = Parade!). Schubs die anderen runter! Wer fällt, ist gleich zurück. Die meisten K.o.s gewinnen!'],3:['🏁 Hindernisrennen','◀ ▶ laufen · {A} oder ▲ springen · {B} schubsen. Wer zuerst im Ziel ist, gewinnt. Wer rausfliegt, hilft dem Letzten mit {A} (Rückenwind).'],4:['🐲 Boss-Rush','Alle zusammen gegen die Bosse! Wähle deine Ausrüstung, nach jedem Boss eine Belohnung. {B} = Angriff, {B} halten = Spezial. Gefallene wiederbeleben: kurz neben ihnen stehen (💚 Heiler schneller).'],5:['🖌️ Farbkrieg','◀ ▶ ▲ ▼ lenken · {A} = Sprint. Fahr aus deinem Gebiet und wieder zurück: alles Eingekreiste gehört dir! Fährt jemand über deine Spur, bist du kurz raus. Items: 🎨 färbt um dich herum · 🛡️ Spur unverwundbar · ⚡ schneller · ❄️ friert Gegner ein.']},
  thint:{0:'Gemeinsam überleben, das Wasser steigt!',1:'{A} = Bombe. Die meisten K.o.s gewinnen!',2:'{A} = Dash · {B} = Block. Schubs die anderen runter!',4:'Gemeinsam gegen den Drachen: Schwert, Bogen oder Schild!',3:'{A} / ▲ springen · {B} schubsen. Wer zuerst im Ziel ist, gewinnt.', 5:'Gebiet einkreisen · {A} = Sprint. Fremde Spur kreuzen = Gegner raus!',d:'Tippe {A} so schnell du kannst!'}});
 TN.push(...TX_UI.teamN);
 /* Listen, Optionen, kurze Spieltexte (24.11.2026) */
 Object.assign(TX_UI,{chn:['Roboter','Katze','Eule','Hase','Küken','Fuchs','Alien','Geist','Bär','Pinguin','Drache','Einhorn','Kaktus','Krake','Frosch','Mumie'],hatn:['Zylinder','Krone','Propeller','Pirat','Mütze','Cowboy','Zauberer','Party','Kochmütze','Wikinger','Heiligenschein','Teufel','Sombrero','Eistüte','Kopfhörer','Quietscheente'],themes:['Standard','Retro','Neon','Weihnachten','Silvester'],dn:['Leicht','Normal','Schwer'],rzn:[[1000,'🕳️ Lücken-Hüpfer'],[1950,'🌀 Drehbalken'],[3100,'🎈 Wackel-Plattformen'],[3860,'⬅️ Laufband'],[4600,'🦶 Stampfer-Gang'],[5420,'🔨 Hammer-Halle'],[6600,'🪜 Himmelstreppe'],[7560,'⚠️ Wackel-Brücke'],[8240,'🥊 Schieber-Finale'],[9350,'🏆 Endspurt']],
  opts:{0:[{k:'diff',n:'Schwierigkeit',v:['Leicht','Normal','Schwer']},{k:'rain',n:'Regen',v:['Aus','An']}],1:[{k:'bots',n:'Bot-Stärke',v:['Schwach','Normal','Stark']}],2:[{k:'sp',n:'Schrumpf-Tempo',v:['Gemütlich','Normal','Hektisch']},{k:'bots',n:'Bot-Stärke',v:['Schwach','Normal','Stark']}],3:[{k:'diff',n:'Schwierigkeit',v:['Leicht','Normal','Schwer']},{k:'bots',n:'Bot-Stärke',v:['Schwach','Normal','Stark']}],4:[{k:'nb',n:'Bosse',v:['1 Boss','2 Bosse','4 Bosse']},{k:'diff',n:'Boss-Stärke',v:['Leicht','Normal','Schwer']},{k:'bots',n:'Bot-Stärke',v:['Schwach','Normal','Stark']}], 5:[{k:'tl',n:'Rundenzeit',v:['60 s','90 s','120 s']},{k:'it',n:'Items',v:['Aus','An']},{k:'bots',n:'Bot-Stärke',v:['Schwach','Normal','Stark']}],11:[{k:'n',n:'Runden',v:['3 Runden','5 Runden','7 Runden']},{k:'pool',n:'Spiele',v:['Hauptspiele','Alle Spiele']}]},
- eqN:['Schwert','Bogen','Schild','Heiler'],eqD:['Nahkampf','aus der Ferne','stoßen & betäuben','heilt & belebt'],boRevd:'💚 Wieder da!',boHealT:' Heilung',boDmgT:' Schaden',boCool:'⏳',uPts:'Punkte',uSec:'Sek.',uTaps:'Taps',rnd1:'Runde',rndN:'Runden',nmPl:'Spieler',tmCol:'Teamfarbe',noTeam:'Kein Team',go:'Los!',nmBot:'Bot ',tmScore:'Team-Punktzahl: ',connecting:'Verbinde…',interim:'Zwischenstand',pt1:'Punkt',draw:'Unentschieden',drawX:'🤝 Unentschieden!',drawH:'🤝 Unentschieden',wins:' gewinnt',
+ eqN:['Schwert','Bogen','Schild','Heiler'],eqD:['Nahkampf','aus der Ferne','stoßen & betäuben','heilt & belebt'],boRevd:'💚 Wieder da!',boHealT:' Heilung',boDmgT:' Schaden',boCool:'⏳',uPts:'Punkte',uSec:'Sek.',uTaps:'Taps',rnd1:'Runde',rndN:'Runden',nmPl:'Spieler',noTeam:'Kein Team',go:'Los!',nmBot:'Bot ',tmScore:'Team-Punktzahl: ',connecting:'Verbinde…',interim:'Zwischenstand',pt1:'Punkt',draw:'Unentschieden',drawX:'🤝 Unentschieden!',drawH:'🤝 Unentschieden',wins:' gewinnt',
  plop:'Plumps!',finish:'ZIEL',goBig:'LOS!',parry:'PARADE!',blocked:'Geblockt!',clash:'Zusammenprall!',voteA:'✔ nochmal',voteB:'✔ Menü',ready:'✔ bereit',tourWinT:'🏆 Turniersieger: ',tourWinner:'🏆 Turniersieger',winnerBig:'🏆 SIEGER!',winner:'🏆 Sieger',bossDown:'🏆 BOSS BESIEGT!',sudden:'🔥 SUDDEN DEATH!',
  fkCd:'Kreis fahren = Fläche gehört dir · Fremde Spur kreuzen = Gegner raus',fk10:'⏱ 10 s · Neues Gebiet ×2!',fkTime:'⏱ Zeit!',fkNoLand:'Kein Gebiet mehr!',fkIt:['Farbbombe!','Schild!','Turbo!','Frost!'],fkLoot:'Beute! +'});
-Object.assign(TX_UI,{mqJoin:'Handys: mitspielen',qrScan:'Handys: QR-Code scannen.',teamsL:'🎲 Teams',bkAll:'Alle müssen danach wieder „Bereit“ drücken.',noPts:'Noch keine Punkte. Spielt eine Runde!',noRecs:'Noch keine Rekorde. Spielt eine Runde!',hatEdit:'▲▼ ändern · ▶ weiter · ◀ zurück',free:'frei',
+Object.assign(TX_UI,{mqJoin:'Handys: mitspielen',qrScan:'Mitspielen: mit dem Handy scannen',teamsL:'🎲 Teams',bkAll:'Alle müssen danach wieder „Bereit“ drücken.',noPts:'Noch keine Punkte. Spielt eine Runde!',noRecs:'Noch keine Rekorde. Spielt eine Runde!',hatEdit:'▲▼ ändern · ▶ weiter · ◀ zurück',
  aRem:'Spieler entfernen',aName:'Name',aHatN:'Hut weiter',aHatP:'Hut zurück',aChN:'Figur weiter',aChP:'Figur zurück',aCoN:'Farbe weiter',aCoP:'Farbe zurück',aTmN:'Team weiter',aTmP:'Team zurück'});
 const GAMES=TX_UI.games;
 GAMES[0].opts=TX_UI.opts[0];
@@ -403,9 +410,7 @@ function fixCols(){const rs=resv(),vis=x=>true,L=list();let ch=false;
 const gpKind=g=>/054c|sony|dualshock|dualsense|playstation|wireless controller/i.test(g.id)?'ps':'xbox';
 const gpOf=id=>{const gs=navigator.getGamepads?navigator.getGamepads():[];return gs[+id.slice(2)]};
 function keysOf(p){if(p.id==='kb')return TOUCHDEV?{r:'A',f:'B',b:'◀'}:{r:'Enter',f:'⌫',b:'C'};if(p.id.startsWith('gp')){const g=gpOf(p.id);return g&&gpKind(g)==='ps'?{r:'✕',f:'○',b:'□'}:{r:'A',f:'B',b:'X'}}return{r:'A',f:'B',b:'C'}}
-function legend(){const gs=(navigator.getGamepads?Array.from(navigator.getGamepads()):[]).filter(Boolean),ps=gs.some(g=>gpKind(g)==='ps'),xb=gs.some(g=>gpKind(g)==='xbox');
- const c=[];if(xb||!ps)c.push('<div>'+TX_UI.lgXb+apKx(TX_UI.lgPad,'xb')+'</div>');if(ps||!xb)c.push('<div>'+TX_UI.lgPs+apKx(TX_UI.lgPad,'ps')+'</div>');
- $('legend').innerHTML='<div>'+apKx(TX_UI.lgMain,'xb')+'</div><div>'+TX_UI.lgEmo+'</div><div>'+TX_UI.lgLeave.replace('%Y',apSym('y','ps')+' / '+apSym('y','xb'))+'</div><div>'+TX_UI.lgTeam+'</div>'+(TOUCHDEV?'<div>'+TX_UI.lgTouch+'</div>':'')}
+function legend(){$('legend').innerHTML=apKx(TX_UI.lgMain)+'<small>'+apKx(TX_UI.lgMore)+'</small>'}
 addEventListener('gamepadconnected',()=>{try{render()}catch(e){}});
 const ld=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return{}}};
 const LOOK=ld('pa_look');
@@ -440,7 +445,7 @@ const av=p=>`<canvas class="pv" width="144" height="184" data-id="${p.id}"></can
 let diagDone=0;
 function floodDiag(){if(diagDone)return;diagDone=1;msg(TX_UI.errFig)}
 function drawPv(c,p){const c2=c.getContext('2d');c2.setTransform(1,0,0,1,0,0);c2.clearRect(0,0,c.width,c.height);
- try{const w=$('fl').contentWindow;c2.setTransform(2.4,0,0,2.4,0,0);w.PA.drawPreview(c2,p.co!=null?p.co:p.slot,p.ch,p.hat,p.trgb||(TMON&&p.tm?TRGB[p.tm-1]:undefined));drawPv.n=0}
+ try{const w=$('fl').contentWindow;c2.setTransform(c.width/60,0,0,c.width/60,0,0);w.PA.drawPreview(c2,p.co!=null?p.co:p.slot,p.ch,p.hat,p.trgb||(TMON&&p.tm?TRGB[p.tm-1]:undefined));drawPv.n=0}
  catch(e){c2.setTransform(1,0,0,1,0,0);c2.fillStyle=COL[p.co];c2.beginPath();c2.arc(36,56,24,0,7);c2.fill();
   if(!drawPv.n)drawPv.n=0;if(drawPv.n<25&&!drawPv.rt){drawPv.n++;drawPv.rt=setTimeout(()=>{drawPv.rt=0;drawPvs()},400)}if(drawPv.n===10)floodDiag();if(drawPv.n===1||drawPv.n===25)console.warn('Figuren-Vorschau (flood.html → PA.drawPreview) fehlgeschlagen:',e&&e.message||e)}}
 function drawPvs(){document.querySelectorAll('canvas.pv').forEach(c=>{const p=c.dataset.hs!=null?HSL[+c.dataset.hs]:P[c.dataset.id];if(p)drawPv(c,p)})}
@@ -461,8 +466,7 @@ function render(){
  if(st==='lobby'||st==='menu'){if(list().length<2&&list().some(p=>p.tm)){list().forEach(p=>p.tm=0);setTimeout(push,0)}TMON=teamsOn();fixCols();tmCount()}
  if(ned&&!P[ned.id])ned=null;
  const l=list(),ae=document.activeElement,keep=ae&&ae.classList&&ae.classList.contains('nmi')?{id:ae.dataset.id,s:ae.selectionStart}:null;
- $('slots').innerHTML=[0,1,2,3,4,5,6,7].map(i=>{const p=l.find(x=>x.slot===i);
-  return p?`<div class="sl in ${p.rd?'rd':''} ${p.tm&&TMON?'tm':''}" style="--c:${pcol(p)};--tm:${p.tm&&TMON?TC[p.tm-1]:'#000'}">${p.crown?'<span class="cw">👑</span>':''}<button class="ab lv" onclick="leaveP('${p.id}')" aria-label="${TX_UI.aRem}" title="${TX_UI.aRem}">✕</button>${ned&&ned.id===p.id?nedHtml(p):/^(kb|gp)/.test(p.id)?`<input class="nmi" data-id="${p.id}" maxlength="16" value="${esc(p.name)}" oninput="nmIn('${p.id}',this.value)" onchange="nmDone('${p.id}')" onkeydown="if(event.key==='Enter')this.blur()" aria-label="${TX_UI.aName}">`:`<div class="nm">${esc(p.name)}</div>`}<div class="fn" style="overflow:hidden;text-overflow:ellipsis">${ned&&ned.id===p.id?'<span style="font-size:.72em;letter-spacing:-.2px">'+TX_UI.hatEdit+'</span>':CHN[p.ch]+' · '+(p.hat>=0?HATN[p.hat]:TX_UI.noHat)}</div><div class="dp"><button class="ab u"${lk(p)?' disabled':''} onclick="cyc('${p.id}','hat',1)" aria-label="${TX_UI.aHatN}">▲</button><button class="ab l"${lk(p)?' disabled':''} onclick="cyc('${p.id}','ch',-1)" aria-label="${TX_UI.aChP}">◀</button>${av(p)}<button class="ab r"${lk(p)?' disabled':''} onclick="cyc('${p.id}','ch',1)" aria-label="${TX_UI.aChN}">▶</button><button class="ab d"${lk(p)?' disabled':''} onclick="cyc('${p.id}','hat',-1)" aria-label="${TX_UI.aHatP}">▼</button></div><div class="cr"><button class="ab pill"${lk(p)||(p.tm&&TMON)?' disabled':''} onclick="cyc('${p.id}','co',-1)" aria-label="${TX_UI.aCoP}">${keysOf(p).b}</button><span class="hn"><i class="sw"></i>${p.tm&&TMON?TX_UI.tmCol:CN[p.co]}</span><button class="ab pill"${lk(p)||(p.tm&&TMON)?' disabled':''} onclick="cyc('${p.id}','co',1)" aria-label="${TX_UI.aCoN}">${keysOf(p).f}</button></div><div class="cr"><button class="ab pill"${lk(p)||list().length<2?' disabled':''} onclick="cycTm('${p.id}',-1)" aria-label="${TX_UI.aTmP}">◀</button><span class="hn">${p.tm?`<i class="sw" style="background:${TC[p.tm-1]}"></i>${TN[p.tm-1]}`:TX_UI.noTeam}</span><button class="ab pill"${lk(p)||list().length<2?' disabled':''} onclick="cycTm('${p.id}',1)" aria-label="${TX_UI.aTmN}">▶</button></div><button class="rb ${p.rd?'ok':''}" onclick="togRd('${p.id}')">${ned&&ned.id===p.id?keysOf(p).r+TX_UI.rdDone+keysOf(p).f+TX_UI.rdAbort:p.rd?TX_UI.rdOk+keysOf(p).f+TX_UI.rdCancel:TX_UI.rdAsk+keysOf(p).r+TX_UI.rdPress}</button></div>`:'<div class="sl"><div class="ph" aria-hidden="true"><div class="nm">&nbsp;</div><div class="fn">&nbsp;</div><div class="dp"></div><div class="cr"><button class="ab pill">&nbsp;</button><span class="hn">&nbsp;</span><button class="ab pill">&nbsp;</button></div><div class="cr"><button class="ab pill">&nbsp;</button><span class="hn">&nbsp;</span><button class="ab pill">&nbsp;</button></div><button class="rb">&nbsp;</button></div><div class="fr">'+TX_UI.free+'</div></div>'}).join('');
+ if(st==='lobby')lobSlots(l);
  if(st==='menu')mMenu();
  {const g=[[],[],[],[]];l.forEach(p=>{if(p.tm)g[p.tm-1].push(p.pts)});const t=$('tpts'),r=TMON?g.map((a,i)=>a.length?{i,v:Math.round(a.reduce((x,y)=>x+y,0)/a.length)}:null).filter(Boolean).sort((x,y)=>y.v-x.v):[];t.textContent=r.map(x=>TG[x.i]+' '+TN[x.i]+' '+x.v).join(' · ');t.style.display=r.length?'':'none'}
  $('board').innerHTML=[...l].sort((a,b)=>b.pts-a.pts).map(p=>`<div class="bp" style="--c:${COL[p.co]}">${av(p)}${p.crown?'👑 ':''}${esc(p.name)}${tmb(p)} <b>${p.pts}</b></div>`).join('');
@@ -476,6 +480,21 @@ function render(){
 /* ===== Menü-Bühne: gezeichnete Szene je Spiel mit den Figuren der Spieler =====
  MSC[i](c,t,x,w): Szene im 200 Einheiten hohen Bild, Aktionsfläche ab x mit Breite w; mCh zeichnet Figur k (Füße bei x,y) */
 const GCOL={0:['#17b5dc','#073a66'],1:['#ff7a2a','#6b1038'],2:['#9a5cff','#2a1070'],3:['#45c4ff','#1f63c4'],4:['#e0394a','#3b0718'],5:['#ff4fa3','#4a1286'],8:['#1cc493','#0a3d4a'],9:['#7484ad','#262c48'],10:['#f0b429','#6a3208'],11:['#ffa12e','#8a1a4c'],12:['#2cc9b6','#123a6a']};
+/* Lobby-Bühne. p.lk0 = zuletzt gezeigtes Aussehen; Änderungen starten eine kurze Animation (p.aN seit p.aT). Weil innerHTML neu gebaut wird, laufen Animationen per negativer Verzögerung weiter. */
+function lobSlots(l){const now=performance.now(),n=l.length;$('slots').className=n>6?'n7':n>4?'n5':'';
+ const ab=(p,off,js,sym,lab)=>`<button class="ab pill"${off?' disabled':''} onclick="${js}" aria-label="${lab}">${sym}</button>`,
+  row=(p,off,f,a,b,s1,s2,l1,l2,txt)=>`<div class="cr">${ab(p,off,`${f}${a})`,s1,l1)}<span class="hn">${txt}</span>${ab(p,off,`${f}${b})`,s2,l2)}</div>`;
+ $('slots').innerHTML=(n?'':`<div class="lbE">${TX_UI.lobE}<small>${TX_UI.lobS}</small></div>`)+[0,1,2,3,4,5,6,7].map(i=>{const p=l.find(x=>x.slot===i);if(!p)return '<div class="fr">+</div>';
+  const k=[p.ch,p.hat,p.co].join();if(p.lk0!==k){p.aN=p.lk0===undefined?'lbN':'lbH';p.aT=now;p.lk0=k}
+  const L=lk(p),K=keysOf(p),tm=p.tm&&TMON,ed=ned&&ned.id===p.id,id=p.id,gp=/^gp/.test(id),e=now-(p.aT||0),an=e<750?`class="${p.aN}" style="animation-delay:-${e|0}ms"`:'';
+  return `<div class="sl in ${p.rd?'rd':''}" style="--c:${pcol(p)}">${p.crown?'<span class="cw">👑</span>':''}<button class="ab lv" onclick="leaveP('${id}')" aria-label="${TX_UI.aRem}" title="${TX_UI.aRem}">✕</button>${ed?nedHtml(p)+'<div class="nmh">'+TX_UI.hatEdit+'</div>':/^(kb|gp)/.test(id)?`<input class="nmi" data-id="${id}" maxlength="16" value="${esc(p.name)}" oninput="nmIn('${id}',this.value)" onchange="nmDone('${id}')" onkeydown="if(event.key==='Enter')this.blur()" aria-label="${TX_UI.aName}">`:`<div class="nm">${esc(p.name)}</div>`}<div class="fg"><span ${an}><canvas class="pv" width="288" height="368" data-id="${id}" style="animation-delay:-${(now+i*330)%2200|0}ms"></canvas></span></div>`
+   +row(p,L,`cyc('${id}','ch',`,-1,1,'◀','▶',TX_UI.aChP,TX_UI.aChN,CHN[p.ch])
+   +row(p,L,`cyc('${id}','hat',`,-1,1,'▼','▲',TX_UI.aHatP,TX_UI.aHatN,p.hat>=0?HATN[p.hat]:TX_UI.noHat)
+   +row(p,L||tm,`cyc('${id}','co',`,-1,1,K.b,K.f,TX_UI.aCoP,TX_UI.aCoN,'<i class="sw"></i>'+(tm?'':CN[p.co]))
+   +row(p,L||n<2,`cycTm('${id}',`,-1,1,gp?'L1':'◀',gp?'R1':'▶',TX_UI.aTmP,TX_UI.aTmN,p.tm?`<i class="sw" style="background:${TC[p.tm-1]}"></i>${TN[p.tm-1].split(' ').pop()}`:TX_UI.noTeam)
+   +`<button class="rb ${p.rd?'ok':''} ${ed?'ed':''}" onclick="togRd('${id}')">${ed?K.r+TX_UI.rdDone+K.f+TX_UI.rdAbort:p.rd?TX_UI.rdOk:TX_UI.rdAsk+K.r}</button></div>`}).join('')}
+/* reihum eine Figur neu zeichnen (Blinzeln) */
+let lbB=0;setInterval(()=>{if(st!=='lobby'||apQ<2)return;const c=$('slots').querySelectorAll('canvas.pv'),e=c[lbB++%(c.length||1)],p=e&&P[e.dataset.id];if(p)drawPv(e,p)},110);
 let mSpr=[],mKey='',mCur=-1,mBl=0,mT0=0,mOn=0,mLast=0,mPop=1;
 function mSprites(){let ok=0;try{ok=$('fl').contentWindow.PA.drawPreview?1:0}catch(e){}
  const l=list().map(p=>({co:p.co,ch:p.ch,hat:p.hat,trgb:p.tm&&TMON?TRGB[p.tm-1]:undefined}));
@@ -692,11 +711,8 @@ setInterval(()=>{if(st!=='flood'||!fg)return;let s;try{s=$('fl').contentWindow.P
 $('fl').onload=render;
 
 {const s=$('lobby'),w=document.createElement('div');w.id='lw';[...s.children].forEach(c=>{if(c.id!=='tq')w.appendChild(c)});s.insertBefore(w,s.firstChild);
-/* Passt die Lobby nicht, probieren: 4 Spalten (2 Reihen) oder 8 Spalten (1 Reihe); genommen wird, was größer bleibt. Nie abschneiden (Untergrenze 0,25). */
- const g=$('slots');let fq=0;
- const fit=()=>{if(!w.offsetHeight)return;const cs=getComputedStyle(s),av=s.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),aw=Math.min(s.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),typeof apPW==='function'?apPW():1e9);
-  const kOf=c=>{g.classList.toggle('g8',c===8);return Math.min(1,av/w.offsetHeight,aw/Math.max(w.offsetWidth,g.offsetWidth))};
-  const k4=kOf(4),k8=k4<1?kOf(8):0,c=k8>k4+.02?8:4,k=Math.max(.25,c===8?k8:(k8?kOf(4):k4));w.style.transform=k<1?'scale('+k.toFixed(3)+')':'none'};
+ let fq=0;
+ const fit=()=>{const h=w.offsetHeight;if(!h)return;const H=s.clientHeight,aw=Math.min(s.clientWidth-24,typeof apPW==='function'?apPW():1e9),k=Math.max(.25,Math.min((H-20)/h,aw/1200));w.style.transform='scale('+k.toFixed(3)+')';w.style.top=Math.max(8,(H-h*k)/2)+'px'};
  const fitQ=()=>{if(fq)return;fq=1;requestAnimationFrame(()=>{fq=0;fit()})};
  new ResizeObserver(fitQ).observe(w);addEventListener('resize',fitQ);fit()}
 /* Handy-Pads: lokaler Server (server.js, /events + /to) als Notlösung, sonst direkt per WebRTC (PeerJS) über einen Raum-Code. */
@@ -704,7 +720,7 @@ $('fl').onload=render;
 var SRV=0,PEER=null,ROOM='',pTry=0,pTmr=0,PC={},PL={};const PJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',GHPAD='https://kuma665.github.io/Arcade-Party/pad.html',RA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function sendPad(id,msg){if(SRV){fetch('/to',{method:'POST',body:JSON.stringify({id,msg})}).catch(()=>{});return}
  PL[id]=msg;const c=PC[id];if(c&&c.open)try{c.send(msg)}catch(_){}}
-function showJoin(url,txt){$('qr').innerHTML='';$('mqc').innerHTML='';new QRCode($('qr'),{text:url,width:150,height:150});new QRCode($('mqc'),{text:url,width:84,height:84});mqOk=1;$('mq').classList.toggle('on',st==='menu');$('qr').style.display='block';$('qu').textContent=txt||url}
+function showJoin(url,txt){$('qr').innerHTML='';$('mqc').innerHTML='';new QRCode($('qr'),{text:url,width:150,height:150});new QRCode($('mqc'),{text:url,width:84,height:84});mqOk=1;$('mq').classList.toggle('on',st==='menu');$('qr').style.display='block';$('qu').innerHTML=esc(txt||url).replace(/\//g,'/<wbr>')}
 function srvStart(j){SRV=1;const es=new EventSource('/events');es.onmessage=e=>{try{onMsg(JSON.parse(e.data))}catch(_){}};showJoin(j.url)}
 function newRoom(){let c='';for(let i=0;i<4;i++)c+=RA[Math.random()*RA.length|0];try{localStorage.apRoom=c}catch(_){}return c}
 function padUrl(code){return (/github\.io$/.test(location.hostname)?new URL('pad.html',location.href).href:GHPAD)+'?room='+code}
