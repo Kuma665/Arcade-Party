@@ -997,7 +997,9 @@ function touchUI(){const on=state==='play'&&players.some(p=>p.pad==='touch');
  if(on!==tcShown){tcShown=on;$('tc').hidden=!on;if(!on){TB.l=TB.r=TB.j=TB.a=TB.e=0;document.querySelectorAll('#tc .on').forEach(e=>e.classList.remove('on'))}}
  if(on)$('ta').hidden=mode===1}
 let navDir='',navT=0;
-function menuPad(){const ps=pads();if(!ps.length)return;
+/* Handys bedienen das Pausenmenü mit (Stick, A, B); am Rundenende nicht, damit dort niemand aus Versehen neu startet */
+const PHB={0:4,1:8,12:32,13:64,14:1,15:2},phPad=ph=>({axes:[],buttons:Array.from({length:16},(_,i)=>({pressed:!!(ph.bits&(PHB[i]||0))}))});
+function menuPad(){const ps=state==='over'?pads():pads().concat(Object.values(phones).map(phPad));if(!ps.length)return;
  
  const bt=i=>ps.some(q=>q.buttons[i]&&q.buttons[i].pressed),axv=i=>ps.reduce((m,q)=>Math.abs(q.axes[i]||0)>Math.abs(m)?q.axes[i]:m,0),ay=axv(1),ax=axv(0);
  const cur={u:bt(12)||ay<-.5,d:bt(13)||ay>.5,l:bt(14)||ax<-.5,r:bt(15)||ax>.5,a:bt(0)||bt(9),b:bt(1),s:bt(9)},edge=k=>cur[k]&&!pPrev[k];
