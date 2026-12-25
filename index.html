@@ -278,7 +278,7 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-12-25c';
+var VER='v2026-12-25d';
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Es geht gleich weiter…',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boCtl:'◀ ▶ laufen · {A} springen · {B} Angriff · {B} halten = Spezial',boSel:'◀ ▶ wählen · {A} bestätigen · {B} ändern',boHold:'🛡 {A} halten!',
  mute:'Ton an/aus (M)',fs:'Vollbild an/aus',err:'Fehler: ',line:'Zeile ',rot:'📱 ↻<br>Bitte quer drehen',
  credits:'Ein Spiel von Arox Games · Entwickelt von Aram Simon<br><b>Arcade Party</b> '+VER+' · Musik (Pixabay): „That Game Arcade“ von moodmode, „Retro Arcade Game Music“ von mondamusic, „Chiptune Medium Boss“ von nickpanek · Soundeffekte: im Spiel erzeugt<br>Schriften: Bungee, Rajdhani (Google Fonts) · QR-Code: qrcodejs (davidshimjs) · Handy-Verbindung: PeerJS (peerjs.com)'};
@@ -477,7 +477,7 @@ function hgOpen(i){HG={i,ok:{},t:Date.now()};$('hct').textContent=GAMES[i][0];$(
 function hgDone(){if(!HG)return;const i=HG.i;HG=null;hgMark(i);$('hc').style.display='none';launch(i)}
 function hgIn(p,dn){if(p.id.startsWith('bot')||!dn(4))return;HG.ok[p.id]=1;beep(cfgG.sfx,0,659);hgRender();push1(p);if(tipHum().every(q=>HG.ok[q.id]))setTimeout(hgDone,500)}
 setInterval(()=>{if(HG&&Date.now()-HG.t>25000)hgDone()},1000);
-function show(s){if(BK&&s!=='menu'){BK=null;$('bk').style.display='none'}if(s==='menu'){tourClear();T=null}st=s;if(s!=='lobby'){stopCd();ned=null}$('fl').classList.toggle('on',s==='flood');document.querySelectorAll('section').forEach(e=>e.classList.toggle('on',e.id===s));$('mq').classList.toggle('on',s==='menu'&&mqOk===1);render();push()}
+function show(s){if(BK&&s!=='menu'){BK=null;$('bk').style.display='none'}if(s==='menu'){tourClear();T=null}st=s;if(s!=='lobby'){stopCd();ned=null}$('fl').classList.toggle('on',s==='flood');document.querySelectorAll('section').forEach(e=>e.classList.toggle('on',e.id===s));$('mq').classList.toggle('on',s==='menu'&&mqOk===1);if(apKd)apKindLate();render();push()}
 function render(){
  if(st==='lobby'||st==='menu'){if(list().length<2&&list().some(p=>p.tm)){list().forEach(p=>p.tm=0);setTimeout(push,0)}TMON=teamsOn();fixCols();tmCount()}
  if(ned&&!P[ned.id])ned=null;
@@ -577,7 +577,7 @@ var WIN={};
 function push(){list().forEach(push1)}
 function push1(p){if(fixed(p.id))return;
  sendPad(p.id,{vb:cfgG.vib?1:0,slot:p.slot,name:p.name,col:COL[p.co],pts:p.pts,rd:p.rd,screen:st,tm:p.tm||0,cr:p.crown?1:0,tc:p.tm&&TMON?TC[p.tm-1]:'',mates:TMON&&p.tm?list().filter(q=>q!==p&&q.tm===p.tm).map(q=>q.name):[],rm:st==='res'&&!T?1:0,ro:st==='bo'&&window.boRole?boRole(p.id):0,hv:HV[p.id]|0,gv:GV.n,gp:GV.p,rv:st==='res'?RV[p.id]||0:0,hg:HG?(HG.ok[p.id]?2:1):0,ot:st==='rc'&&RC&&RC.pl.some(q=>q.p===p&&q.out)?1:0,bk:st==='menu'&&BK?(BK===p.id?2:1):0,tip:st==='trn'&&T?(()=>{const t=tipCand()[tipIdx(p)];return{n:t?t.name:'',ok:TIP.pick[p.id]!=null?1:0}})():0,ch:p.ch,hat:p.hat,co:p.co,w:(st==='res'||st==='tfin')&&WIN[p.id]||0})}
-let tqOk=false,lastG=null,resT=0;
+let tqOk=false,lastG=null,resT=0,resTm=0;
 function readySnd(on){beep(cfgG.sfx*.6,0,on?698:440)}
 function leaveSnd(){beep(cfgG.sfx,0,659);setTimeout(()=>beep(cfgG.sfx,0,392),110)}
 function joinSnd(){beep(cfgG.sfx,0,523);setTimeout(()=>beep(cfgG.sfx,0,784),110)}
@@ -716,7 +716,7 @@ function award(rows,note,rec,agg){let tn='';rows.sort((a,b)=>b.v-a.v);
   $('rh').textContent=h;$('res').style.setProperty('--g1',w[0]?pcol(w[0].p):'#8a4dff');
   podium($('rl'),rows.map(r=>({p:r.p,rk:r.tr,big:r.tr?'+'+r.pt:'',sub:r.txt,a:r.p.pts-(r.tr?r.pt:0),b:r.p.pts})));if(!h.startsWith('💀'))setTimeout(()=>{if(st==='res')confetti()},1300);
   WIN={};if(!h.startsWith('💀')&&(lastG===4||rows.length>1)){const a=lastG===4?rows:w,k=lastG!==4&&new Set(w.map(r=>tkey(r.p))).size>1?2:1;a.forEach(r=>WIN[r.p.id]=k)}}
- if(tn)note=tn+(note?' · '+note:'');if(T)note=TX_UI.round+T.r+TX_UI.of+T.list.length+(note?' · '+note:'');{const tp=tipEval(rows);if(tp)note+=(note?' · ':'')+tp}$('rn').textContent=note;resT=Date.now();RV={};RVt=0;$('rmw').style.display=T?'none':'flex';$('rsm').dataset.kx=T?'resT':'resV';$('rsm').innerHTML=apKx(TX[T?'resT':'resV']);show('res');rvRender();setTimeout(()=>{if(st==='res'){if(T)tourNext();else rvDecide()}},T?7000:20000)}
+ if(tn)note=tn+(note?' · '+note:'');if(T)note=TX_UI.round+T.r+TX_UI.of+T.list.length+(note?' · '+note:'');{const tp=tipEval(rows);if(tp)note+=(note?' · ':'')+tp}$('rn').textContent=note;resT=Date.now();RV={};RVt=0;$('rmw').style.display=T?'none':'flex';$('rsm').dataset.kx=T?'resT':'resV';$('rsm').innerHTML=apKx(TX[T?'resT':'resV']);show('res');rvRender();clearTimeout(resTm);resTm=setTimeout(()=>{if(st==='res'){if(T)tourNext();else rvDecide()}},T?7000:20000)}
 
 /* Treppchen: it = [{p,rk (0 = ohne Wertung),big,sub,a,b}] beste zuerst; Bester in die Mitte, Punkte zählen von a nach b */
 function podium(el,it){const o=[],n=it.length;it.forEach((x,i)=>i%2?o.unshift(x):o.push(x));el.className='pod '+(n>6?'n7':n>4?'n5':'');
@@ -788,10 +788,13 @@ function apSym(k,kind){kind=kind||apKind;if(kind==='ps')return '<span class="psg
 function apKx(s,kind){return String(s).replace(/\{([ABXY])\}/g,(m,k)=>apSym(k.toLowerCase(),kind))}
 function apKxc(s){return String(s).replace(/\{([ABXY])\}/g,(m,k)=>SYM[apKind][k.toLowerCase()])}
 function apSymRefresh(){document.querySelectorAll('[data-kx]').forEach(e=>{const k=e.dataset.kx;e.innerHTML=apKx(TX[k]!=null?TX[k]:TX_UI[k]!=null?TX_UI[k]:k)});try{if(st==='lobby')legend();if(st==='trn')trsTxt();render()}catch(_){}apHintUpd()}
-function apKindSet(k){if(k&&k!==apKind){apKind=k;apSymRefresh()}}
+/* Im laufenden Spiel nur merken (apKd): Menüs und Symbole erst bei Pause/Seitenwechsel neu bauen, sonst Ruckler, wenn sich Handy und Controller abwechseln */
+var apKd=0;
+function apKindSet(k){if(k&&k!==apKind){apKind=k;if(apInGame())apKd=1;else apSymRefresh()}}
+function apKindLate(){if(apKd&&!apInGame()){apKd=0;apSymRefresh()}}
 function apKindOf(id){if(/^gp/.test(id)){const g=gpOf(id);return g&&gpKind(g)==='ps'?'ps':'xb'}return id==='kb'&&!TOUCHDEV?'kb':'xb'}
 /* Knopf-Hinweis unten rechts: nur mit Controller, nur in Menüs/Pause, nicht auf scrollenden Seiten */
-function apHintUpd(){const e=document.getElementById('aphint');if(!e)return;let h='';
+function apHintUpd(){apKindLate();const e=document.getElementById('aphint');if(!e)return;let h='';
  const gp=(navigator.getGamepads?Array.from(navigator.getGamepads()):[]).some(Boolean);
  if(gp&&apFoc){if(GAMEST.includes(st)){if(apPaused())h=TX.hPz}
   else if(['menu','set','pre','hs'].includes(st)&&$('hc').style.display!=='flex'&&$('bk').style.display!=='flex'){const s=document.querySelector('section.on');if(!s||s.scrollHeight<=s.clientHeight+2)h=TX.hOk}}
