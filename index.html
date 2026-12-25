@@ -278,7 +278,7 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-12-25k';
+var VER='v2026-12-25l';
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Gleich geht es weiter · alle {A} = sofort',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boCtl:'◀ ▶ laufen · {A} springen · {B} Angriff · {B} halten = Spezial',boSel:'◀ ▶ wählen · {A} bestätigen · {B} ändern',boHold:'🛡 {A} halten!',
  mute:'Ton an/aus (M)',fs:'Vollbild an/aus',err:'Fehler: ',line:'Zeile ',rot:'📱 ↻<br>Bitte quer drehen',
  credits:'Ein Spiel von Arox Games · Entwickelt von Aram Simon<br><b>Arcade Party</b> '+VER+' · Musik (Pixabay): „That Game Arcade“ von moodmode, „Retro Arcade Game Music“ von mondamusic, „Chiptune Medium Boss“ von nickpanek · Soundeffekte: im Spiel erzeugt<br>Schriften: Bungee, Rajdhani (Google Fonts) · QR-Code: qrcodejs (davidshimjs) · Handy-Verbindung: PeerJS (peerjs.com)'};
@@ -642,44 +642,49 @@ setInterval(()=>{if(st!=='set'||rc>1||!apFoc)return;const n=Date.now(),v=cfgG[rc
 let bc=null;
 function beep(v,m,f){if(v<=0)return;try{bc=bc||new(window.AudioContext||window.webkitAudioContext)();if(bc.state==='suspended')bc.resume();const o=bc.createOscillator(),g=bc.createGain(),t=bc.currentTime;o.type=m?'square':'sine';o.frequency.value=f||(m?220:523);g.gain.setValueAtTime(.18*v/100,t);g.gain.exponentialRampToValueAtTime(.0001,t+.18);o.connect(g);g.connect(bc.destination);o.start(t);o.stop(t+.2)}catch(e){}}
 /* ===== Spieltöne (25.12.2026, alle im Spiel erzeugt): snd(name, Lautstärke 0-1, Stärke 0-1). Flood ruft parent.snd(). Neuer Ton = Eintrag in SNK (t Zeit, v Lautstärke, s Stärke).
-   Aus mehreren Schichten (Anschlag, Körper, Bass); jeder Ton weicht zufällig leicht ab (SNR), außer Melodien (SNF). SNW = Anteil Nachhall, SND = Musik kurz leiser auf [Faktor, Sekunden].
+   Arcade-Klang (Nutzerwunsch: hell, nicht dumpf): Pulswellen p25/p12, Tonfolgen sArp (ein Oszillator springt), 8-Bit-Rauschen, kaum Bass; jeder Ton weicht zufällig leicht ab (SNR), außer Melodien (SNF). SNW = Anteil Nachhall, SND = Musik kurz leiser auf [Faktor, Sekunden].
    Alles läuft über sBus(): Begrenzer gegen Übersteuern + Echo (ein Knoten für alle). Gleicher Ton höchstens alle 55 ms, höchstens 40 Stimmen, leise Bot-Töne nur bis 20 ===== */
 var SNT={},SNN=0,SNZ=null,SBU=null,SNR=1,SNL=0,SDF=1,SDT=0;
-const SNF={tick:1,go:1,warn:1,event:1,win:1,lose:1,fin:1,cap:1},SNW={go:.3,win:.4,lose:.4,fin:.35,ko:.4,boom:.35,parry:.45,good:.25,cap:.25,back:.3,brk:.3,hit:.15,pick:.15},SND={win:[.25,1.6],lose:[.3,1.4],ko:[.5,.45],event:[.5,.4]};
+const SNF={tick:1,go:1,warn:1,event:1,win:1,lose:1,fin:1,cap:1},SNW={win:.2,fin:.2,go:.15,parry:.2},SND={win:[.25,1.6],lose:[.3,1.4],ko:[.5,.45],event:[.5,.4]};
 function sBus(){if(SBU&&SBU.c===bc)return SBU;const c=bc,i=c.createGain(),k=c.createDynamicsCompressor(),w=c.createGain(),d=c.createDelay(.5),f=c.createBiquadFilter(),b=c.createGain();
- k.threshold.value=-12;k.knee.value=8;k.ratio.value=10;k.attack.value=.002;k.release.value=.14;i.gain.value=.8;d.delayTime.value=.085;f.type='lowpass';f.frequency.value=2200;b.gain.value=.38;
- i.connect(k);k.connect(c.destination);w.connect(d);d.connect(f);f.connect(b);b.connect(d);f.connect(i);return SBU={c,i,w}}
+ k.threshold.value=-8;k.knee.value=4;k.ratio.value=12;k.attack.value=.002;k.release.value=.14;i.gain.value=1;d.delayTime.value=.085;f.type='lowpass';f.frequency.value=6000;b.gain.value=.38;
+ i.connect(k);k.connect(c.destination);w.connect(d);d.connect(f);f.connect(b);b.connect(d);f.connect(i);const pw=q=>{const n=32,r=new Float32Array(n),m=new Float32Array(n);for(let j=1;j<n;j++)r[j]=2/(j*Math.PI)*Math.sin(Math.PI*j*q);return c.createPeriodicWave(r,m)};
+ return SBU={c,i,w,p25:pw(.25),p12:pw(.125)}}
+function sTyp(o,ty){const w=sBus()[ty];if(w)o.setPeriodicWave(w);else o.type=ty}
+/* Tonfolge: springt alle st Sekunden zur nächsten Höhe, letzte klingt bis d aus */
+function sArp(t,ty,a,st,d,v){const o=bc.createOscillator(),g=bc.createGain();sTyp(o,ty);a.forEach((f,i)=>o.frequency.setValueAtTime(f*SNR,t+i*st));
+ const e=t+Math.min(d-.03,a.length*st);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.004);g.gain.setValueAtTime(v,e-st*.5);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);sOut(g);o.start(t);sEnd(o,t+d+.02)}
 function sOut(g){const B=sBus();g.connect(B.i);if(SNL>0){const w=bc.createGain();w.gain.value=SNL;g.connect(w);w.connect(B.w)}}
 function sEnd(o,t){SNN++;o.onended=()=>{SNN--};o.stop(t)}
-function sTon(t,ty,f0,f1,d,v){f0*=SNR;f1*=SNR;const o=bc.createOscillator(),g=bc.createGain();o.type=ty;o.frequency.setValueAtTime(f0,t);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+d);
+function sTon(t,ty,f0,f1,d,v){f0*=SNR;f1*=SNR;const o=bc.createOscillator(),g=bc.createGain();sTyp(o,ty);o.frequency.setValueAtTime(f0,t);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+d);
  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);sOut(g);o.start(t);sEnd(o,t+d+.02)}
-function sRau(t,d,v,ft,f0,f1){if(!SNZ){const n=bc.sampleRate|0,a=(SNZ=bc.createBuffer(1,n,bc.sampleRate)).getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1}
+function sRau(t,d,v,ft,f0,f1){if(!SNZ){const n=bc.sampleRate|0,a=(SNZ=bc.createBuffer(1,n,bc.sampleRate)).getChannelData(0);for(let i=0;i<n;i++)a[i]=i%3?a[i-1]:(Math.random()<.5?-.8:.8)}
  const s=bc.createBufferSource(),f=bc.createBiquadFilter(),g=bc.createGain();s.buffer=SNZ;s.loop=true;f.type=ft;f.frequency.setValueAtTime(f0*SNR,t);f.frequency.exponentialRampToValueAtTime(f1*SNR,t+d);
  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);sOut(g);s.start(t,Math.random()*.5);sEnd(s,t+d+.02)}
 const SNK={
- tick(t,v){sTon(t,'triangle',660,660,.16,.3*v);sTon(t,'sine',1320,1320,.08,.1*v);sRau(t,.02,.12*v,'highpass',3000,2000)},
- go(t,v){[523,784,1047].forEach(f=>sTon(t,'triangle',f,f,.55,.16*v));sTon(t,'square',523,523,.25,.04*v);sRau(t,.3,.12*v,'highpass',2500,7000);sTon(t,'sine',130,65,.25,.25*v)},
- warn(t,v){[0,.17].forEach(d=>{sTon(t+d,'square',330,330,.14,.12*v);sTon(t+d,'triangle',165,165,.15,.22*v)})},
- event(t,v){[440,587,440,587].forEach((f,i)=>{sTon(t+i*.09,'square',f,f,.1,.11*v);sTon(t+i*.09,'triangle',f*2,f*2,.1,.13*v)})},
- win(t,v){[0,4,7,12,16].forEach((n,i)=>{const f=392*Math.pow(2,n/12),l=i>3;sTon(t+i*.1,'square',f,f,l?.7:.2,.06*v);sTon(t+i*.1,'triangle',f/2,f/2,l?.8:.25,.16*v)});[392,494,587].forEach(f=>sTon(t+.52,'triangle',f,f,.9,.11*v));sTon(t+.4,'sine',98,98,.6,.25*v);sRau(t+.4,.5,.08*v,'highpass',5000,8000)},
- lose(t,v){[392,330,262,196].forEach((f,i)=>{const l=i>2;sTon(t+i*.19,'triangle',f,l?f*.8:f,l?.9:.22,.22*v);sTon(t+i*.19,'square',f/2,l?f*.4:f/2,l?.7:.18,.04*v)})},
- pick(t,v){sTon(t,'triangle',784,784,.08,.2*v);sTon(t+.055,'triangle',1175,1175,.16,.2*v);sTon(t+.055,'sine',2350,2350,.12,.07*v)},
- good(t,v){[523,784,1047,1568].forEach((f,i)=>sTon(t+i*.045,'triangle',f,f,.18,.17*v))},
- cap(t,v,s){[523,659,784].concat(s>.4?[1047]:[],s>.75?[1319]:[]).forEach((f,i)=>{f*=1+.25*s;sTon(t+i*.055,'triangle',f,f,.18+.1*s,.17*v);sTon(t+i*.055,'square',f,f,.06,.025*v)})},
- brk(t,v){sRau(t,.03,.4*v,'highpass',3000,2500);sRau(t+.02,.28,.2*v,'highpass',6500,2500);[1900,2600,1450].forEach((f,i)=>sTon(t+i*.035,'triangle',f,f*.7,.2,.1*v))},
- boom(t,v,s){sRau(t,.035,.5*v,'highpass',1800,900);sRau(t,.35+.55*s,(.45+.2*s)*v,'lowpass',1700+900*s,60);sTon(t,'sine',150-35*s,32,.3+.35*s,(.45+.2*s)*v);sTon(t,'triangle',85,38,.18+.15*s,.25*v);if(s>.3)sRau(t+.1,.3+.3*s,.08*v,'bandpass',2600,700)},
- lay(t,v){sTon(t,'sine',380,140,.11,.28*v);sRau(t,.02,.16*v,'bandpass',1800,1200);sTon(t+.06,'triangle',760,620,.05,.07*v)},
- ko(t,v,s){sRau(t,.05,.45*v,'lowpass',2600,500);sTon(t,'sine',210,48,.2,.4*v);sTon(t+.04,'triangle',980+300*s,120,.5+.2*s,.24*v);sTon(t+.04,'square',490+150*s,60,.5+.2*s,.035*v)},
- hit(t,v,s){sRau(t,.02,.45*v,'highpass',1500,900);sRau(t,.1+.1*s,(.35+.2*s)*v,'lowpass',2000+800*s,150);sTon(t,'sine',240-60*s,46,.13+.14*s,(.42+.2*s)*v);sTon(t,'square',620,120,.035,.1*v)},
- blk(t,v){sTon(t,'triangle',430,390,.13,.22*v);sTon(t,'sine',1180,1120,.09,.09*v);sRau(t,.025,.18*v,'bandpass',2200,1500)},
- parry(t,v){sRau(t,.03,.35*v,'highpass',3500,2500);[1320,1985,2790].forEach((f,i)=>sTon(t,'sine',f,f*.995,.45-.1*i,(.17-.04*i)*v));sTon(t,'triangle',330,220,.1,.16*v)},
- dash(t,v){sRau(t,.2,.3*v,'bandpass',500,3400);sRau(t+.03,.16,.12*v,'highpass',2500,6000);sTon(t,'sine',220,560,.12,.09*v)},
- jump(t,v){sTon(t,'sine',280,680,.14,.17*v);sTon(t,'triangle',560,1100,.06,.05*v)},
- land(t,v,s){sTon(t,'sine',160,58,.09+.07*s,(.2+.12*s)*v);sRau(t,.06+.05*s,.14*v,'lowpass',900,200)},
- fin(t,v){[784,988,1175,1568].forEach((f,i)=>{const l=i>2;sTon(t+i*.07,'triangle',f,f,l?.55:.15,.18*v);sTon(t+i*.07,'square',f/2,f/2,l?.3:.1,.035*v)});sRau(t+.21,.4,.07*v,'highpass',5000,8000)},
- back(t,v){sTon(t,'sine',300,900,.24,.2*v);sTon(t+.12,'triangle',1175,1175,.2,.11*v);sTon(t+.18,'triangle',1568,1568,.22,.09*v)},
- bhit(t,v,s){sRau(t,.02,.2*v,'highpass',2000,1500);sRau(t,.08+.06*s,.24*v,'bandpass',1600,450);sTon(t,'sine',230,90,.08+.05*s,(.14+.16*s)*v)},
- thud(t,v,s){sRau(t,.08+.08*s,.22*v,'lowpass',900,120);sTon(t,'sine',150-50*s,42,.12+.12*s,(.24+.14*s)*v);sTon(t,'triangle',310,180,.05,.1*v)}};
+ tick(t,v){sTon(t,'p25',880,880,.11,.26*v)},
+ go(t,v){sArp(t,'p25',[1047,1319,1568,2093],.045,.42,.17*v)},
+ warn(t,v){[0,.16].forEach(d=>sArp(t+d,'p25',[880,659],.06,.13,.15*v))},
+ event(t,v){sArp(t,'p25',[659,880,1175,659,880,1175,1568],.05,.42,.15*v)},
+ win(t,v){[[523,0,.1],[659,.1,.1],[784,.2,.1],[1047,.3,.18],[784,.48,.1],[1047,.58,.6]].forEach(([f,d,l])=>{sTon(t+d,'p25',f,f,l+.06,.14*v);sTon(t+d,'square',f*1.26,f*1.26,l+.04,.05*v);sTon(t+d,'triangle',f/2,f/2,l+.06,.13*v)});sArp(t+.6,'p12',[2093,2637,3136,2637,2093,2637,3136,4186],.05,.5,.06*v)},
+ lose(t,v){[[494,0],[466,.17],[440,.34]].forEach(([f,d])=>sTon(t+d,'p25',f,f,.16,.15*v));sTon(t+.51,'p25',415,196,.6,.16*v);sTon(t+.51,'triangle',208,98,.6,.14*v)},
+ pick(t,v){sTon(t,'p25',988,988,.07,.15*v);sTon(t+.065,'p25',1319,1319,.24,.16*v)},
+ good(t,v){sArp(t,'p25',[659,784,1319,1047,1175,1568],.05,.42,.16*v)},
+ cap(t,v,s){const a=[784,988,1175,1568].concat(s>.4?[1976]:[],s>.75?[2349,3136]:[]);sArp(t,'p25',a,.045,a.length*.045+.12,.15*v)},
+ brk(t,v){sRau(t,.16,.2*v,'highpass',5000,3000);sArp(t,'p12',[2637,1976,2349,1568,1175],.03,.2,.13*v)},
+ boom(t,v,s){sRau(t,.24+.3*s,(.34+.12*s)*v,'lowpass',7500,700);sTon(t,'square',330-60*s,55,.18+.14*s,(.09+.05*s)*v);sTon(t,'triangle',200,50,.16+.14*s,(.14+.12*s)*v)},
+ lay(t,v){sTon(t,'p25',520,260,.07,.13*v);sTon(t+.06,'p25',780,780,.035,.09*v)},
+ ko(t,v,s){sRau(t,.05,.2*v,'highpass',2500,1800);const f=1400+300*s;sArp(t+.02,'p25',[1,.84,.94,.7,.78,.56,.63,.42,.47,.3].map(x=>f*x),.042,.46,.17*v)},
+ hit(t,v,s){sRau(t,.06+.07*s,(.24+.14*s)*v,'lowpass',9000,2200);sTon(t,'square',720-120*s,130,.08+.07*s,(.12+.06*s)*v);if(s>.5)sTon(t,'triangle',300,70,.14,.16*v)},
+ blk(t,v){sTon(t,'p25',587,523,.07,.15*v);sTon(t,'p12',1760,1760,.035,.09*v)},
+ parry(t,v){sTon(t,'p12',2093,2093,.06,.14*v);sTon(t+.05,'p12',3136,3136,.28,.13*v)},
+ dash(t,v){sTon(t,'p25',420,1500,.11,.1*v);sRau(t,.1,.09*v,'highpass',3000,7000)},
+ jump(t,v){sTon(t,'p25',330,990,.13,.13*v)},
+ land(t,v,s){sTon(t,'square',260,120,.05+.03*s,(.07+.04*s)*v);sRau(t,.03,.08*v,'highpass',2500,1500)},
+ fin(t,v){sArp(t,'p25',[784,1047,1319,1568,1319,1568,2093],.06,.62,.17*v);sTon(t+.36,'triangle',1047,1047,.35,.12*v)},
+ back(t,v){sArp(t,'p25',[523,659,784,1047,1319,1568],.035,.32,.15*v)},
+ bhit(t,v,s){sTon(t,'square',900-250*s,300,.05+.03*s,(.08+.06*s)*v);sRau(t,.035,.1*v,'highpass',3500,2500)},
+ thud(t,v,s){sRau(t,.06+.06*s,(.14+.08*s)*v,'lowpass',5000,900);sTon(t,'square',220-60*s,80,.07+.06*s,(.07+.05*s)*v)}};
 function snd(k,g,s){g=g==null?1:g;s=s==null?.4:Math.max(0,Math.min(1,s));const v=cfgG.sfx/100*g,n=performance.now(),e=SNT[k];if(v<=0||audOff()||!SNK[k]||SNN>(g<.5?20:40)||(e&&n-e.t<55&&g<=e.g))return;
  try{bc=bc||new(window.AudioContext||window.webkitAudioContext)();if(bc.state!=='running'){bc.resume();return}SNT[k]={t:n,g};SNR=SNF[k]?1:.94+Math.random()*.12;SNL=SNW[k]||0;SNK[k](bc.currentTime+.005,v,s);
   const D=SND[k]||(k==='boom'&&s>.5?[.6,.3]:0);if(D&&g>=.5)sDuck(D[0],D[1])}catch(_){}}
