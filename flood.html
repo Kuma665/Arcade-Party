@@ -280,12 +280,13 @@ function updPlayer(p,dt){if(!p.alive)return;
  if(A&&!p.actPrev&&mode>1&&!p.held)grabThrow(p);p.actPrev=A;
  if(pi.e&&!p.emPrev)emote(p);p.emPrev=pi.e;
  if(p.carry){p.cT=(p.cT||0)+dt;if(p.cT>4){p.carry.held=null;p.carry=null}}else p.cT=0;
- if(p.held){const c=p.held;if(!c.alive||c.carry!==p)p.held=null;else{p.x=c.x+(c.w-p.w)/2;p.y=c.y-p.h-2;p.vx=0;p.vy=0;p.on=false;p.dir=c.dir;p.inv=Math.max(0,(p.inv||0)-dt);
+ if(p.held){const c=p.held;if(!c.alive||c.carry!==p)p.held=null;else{p.coy=0;p.x=c.x+(c.w-p.w)/2;p.y=c.y-p.h-2;p.vx=0;p.vy=0;p.on=false;p.dir=c.dir;p.inv=Math.max(0,(p.inv||0)-dt);
   const wet=p.y+p.h*.45>wl;p.air=Math.min(5,p.air+(wet?-dt:dt*2.5));if(p.air<=0){pop(p.x,p.y-14,FT.drown,'120,220,255');kill(p,true)}return}}
  p.vx=((R?1:0)-(L?1:0))*(p.y+p.h*.45>wl?150:215)*(p.carry?.8:1);if(p.vx)p.dir=Math.sign(p.vx);if(p.on)p.kx=0;p.kx=(p.kx||0)*Math.exp(-dt*1.2);p.vx+=p.kx;
  let nx=Math.max(0,Math.min(W-p.w,p.x+p.vx*dt));
  if(p.vx){if(gAt(p.vx>0?nx+p.w:nx)<p.y+p.h-10)nx=p.x;}
- p.x=nx;if(J&&p.on){p.vy=-530;psnd('jump',p)}
+ p.x=nx;const je=J&&!p.jPrev;p.jPrev=J;p.jb=je?.12:Math.max(0,(p.jb||0)-dt);p.coy=p.on?.08:Math.max(0,(p.coy||0)-dt);
+ if(((J||p.jb>0)&&p.on)||(je&&p.coy>0)){p.vy=-530;p.jb=p.coy=0;psnd('jump',p)}
  p.vy=Math.min(p.vy+1500*dt,900);let ny=p.y+p.vy*dt;const pb=p.y+p.h;p.on=false;
  for(const q of players)if(q!==p&&q.alive&&p.x+p.w>q.x+3&&p.x<q.x+q.w-3&&p.vy>=0&&pb<=q.y+10&&ny+p.h>=q.y){ny=q.y-p.h;p.vy=0;p.on=true}
  {const span=xx=>{let m=1e9;for(let x=xx|0;x<=(xx+p.w|0);x+=3)m=Math.min(m,gAt(x));return m},lim=p.y+p.h-14;
