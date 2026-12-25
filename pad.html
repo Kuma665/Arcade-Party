@@ -184,12 +184,12 @@ document.getElementById('lj').addEventListener('click',()=>setLeft(0));
 let nEd=1;document.getElementById('top').addEventListener('click',()=>{if(!wopen&&nEd)nameOpen()});
 try{if(sessionStorage.rot==='1')document.getElementById('rot').classList.remove('on')}catch(_){}
 /* Vollbild + Querformat sperren (Android/Chrome; iOS kennt beides nicht, dort bleibt der Drehen-Hinweis) */
-let lsTried=0;const goLandscape=async()=>{try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)await d.requestFullscreen({navigationUI:'hide'});
- if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape')}catch(_){}};
+const hochOk=()=>{try{return sessionStorage.rot==='1'}catch(_){return false}};let fsBusy=0;const goLandscape=async()=>{try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)await d.requestFullscreen({navigationUI:'hide'});
+ if(!hochOk()&&screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape')}catch(_){}};
 document.getElementById('rf').addEventListener('click',goLandscape);
-/* beim ersten Tippen automatisch versuchen, aber nur einmal und nur im Hochformat auf Touch-Geraeten */
-addEventListener('pointerdown',()=>{if(lsTried)return;lsTried=1;if(matchMedia('(orientation:portrait) and (pointer:coarse)').matches)goLandscape()},{once:false});
-document.getElementById('rb').addEventListener('click',()=>{document.getElementById('rot').classList.remove('on');try{sessionStorage.rot='1'}catch(_){}});
+/* Vollbild bei jedem Tippen, solange es fehlt (auch nach Zurueck-Geste/Anruf). Erst beim Loslassen: vorher erlaubt es der Browser bei Touch nicht. iPhone kann es nicht -> passiert nichts */
+addEventListener('pointerup',e=>{if(e.pointerType==='mouse'||fsBusy||document.fullscreenElement||!document.fullscreenEnabled||(e.target.closest&&e.target.closest('input,#rb,#rf')))return;fsBusy=1;goLandscape().finally(()=>{fsBusy=0})},true);
+document.getElementById('rb').addEventListener('click',()=>{document.getElementById('rot').classList.remove('on');try{sessionStorage.rot='1'}catch(_){}goLandscape()});
 const padEl=document.getElementById('pad'),nl=document.getElementById('nl');let lh=localStorage.plh==='1';
 const lhApply=()=>{padEl.classList.toggle('lh',lh);nl.textContent=TP.lefty+(lh?TP.on:TP.off)+' ⇆'};
 nl.addEventListener('click',()=>{lh=!lh;try{localStorage.plh=lh?'1':'0'}catch(_){}lhApply()});lhApply();
