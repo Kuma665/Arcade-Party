@@ -278,7 +278,7 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-12-25h';
+var VER='v2026-12-25i';
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Gleich geht es weiter · alle {A} = sofort',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boCtl:'◀ ▶ laufen · {A} springen · {B} Angriff · {B} halten = Spezial',boSel:'◀ ▶ wählen · {A} bestätigen · {B} ändern',boHold:'🛡 {A} halten!',
  mute:'Ton an/aus (M)',fs:'Vollbild an/aus',err:'Fehler: ',line:'Zeile ',rot:'📱 ↻<br>Bitte quer drehen',
  credits:'Ein Spiel von Arox Games · Entwickelt von Aram Simon<br><b>Arcade Party</b> '+VER+' · Musik (Pixabay): „That Game Arcade“ von moodmode, „Retro Arcade Game Music“ von mondamusic, „Chiptune Medium Boss“ von nickpanek · Soundeffekte: im Spiel erzeugt<br>Schriften: Bungee, Rajdhani (Google Fonts) · QR-Code: qrcodejs (davidshimjs) · Handy-Verbindung: PeerJS (peerjs.com)'};
@@ -493,7 +493,7 @@ function render(){
  if(st==='menu')mMenu();mScn();
  {const g=[[],[],[],[]];l.forEach(p=>{if(p.tm)g[p.tm-1].push(p.pts)});const t=$('tpts'),r=TMON?g.map((a,i)=>a.length?{i,v:Math.round(a.reduce((x,y)=>x+y,0)/a.length)}:null).filter(Boolean).sort((x,y)=>y.v-x.v):[];t.textContent=r.map(x=>TG[x.i]+' '+TN[x.i]+' '+x.v).join(' · ');t.style.display=r.length?'':'none'}
  $('board').innerHTML=[...l].sort((a,b)=>b.pts-a.pts).map(p=>`<div class="bp" style="--c:${COL[p.co]}">${av(p)}${p.crown?'👑 ':''}${esc(p.name)}${tmb(p)} <b>${p.pts}</b></div>`).join('');
- const row=(i,l,v,go)=>`<div class="rw ${i===rc?'sel':''} ${go?'go':''}" onclick="rowClick(${i})"><span>${l}</span>${v!=null?`<b><span class="rwa" onclick="rowLR(event,${i},'l')">◀</span> ${typeof v==='number'?`<i class="vb"><u style="width:${v}%"></u></i>${v}%`:v} <span class="rwa" onclick="rowLR(event,${i},'r')">▶</span></b>`:''}</div>`;
+ const row=(i,l,v,go)=>`<div class="rw ${i===rc?'sel':''} ${go?'go':''}" onclick="rowClick(${i},event)"><span>${l}</span>${v!=null?`<b><span class="rwa" onclick="rowLR(event,${i},'l')">◀</span> ${typeof v==='number'?`<i class="vb"><u style="width:${v}%"></u></i>${v}%`:v} <span class="rwa" onclick="rowLR(event,${i},'r')">▶</span></b>`:''}</div>`;
  $('setrows').innerHTML=row(0,TX_UI.setMus,cfgG.mus)+row(1,TX_UI.setSfx,cfgG.sfx)+row(2,TX_UI.setTh,THEMES[cfgG.th|0])+row(3,TX_UI.setVib,cfgG.vib?TX_UI.on:TX_UI.off)+row(4,TX.gfxL,(cfgG.gfx|0)?TX.gfx[cfgG.gfx]:TX.gfx[0]+' · '+TX.gfx[apQ])+row(5,TX_UI.back,null,1);
  if(pre){const g=GAMES[pre.i];$('pt').textContent=g[0];$('pts').textContent=g[1];$('prerows').innerHTML=g.opts.map((o,i)=>row(i,o.n,o.v[gset[pre.i][o.k]])).join('')+row(g.opts.length,TX_UI.go,null,1);const rr=REC[recKey(pre.i)];$('prec').textContent=pre.i===1||pre.i===2?'':pre.i===11?TX_UI.tourWin:rr?TX_UI.recFor+rr.v+' '+unitOf(pre.i)+' ('+rr.who+')':TX_UI.noRec}
  if(st==='hs')renderHS();
@@ -613,7 +613,7 @@ function onMsg(m){if(m&&m.b&&typeof m.id==='string'&&!/^bot/.test(m.id))apKindSe
  if(st==='lobby'&&!fixed(p.id)&&((p.b^old)&16384))cycTm(p.id,1);
  if(st==='lobby'){if(dn(512)&&!ned)cycTm(p.id,1);else if(dn(1024)&&!ned)cycTm(p.id,-1);else if(ned&&p.id===ned.id)nedIn(dn);else if(ned&&ned.id===p.id){}else if(dn(16)&&/^gp/.test(p.id)){openNe(p.id)}else if(dn(4)){p.rd=!p.rd;readySnd(p.rd);render();push();checkReady()}else if(p.rd&&dn(8)){p.rd=false;readySnd(false);render();push();checkReady()}else if(p.rd&&(dn(1)||dn(2)||dn(32)||dn(64)||dn(128)||dn(65536))){}else if(dn(65536)&&!fixed(p.id)){rndLook(p)}else if(dn(1)){p.ch=chStep(p.ch,-1);saveLook(p);render()}else if(dn(2)){p.ch=chStep(p.ch,1);saveLook(p);render()}else if(dn(32)){p.hat=hatStep(p.hat,1);saveLook(p);render()}else if(dn(8)){cyc(p.id,'co',1)}else if(dn(128)){cyc(p.id,'co',-1)}else if(dn(64)){p.hat=hatStep(p.hat,-1);saveLook(p);render()}}
  else if(st==='menu'){if(BK){if(p.id===BK){if(dn(4))bkYes();else if(dn(8))bkNo()}}else{if(dn(1))mv(-1,0);if(dn(2))mv(1,0);if(dn(32))mv(0,-1);if(dn(64))mv(0,1);if(dn(4))tileA(cur,p);else if(dn(8)&&!p.id.startsWith('bot'))bkOpen(p)}}
- else if(st==='set'||st==='pre'){const key=dn(1)?'l':dn(2)?'r':dn(32)?'u':dn(64)?'d':dn(4)?'a':dn(8)?'b':'';if(key)(st==='set'?setIn:preIn)(key)}
+ else if(st==='set'||st==='pre'){if(dn(3))p.hrT=Date.now()+400;const key=dn(1)?'l':dn(2)?'r':dn(32)?'u':dn(64)?'d':dn(4)?'a':dn(8)?'b':'';if(key)(st==='set'?setIn:preIn)(key)}
  else if(GS[st]){GS[st].input(p,dn)}
  else if(st==='res'&&!T&&Date.now()-resT>800){if(dn(4))rvVote(p,'a');else if(dn(8))rvVote(p,'b')}else if(st==='res'&&T&&Date.now()-resT>2500){if(dn(4))resGo(p)}else if(st==='hs'&&(dn(4)||dn(8)))show('menu');else if(st==='trn'){if(T)tipIn(p,dn)}else if(st==='tfin'&&(dn(4)||dn(8))&&Date.now()-tfT>2000)show('menu');
  {const k=p.ch+'/'+p.hat+'/'+p.co;if(p.lp!==k){p.lp=k;push1(p)}}
@@ -625,8 +625,9 @@ function removeBot(){if(st!=='lobby')return;const ids=Object.keys(P).filter(i=>i
 
 let mLG=0;
 function mv(dx,dy){let r=MROW[1].includes(cur)?1:0;const L=MROW[r];if(dx)cur=L[(L.indexOf(cur)+dx+L.length)%L.length];if(dy)cur=r?mLG:MROW[1][0];if(MROW[0].includes(cur))mLG=cur;beep(cfgG.sfx*.4,0,dy?440:587);render()}
-function tileA(i,p){if(i===12){p=p||list().find(x=>!x.id.startsWith('bot'));if(p)bkOpen(p)}else if(i===10){show('hs')}else if(i===9){rc=0;show('set')}else if((i<8||i===11)&&GAMES[i].opts){pre={i};rc=GAMES[i].opts.length;show('pre')}else launch(i)}
-function rowClick(i){rc=i;(st==='set'?setIn:preIn)('a')}
+function tileA(i,p){if((i<9||i===11)&&cfgG.cur!==i){cfgG.cur=i;saveC()}if(i===12){p=p||list().find(x=>!x.id.startsWith('bot'));if(p)bkOpen(p)}else if(i===10){show('hs')}else if(i===9){rc=0;show('set')}else if((i<8||i===11)&&GAMES[i].opts){pre={i};rc=GAMES[i].opts.length;show('pre')}else launch(i)}
+/* Lautstärke: Tippen auf den Balken setzt den Wert, Tippen daneben wählt nur die Zeile */
+function rowClick(i,e){rc=i;if(st==='set'&&i<2&&e){const r=e.currentTarget.querySelector('.vb').getBoundingClientRect(),k=i?'sfx':'mus',u=(e.clientX-r.left)/r.width;if(u>-.08&&u<1.08){cfgG[k]=Math.max(0,Math.min(100,Math.round(u*10)*10));saveC();beep(cfgG[k],i)}return render()}(st==='set'?setIn:preIn)('a')}
 function rowLR(e,i,k){e.stopPropagation();rc=i;(st==='set'?setIn:preIn)(k)}
 function setIn(k){const key=['mus','sfx'][rc];
  if(k==='u')rc=(rc+5)%6;else if(k==='d')rc=(rc+1)%6;
@@ -634,8 +635,10 @@ function setIn(k){const key=['mus','sfx'][rc];
  else if(rc===4){cfgG.gfx=((cfgG.gfx|0)+(k==='l'?-1:1)+4)%4;apQReset();saveC();beep(cfgG.sfx,0,330+cfgG.gfx*110)}
  else if(rc===3){cfgG.vib=cfgG.vib?0:1;saveC();push();if(cfgG.vib){try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}list().forEach(q=>gpRumble(q.id,80))}beep(cfgG.sfx,0,cfgG.vib?660:330)}
  else if(rc===2){const n=THEMES.length;cfgG.th=((cfgG.th|0)+(k==='l'?-1:1)+n)%n;applyTheme();saveC();beep(cfgG.sfx,0,330+(cfgG.th|0)*110)}
- else if(rc<2){cfgG[key]=k==='l'?Math.max(0,cfgG[key]-10):k==='r'?Math.min(100,cfgG[key]+10):(cfgG[key]>0?0:100);saveC();beep(cfgG[key],rc)}
+ else if(rc<2){cfgG[key]=k==='l'?Math.max(0,cfgG[key]-10):k==='r'?Math.min(100,cfgG[key]+10):cfgG[key]>0?(cfgG[key+'0']=cfgG[key],0):(cfgG[key+'0']||100);saveC();beep(cfgG[key],rc)}
  render()}
+/* Lautstärke: ◀ ▶ halten läuft weiter */
+setInterval(()=>{if(st!=='set'||rc>1||!apFoc)return;const n=Date.now(),v=cfgG[rc?'sfx':'mus'];for(const p of list())if((p.b&3)&&p.hrT&&n>p.hrT&&(fixed(p.id)||n-p.seen<4000)&&(p.b&1?v>0:v<100))return setIn(p.b&1?'l':'r')},110);
 let bc=null;
 function beep(v,m,f){if(v<=0)return;try{bc=bc||new(window.AudioContext||window.webkitAudioContext)();if(bc.state==='suspended')bc.resume();const o=bc.createOscillator(),g=bc.createGain(),t=bc.currentTime;o.type=m?'square':'sine';o.frequency.value=f||(m?220:523);g.gain.setValueAtTime(.18*v/100,t);g.gain.exponentialRampToValueAtTime(.0001,t+.18);o.connect(g);g.connect(bc.destination);o.start(t);o.stop(t+.2)}catch(e){}}
 /* ===== Spieltöne (25.12.2026, alle im Spiel erzeugt): snd(name, Lautstärke 0-1). Flood ruft parent.snd(). Neuer Ton = Eintrag in SNK.
@@ -843,7 +846,7 @@ setInterval(apHintUpd,250);
 addEventListener('gamepadconnected',e=>apKindSet(gpKind(e.gamepad)==='ps'?'ps':'xb'));
 
 setTimeout(apSymRefresh,0);
-{const cl=(v,d)=>Number.isFinite(+v)?Math.max(0,Math.min(100,Math.round(+v))):d;cfgG.mus=cl(cfgG.mus,100);cfgG.sfx=cl(cfgG.sfx,100);cfgG.mute=cfgG.mute?1:0;cfgG.vib=cfgG.vib===0?0:1;cfgG.gfx=[0,1,2,3].includes(+cfgG.gfx)?+cfgG.gfx:0}
+{const cl=(v,d)=>Number.isFinite(+v)?Math.max(0,Math.min(100,Math.round(+v))):d;cfgG.mus=cl(cfgG.mus,100);cfgG.sfx=cl(cfgG.sfx,100);cfgG.mute=cfgG.mute?1:0;cfgG.vib=cfgG.vib===0?0:1;cfgG.gfx=[0,1,2,3].includes(+cfgG.gfx)?+cfgG.gfx:0;if(MROW.flat().includes(cfgG.cur)){cur=cfgG.cur;if(GREAL.includes(cur))mLG=cur}}
 /* Grafikstufe (23.11.2026): cfgG.gfx 0=Auto 1=Niedrig 2=Mittel 3=Hoch. apQ = aktuelle Stufe, apFX = Faktor für Glüheffekte, apPR() = Pixel-Ratio 1 / 1,5 / max. 2.
    Auto startet am Handy mit Mittel, sonst Hoch, und schaltet im Spiel bei Ruckeln (Schnitt > 22 ms pro Bild über ~2,5 s) eine Stufe herunter. */
 var apQA=TOUCHDEV?2:3,apQ=3,apFX=1;
