@@ -904,7 +904,11 @@ function plBar(x0){const n=players.length,off=state==='play'?0:150,w=Math.min(15
    ctx.save();ctx.textAlign='left';ctx.font='700 19px Rajdhani,sans-serif';ctx.fillStyle=p.alive?'#fff':'#aab0cc';ctx.fillText(p.nm2.slice(0,10),x+49,p.alive&&!(p.shield>0)?y+31:y+21,w-58);ctx.restore();
    if(!p.alive){ctx.lineCap='round';for(const[l,c]of[[9,NK],[5,'#ff3d55']]){ctx.strokeStyle=c;ctx.lineWidth=l;ctx.beginPath();for(const k of[-1,1]){ctx.moveTo(cx-10*k,y+15);ctx.lineTo(cx+10*k,y+35)}ctx.stroke()}ctx.lineCap='butt'}
    else if(p.shield>0)shIc(x+59,y+34,.58)});ctx=m;gc=o}
- ctx.drawImage(hudC,0,0,W,hudC.height/FK)}
+ /* Karten reagieren: raus = rot und wackeln, Schild/zurück = weiß aufhüpfen */
+ let on=0;for(const p of players){const s=p.alive?p.shield>0?2:1:0;if(p.hs0!=null&&s!==p.hs0&&(s!==1||!p.hs0)){p.hsT=time;p.hsK=s?1:2}p.hs0=s;if(time-p.hsT<.45)on=1}
+ const HH=hudC.height/FK;if(!on){ctx.drawImage(hudC,0,0,W,HH);return}
+ players.forEach((p,i)=>{const x=W-12-off-(n-i)*(w+7)+3.5,u=(time-p.hsT)/.45,a=u>=0&&u<1,cx=x+w/2+3.5;ctx.save();if(a){if(p.hsK===1){const s=1+.11*Math.sin(u*Math.PI);ctx.translate(cx,39);ctx.scale(s,s);ctx.translate(-cx,-39)}else ctx.translate(Math.sin(u*28)*6*(1-u),0)}
+  ctx.drawImage(hudC,x*FK,0,(w+7)*FK,hudC.height,x,0,w+7,HH);if(a){ctx.globalAlpha=(1-u)*.65;ctx.fillStyle=p.hsK===1?'#fff':'#ff2f45';ctx.beginPath();ctx.roundRect(x+3.5,14,w,h,11);ctx.fill()}ctx.restore()})}
 let skyG=null,watG=null,watY=-1,gK=0;
 function draw(){if(bgK!==FK||bg.width!==cv.width){const o=gc;bgMake();bodenMake();gc=o}gc=ctx;ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(bg,0,0);ctx.setTransform(FK,0,0,FK,0,0);ctx.save();
  const dn=state==='menu'?0:Math.min(1,t/150);
