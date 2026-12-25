@@ -98,6 +98,10 @@ body.ng #fgw span{animation:fgI 2.2s ease-in-out infinite}
 #fgw.win+#wt{display:block;animation:wtI .35s cubic-bezier(.3,1.6,.6,1)}
 @keyframes wtI{0%{transform:translateX(-50%) scale(.2)}100%{transform:translateX(-50%)}}
 @media(orientation:portrait){#wt{width:92vw}}
+/* Figur spielt mit: raus = grau mit Countdown, Blitz am Rand bei Treffer */
+#rz{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:2;font:400 clamp(40px,17vmin,96px)/1 Bungee,Impact,sans-serif;color:#fff;-webkit-text-stroke:calc(.16em) #1b0f45;paint-order:stroke fill;display:none;white-space:nowrap}#rz.w{font-size:clamp(26px,10vmin,54px)}
+#fgb.raus #rz{display:block}#fgb.raus #fig{filter:grayscale(1) brightness(.62)}#fgb.raus #fgw::before{opacity:.12}
+#bl{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,#0000 35%,var(--bc,#ff2f45) 110%)}
 #kf{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:4}
 #kf i{position:absolute;top:-24px;width:10px;height:16px;border-radius:2px;animation:kfI 2.2s linear both}
 @keyframes kfI{100%{transform:translate(var(--x),105vh) rotate(var(--r))}}
@@ -105,12 +109,12 @@ body.ng #fgw span{animation:fgI 2.2s ease-in-out infinite}
 #ew{background:#1b0f45e6}#lf,#rot{background:linear-gradient(#5a28b8f7,#1b0f45f7)}#pg{color:#fff}
 </style></head><body>
 <div id="nm"><form id="nf"><label for="ni" data-t="name">Dein Name</label><input id="ni" maxlength="10" autocomplete="off" autocapitalize="words" enterkeyhint="done"><button type="button" id="nv" data-t="leave">Spiel verlassen</button><button type="button" id="nl"></button><button type="button" id="ns"></button><div class="r"><button type="button" id="nc" data-t="cancel">Abbrechen</button><button type="submit" id="no">OK</button></div></form></div><div id="rot" class="on"><b>📱</b><div data-th="rot">Bitte Handy drehen,<br>die Tasten sitzen im Querformat bequemer.</div><button type="button" id="rf" data-t="rotFs">Vollbild + Querformat</button><button type="button" id="rb" data-t="rotKeep">Trotzdem Hochformat</button></div><div id="lf"><div data-t="left">Du hast das Spiel verlassen.</div><button type="button" id="lj" data-t="rejoin">Wieder beitreten</button></div><div id="pg"></div><div id="cx" data-t="lost">Verbindung weg, versuche es erneut…</div><div id="top" data-t="conn">Verbinde…</div><div id="info" data-t="wait">Einen Moment…</div>
-<div id="fgb"><div id="fgw"><span><canvas id="fig"></canvas></span></div><b id="wt"></b></div><div id="kf"></div>
+<div id="fgb"><div id="fgw"><span><canvas id="fig"></canvas></span></div><b id="wt"></b><b id="rz"></b></div><div id="kf"></div><div id="bl"></div>
 <div id="ew"><div id="ewg"></div></div>
 <div id="pad"><button id="tm">⚑</button><button id="eb">😀</button><button id="pz" data-k="16">II</button><button id="wf" data-k="65536" data-ta="dice">🎲</button><div id="stk"><div id="sb"><i class="u">▲</i><i class="dn">▼</i><i class="l">◀</i><i class="r">▶</i><b id="sk"></b></div></div><div class="g"><button data-k="8"><s>B</s></button><button data-k="4"><s>A</s></button></div></div>
 <script>
 /* Texte zentral (für späteres Englisch, 24.11.2026): TP = feste Texte und Meldungen, TXT (weiter unten) = Hinweiszeile je Spiel. Elemente mit data-t / data-th werden beim Start aus TP gefüllt. */
-const TP={win:'Gewonnen!',win2:'Geteilter Sieg!',dice:'Zufall: Figur, Hut und Farbe',name:'Dein Name',leave:'Spiel verlassen',cancel:'Abbrechen',rot:'Bitte Handy drehen,<br>die Tasten sitzen im Querformat bequemer.',rotFs:'Vollbild + Querformat',rotKeep:'Trotzdem Hochformat',left:'Du hast das Spiel verlassen.',rejoin:'Wieder beitreten',lost:'Verbindung weg, versuche es erneut…',conn:'Verbinde…',wait:'Einen Moment…',
+const TP={win:'Gewonnen!',win2:'Geteilter Sieg!',dice:'Zufall: Figur, Hut und Farbe',name:'Dein Name',leave:'Spiel verlassen',cancel:'Abbrechen',out:'Raus!',ko:'K.o.!',rot:'Bitte Handy drehen,<br>die Tasten sitzen im Querformat bequemer.',rotFs:'Vollbild + Querformat',rotKeep:'Trotzdem Hochformat',left:'Du hast das Spiel verlassen.',rejoin:'Wieder beitreten',lost:'Verbindung weg, versuche es erneut…',conn:'Verbinde…',wait:'Einen Moment…',
  roomAsk:'Raum-Code vom Fernseher:',offline:'● offline',hgWait:'✔ Warte auf die anderen…',hgRead:'Steuerung am Fernseher lesen',stick:'Stick: ',fixed:'Fest',free:'Frei',lefty:'Linkshänder-Modus: ',on:'An',off:'Aus',mates:'Mit: ',noNet:'Keine Internetverbindung.',room:'Raum ',noRoom:' nicht gefunden. Läuft Arcade Party am Fernseher?',noRtc:'Dieser Browser kann kein WebRTC.'};
 document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=TP[e.dataset.t]});document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',TP[e.dataset.ta]));document.querySelectorAll('[data-th]').forEach(e=>{e.innerHTML=TP[e.dataset.th]});
 const id=localStorage.pid||(localStorage.pid=Math.random().toString(36).slice(2,8));
@@ -211,7 +215,7 @@ let pTm,pScr,pHv,pGv;const NG=['lobby','menu','pre','set','hs','res','trn','tfin
  if(navigator.vibrate){if(pTm!==undefined&&pTm!==m.tm)navigator.vibrate(25);if(pScr!==undefined&&NG.includes(pScr)&&!NG.includes(m.screen))navigator.vibrate([30,40,30])}if(navigator.vibrate&&pHv!==undefined&&m.hv>pHv)navigator.vibrate(Array.isArray(m.hp)?m.hp:[70,40,140]);pHv=m.hv;if(navigator.vibrate&&pGv!==undefined&&m.gv>pGv)navigator.vibrate(m.gp||[40]);pGv=m.gv;pTm=m.tm;pScr=m.screen;
  padEl.classList.toggle('rxm',m.screen==='res'||m.screen==='tfin');document.documentElement.style.setProperty('--c',m.tc||m.col);document.documentElement.style.setProperty('--bg',m.tc?'color-mix(in srgb,'+m.tc+' 24%,#17123a)':'#17123a');{const h=m.tc||m.col,l=parseInt(h.slice(1,3),16)*.3+parseInt(h.slice(3,5),16)*.6+parseInt(h.slice(5,7),16)*.1;document.documentElement.style.setProperty('--t',l<110?'#f2f0ff':'#1a1030')}
  {const t=document.getElementById('top');t.textContent='';nEd=m.screen==='lobby'&&!m.rd?1:0;if(!nEd&&nm.classList.contains('on'))nameClose(0);const a=document.createElement('span');a.textContent=(m.cr?'👑 ':'')+m.name;const e=document.createElement('span');e.className='ed';e.textContent='✎';const r=document.createElement('span');r.textContent=' · '+m.pts+' Punkte'+(m.tm?' · '+['Rot','Blau','Grün','Gelb'][m.tm-1]:'');t.append(a);if(nEd)t.append(e);t.append(r)}if(m.mates&&m.mates.length){const d=document.createElement('div');d.style.cssText='font-size:14px;font-weight:600;margin-top:2px';d.textContent=TP.mates+m.mates.join(', ');document.getElementById('top').appendChild(d)}
- document.getElementById('info').textContent=m.hg?(m.hg===2?TP.hgWait:TP.hgRead):(TXT[m.screen]||(()=>''))(m);tastSet(m);figTv(m)};
+ document.getElementById('info').textContent=m.hg?(m.hg===2?TP.hgWait:TP.hgRead):(TXT[m.screen]||(()=>''))(m);tastSet(m);figTv(m);fM&&(fM=m);figRa(m)};
 /* Eigene Figur: Zeichencode kommt aus figuren.js (erzeugt aus flood.html) und lädt erst nach dem Pad; fehlt er, läuft das Pad ohne Figur.
    Gemalt wird nur bei Änderung und beim Blinzeln, Bewegung macht CSS. Im Spiel steht die Figur still. */
 var fM=null,fK='',fW=0,fTm=0,fTe=0,fNg=0;
@@ -227,6 +231,18 @@ function figTv(m){fNg=NG.includes(m.screen);const B=document.body.classList,lob=
  if(m.ch==null){document.getElementById('fgb').classList.remove('on');fM=null;fK='';return}
  const k=[m.ch,m.hat,m.co,m.tc].join();if(k!==fK){const neu=fK&&m.screen==='lobby';fK=k;fM=m;figDraw();if(neu){const c=document.getElementById('fig');c.animate&&c.animate([{transform:'scale(.8,1.15)'},{transform:'translateY(-9%) scale(1.06,.97)',offset:.45},{transform:'none'}],{duration:260,easing:'ease-out'})}}
  const w=m.w|0;if(w&&!fW)fTm=setTimeout(()=>jubel(w),1300);else if(!w&&fW)jubelEnd();fW=w}
+/* Rückmeldung an der Figur: m.hv steigt = etwas ist passiert (Art m.hk), m.ra = ausgeschieden (Sekunden oder -1). Alles nur Anzeige über transform/opacity */
+var koT=-1e4,fHv=null,raE=0,raI=0,raK='';
+function figAn(k){const s=document.querySelector('#fgw span'),z=document.getElementById('bl');if(!s.animate)return;const w=(a,d)=>s.animate(a,{duration:d,easing:'ease-out'}),fl=(c,o,d)=>{z.style.setProperty('--bc',c);z.animate([{opacity:o},{opacity:0}],{duration:d,easing:'ease-out'})};
+ if(k==='hit'||k==='ko'){if(k==='ko')koT=performance.now();w([0,-9,8,-6,4,0].map((x,i)=>({transform:'translateX('+x+'%) rotate('+x*.8+'deg)'})),k==='ko'?520:360);fl('#ff2f45',k==='ko'?.8:.55,k==='ko'?600:380)}
+ else if(k==='good'||k==='back'){w([{transform:'scale(1.1,.86)'},{transform:'translateY(-17%) scale(.95,1.06)',offset:.4},{transform:'scale(1.07,.93)',offset:.8},{transform:'none'}],480);fl('#ffe45c',.45,480)}
+ else if(k==='pick')w([{transform:'none'},{transform:'translateY(-8%)',offset:.4},{transform:'none'}],240);
+ else if(k==='give')w([{transform:'none'},{transform:'translateX(9%) rotate(5deg)',offset:.35},{transform:'none'}],220)}
+function raZeig(){const e=document.getElementById('rz'),n=raE<0?0:Math.max(1,Math.ceil((raE-performance.now())/1000)),t=n||(fM&&fM.screen==='bo'?TP.ko:TP.out),k=''+t;if(k===raK)return;raK=k;e.textContent=k;e.classList.toggle('w',!n);e.animate&&e.animate([{transform:'translate(-50%,-50%) scale(1.5)',opacity:.3},{transform:'translate(-50%,-50%)',opacity:1}],{duration:200,easing:'ease-out'})}
+function figRa(m){const B=document.getElementById('fgb').classList,r=NG.includes(m.screen)?0:m.ra||0,war=B.contains('raus');
+ if(r&&!war){if(performance.now()-koT>900)figAn('ko')}else if(fHv!=null&&m.hv>fHv&&!NG.includes(m.screen)&&!r)figAn(m.hk);fHv=m.hv;clearInterval(raI);
+ if(!r){B.remove('raus');raK='';if(war&&!NG.includes(m.screen))figAn('back');return}
+ B.add('raus');raE=r>0?performance.now()+r*1000:-1;raZeig();if(r>0&&!m.pz)raI=setInterval(raZeig,100)}
 setInterval(()=>{if(fNg&&!wopen&&document.visibilityState==='visible'){figDraw(1);setTimeout(figDraw,120)}},3600);
 if(window.ResizeObserver)new ResizeObserver(()=>figDraw()).observe(document.getElementById('fgw'));else addEventListener('resize',()=>figDraw());
 {const ld=n=>{const s=document.createElement('script');s.src='figuren.js?v=1';s.onload=()=>figDraw();s.onerror=()=>{s.remove();if(n)setTimeout(()=>ld(n-1),4000)};document.head.appendChild(s)};
