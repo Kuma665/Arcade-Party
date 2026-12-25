@@ -169,7 +169,7 @@ addEventListener('blur',()=>{for(const k in keys)keys[k]=false;if(state==='play'
 
 /* ---------- Ton ---------- */
 let ac;function initAudio(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume()}
-function sfx(k,v){if(!cfg.sound||!ac)return;const n=ac.currentTime;
+function sfx(k,v){if(!cfg.sound||!ac)return;if(k!=='emote'&&parent.snd){try{if(k==='boom')parent.snd('boom',v<40?.6:1,(v-30)/45);else parent.snd('thud',.8,((v||S)/S-1)/2);return}catch(_){}}const n=ac.currentTime;
  if(k==='boom'){const len=ac.sampleRate*.7|0,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);
   for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.4);
   const s=ac.createBufferSource(),f=ac.createBiquadFilter(),gn=ac.createGain();s.buffer=buf;f.type='lowpass';f.frequency.value=650;gn.gain.value=.55*v/60;
@@ -227,7 +227,7 @@ function spawnCrate(){const r=Math.random(),pL=Math.min(.2,t/500),p2=Math.min(.5
 function carveCrate(c,lx,ly,r){if(!c.cv){c.cv=document.createElement('canvas');c.cv.width=c.cv.height=c.s*LS;const q=c.cv.getContext('2d',{willReadFrequently:true});q.drawImage(crateSprite(c.s,c.k),0,0);q.scale(LS,LS)}
  const b=c.cv.getContext('2d');b.globalCompositeOperation='destination-out';b.beginPath();b.arc(lx,ly,r,0,6.3);b.fill();b.globalCompositeOperation='source-over'}
 function landCrate(c,blasts){const z=c.s,x0=Math.round(c.x),y0=Math.round(c.y);
- shake=Math.max(shake,z/14);sfx('thud');burst(x0+z/2,y0+z,8,120,'200,190,170',5,.5,0,'smoke');
+ shake=Math.max(shake,z/14);sfx('thud',z);burst(x0+z/2,y0+z,8,120,'200,190,170',5,.5,0,'smoke');
  if(c.k==='x'){blasts.push([x0+z/2,y0+z/2,50]);return}
  lctx.drawImage(c.cv||crateSprite(z,c.k),x0,y0,z,z);const zl=z*LS;
  const d=c.cv?c.cv.getContext('2d').getImageData(0,0,zl,zl).data:null;
