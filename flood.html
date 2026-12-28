@@ -967,7 +967,7 @@ function draw(){if(bgK!==FK||bg.width!==cv.width){const o=gc;bgMake();bodenMake(
  if(state==='play'||state==='pause'||state==='over'){const v=sc();ctx.textAlign='left';ctx.font='36px Bungee,sans-serif';const w=ctx.measureText(v).width+86;ib(14,14,w-4,50,13,'#ff7a2a');box(20,20,w-16,38,8,'#5b1a3c');coin(42,39,14,time*2);txt(v,66,51,'33px Bungee,sans-serif','#ffe14a',7);
   txt(FT.bestS+Math.max(best(mode),v),20,90,'700 21px Rajdhani,sans-serif','#fff',6);
   if(mode>1)plBar(Math.max(190,w+26));ctx.textAlign='center';
-  if(state==='play'&&t<7){ctx.globalAlpha=Math.min(1,(7-t)/2);const h=mode===1?(players[0]&&players[0].pad==='touch'?FT.hTouch:FT.hKb):hintLine();txt(h,W/2,H-36,'700 24px Rajdhani,sans-serif','#fff',7);ctx.globalAlpha=1}}}
+  if(state==='play'&&t<7){ctx.globalAlpha=Math.min(1,(7-t)/2);const h=mode===1?(players[0]&&players[0].pad==='touch'?FT.hTouch:FT.hKb):hintLine();gc.font='700 24px Rajdhani,sans-serif';const hw=gc.measureText(h).width+48;box(W/2-hw/2,H-65,hw,40,20,'#17113cd0');txt(h,W/2,H-36,'700 24px Rajdhani,sans-serif','#fff',7);ctx.globalAlpha=1}}}
 
 /* ---------- Menü ---------- */
 const panels=['over','pause'];
