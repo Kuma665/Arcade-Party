@@ -293,7 +293,7 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-12-28c';
+var VER='v2026-12-29';
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Gleich geht es weiter · alle {A} = sofort',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boCtl:'◀ ▶ laufen · {A} springen · {B} Angriff · {B} halten = Spezial',boSel:'◀ ▶ wählen · {A} bestätigen · {B} ändern',boHold:'🛡 {A} halten!',
  mute:'Ton an/aus (M)',fs:'Vollbild an/aus',err:'Fehler: ',line:'Zeile ',rot:'📱 ↻<br>Bitte quer drehen',
  credits:'Ein Spiel von Arox Games · Entwickelt von Aram Simon<br><b>Arcade Party</b> '+VER+' · Musik (Pixabay): „That Game Arcade“ von moodmode, „Retro Arcade Game Music“ von mondamusic, „Chiptune Medium Boss“ von nickpanek · Soundeffekte: im Spiel erzeugt<br>Schriften: Bungee, Rajdhani (Google Fonts) · QR-Code: qrcodejs (davidshimjs) · Handy-Verbindung: PeerJS (peerjs.com)'};
@@ -2211,10 +2211,25 @@ function trace(own){const B=FK,C=B.C,R=B.R,V=C+1,E=new Uint8Array(V*(R+1)*4),P={
    if(nd!==d){const x=v%V,y=v/V|0,ax=x-X[d]*.5,ay=y-Y[d]*.5,l=Q.length;if(!l||Q[l-2]!==ax||Q[l-1]!==ay)Q.push(ax,ay);Q.push(x+X[nd]*.5,y+Y[nd]*.5)}d=nd}
   const l=Q.length;if(!l)continue;p.moveTo((Q[l-2]+Q[0])/2,(Q[l-1]+Q[1])/2);for(let i=0;i<l;i+=2){const j=(i+2)%l;p.quadraticCurveTo(Q[i],Q[i+1],(Q[i]+Q[j])/2,(Q[i+1]+Q[j+1])/2)}p.closePath()}
  return P}
+/* Leerer Boden als Malvorlage, einmal je Größe vorgezeichnet (bake kopiert nur): Karo, Umrisse zum Ausmalen (Stern, Klecks, Herz, Tropfen, Spirale), Punkte, dunklerer Rand.
+   Grundton bleibt #d5c5f5, die Spielerfarben sind dagegen abgestimmt */
+let FLC={};
+function fkFloor(w,h,k,C,R){const key=w+'_'+h+'_'+C;if(FLC.k===key)return FLC.v;const v=FLC.v||document.createElement('canvas');v.width=w;v.height=h;const c=v.getContext('2d');c.fillStyle='#d5c5f5';c.fillRect(0,0,w,h);c.scale(k,k);
+ c.fillStyle='#dccff9';for(let y=0,j=0;y<R;y+=4,j++)for(let x=(j%2)*4;x<C;x+=8)c.fillRect(x,y,4,4);
+ c.strokeStyle='#bda8ec';c.lineWidth=.24;c.lineJoin=c.lineCap='round';const nx=Math.max(2,Math.round(C/10)),ny=Math.max(2,Math.round(R/9));
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const s=i*7+j*13,x=(i+.5+.22*Math.sin(s*1.7))*C/nx,y=(j+.5+.22*Math.cos(s*2.3))*R/ny,r=2+(s*5%4)*.35,a=s*.9,t=(i*2+j*3)%5;c.beginPath();
+  if(t===0)for(let q=0;q<10;q++){const e=a+q*.6283,d=q%2?r*.48:r;c.lineTo(x+Math.cos(e)*d,y+Math.sin(e)*d)}
+  else if(t===1)for(let q=0;q<72;q++){const e=q/72*PI2,u=.5+.5*Math.sin(e*7+s),d=r*(.62+.38*u*u);c.lineTo(x+Math.cos(e)*d,y+Math.sin(e)*d)}
+  else if(t===2){c.moveTo(x,y+r*.9);c.bezierCurveTo(x-r*1.5,y-r*.1,x-r*.55,y-r*1.1,x,y-r*.35);c.bezierCurveTo(x+r*.55,y-r*1.1,x+r*1.5,y-r*.1,x,y+r*.9)}
+  else if(t===3){c.moveTo(x,y-r);c.bezierCurveTo(x+r*.9,y-r*.1,x+r*.75,y+r*.9,x,y+r*.9);c.bezierCurveTo(x-r*.75,y+r*.9,x-r*.9,y-r*.1,x,y-r)}
+  else for(let q=0;q<=60;q++){const e=a+q*.26,d=r*q/60;c.lineTo(x+Math.cos(e)*d,y+Math.sin(e)*d)}
+  if(t<4)c.closePath();c.stroke()}
+ c.fillStyle='#c6b3ee';c.beginPath();for(let y=4;y<R;y+=4)for(let x=4;x<C;x+=4){c.moveTo(x+.16,y);c.arc(x,y,.16,0,7)}c.fill();
+ const g=c.createRadialGradient(C/2,R/2,R*.45,C/2,R/2,Math.hypot(C,R)*.56);g.addColorStop(0,'#9a78e000');g.addColorStop(1,'#9a78e02e');c.fillStyle=g;c.fillRect(0,0,C,R);
+ FLC={k:key,v};return v}
 /* Malt nur den Ausschnitt mit geänderten Zellen neu (ganz bei neuer Größe oder Beginn des Schlussspurts) */
 function bake(kq){const B=FK,C=B.C,own=B.own,o10=B.o10,k=B.cs*kq,w=Math.round(C*k),h=Math.round(B.R*k),v=B.img,pv=B.pv;let all=!pv||B.po!==o10,x0=C,y0=B.R,x1=-1,y1=-1;if(v.width!==w||v.height!==h){v.width=w;v.height=h;all=1}B.po=o10;if(!all)for(let i=0;i<B.N;i++)if(own[i]!==pv[i]){const x=i%C,y=i/C|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}if(!all&&x1<0){B.dirty=0;return}
- const c=v.getContext('2d');c.setTransform(1,0,0,1,0,0);c.save();if(!all){const a=Math.max(0,Math.floor((x0-3)*k)),b=Math.max(0,Math.floor((y0-3)*k));c.beginPath();c.rect(a,b,Math.ceil((x1+4)*k)-a,Math.ceil((y1+4)*k)-b);c.clip()}c.fillStyle='#d5c5f5';c.fillRect(0,0,w,h);c.setTransform(k,0,0,k,0,0);
- c.fillStyle='#c6b3ee';c.beginPath();for(let y=2;y<B.R;y+=4)for(let x=2;x<C;x+=4){c.moveTo(x+.18,y);c.arc(x,y,.18,0,7)}c.fill();
+ const c=v.getContext('2d');c.setTransform(1,0,0,1,0,0);c.save();if(!all){const a=Math.max(0,Math.floor((x0-3)*k)),b=Math.max(0,Math.floor((y0-3)*k));c.beginPath();c.rect(a,b,Math.ceil((x1+4)*k)-a,Math.ceil((y1+4)*k)-b);c.clip()}c.drawImage(fkFloor(w,h,k,C,B.R),0,0);c.setTransform(k,0,0,k,0,0);
  const P=trace(own),L=B.os.filter(o=>P[o]);c.lineJoin='round';
  c.strokeStyle=c.fillStyle=INK;c.lineWidth=.42;for(const o of L){c.stroke(P[o]);c.translate(0,.45);c.fill(P[o]);c.stroke(P[o]);c.translate(0,-.45)}
  for(const o of L){c.save();c.translate(0,.4);c.fillStyle=mix(B.oc[o],[43,22,80],.42);c.fill(P[o]);c.restore()}
@@ -2253,7 +2268,9 @@ function draw(){const B=FK,cv=$('fkc'),pwC=apPW(),sc=Math.min(pwC/W,innerHeight/
  if(B.dirty||B.img.width!==Math.round(B.C*cs*kq))bake(kq);
  c.save();c.translate(mx,my);if(B.sh>0&&!B.pz)c.translate((rnd()-.5)*B.sh*12,(rnd()-.5)*B.sh*12);
  const fw=B.C*cs,fh=B.R*cs,spurt=B.o10&&B.end==null,puls=.5+.5*Math.sin(now*9);
- mBox(c,B.ox-12,B.oy-9,fw+24,fh+22,14,INK);mBox(c,B.ox-9,B.oy-6,fw+18,fh+13,11,spurt?(puls>.5?'#ffe14a':'#ff3d6e'):'#ffb347');mBox(c,B.ox-3,B.oy-3,fw+6,fh+6,5,INK);c.drawImage(B.img,B.ox,B.oy,fw,fh);
+ /* Holzrahmen mit Lichtkante, Schatten unter dem Bild */
+ mBox(c,B.ox-10,B.oy+fh+2,fw+20,18,9,'#1a0b3a59');mBox(c,B.ox-12,B.oy-9,fw+24,fh+22,14,INK);mBox(c,B.ox-9,B.oy-6,fw+18,fh+13,11,spurt?(puls>.5?'#ffe14a':'#ff3d6e'):'#f5a650');
+ if(!spurt){mBox(c,B.ox-4,B.oy-6,fw+8,2.5,1,'#ffdc9a');mBox(c,B.ox-4,B.oy+fh+4.5,fw+8,2.5,1,'#bf6d2c')}mBox(c,B.ox-3,B.oy-3,fw+6,fh+6,5,INK);c.drawImage(B.img,B.ox,B.oy,fw,fh);
  B.fl=B.fl.filter(f=>now-f.t<.4);for(const f of B.fl){c.save();c.translate(B.ox,B.oy);c.scale(cs,cs);c.globalAlpha=.85*(1-(now-f.t)/.4);c.fillStyle='#fff';c.fill(f.p);c.restore()}
  if(spurt)for(const i of B.gl){const s=Math.sin(now*4+i*1.7);if(s>.1)mStar(c,px(cx_(i)),py(cy_(i)),4,cs*.8*s,cs*.2*s,0,'#fff')}
  /* Spuren: nasse Pinselstriche durch die Zellmitten */
