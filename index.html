@@ -293,7 +293,7 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-12-29c';
+var VER='v2026-12-29d';
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Gleich geht es weiter · alle {A} = sofort',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boCtl:'◀ ▶ laufen · {A} springen · {B} Angriff · {B} halten = Spezial',boSel:'◀ ▶ wählen · {A} bestätigen · {B} ändern',boHold:'🛡 {A} halten!',
  mute:'Ton an/aus (M)',fs:'Vollbild an/aus',err:'Fehler: ',line:'Zeile ',rot:'📱 ↻<br>Bitte quer drehen',
  credits:'Ein Spiel von Arox Games · Entwickelt von Aram Simon<br><b>Arcade Party</b> '+VER+' · Musik (Pixabay): „That Game Arcade“ von moodmode, „Retro Arcade Game Music“ von mondamusic, „Chiptune Medium Boss“ von nickpanek · Soundeffekte: im Spiel erzeugt<br>Schriften: Bungee, Rajdhani (Google Fonts) · QR-Code: qrcodejs (davidshimjs) · Handy-Verbindung: PeerJS (peerjs.com)'};
@@ -1689,7 +1689,8 @@ function rcMus(){const R=RC;if(!R||R.done||R.pz||R.end!=null||cfgG.mus<=0||gvol(
 /* Farben je Bodenstück: Kissen oben, Röhren a/b */
 const RCC=[['#ffd23f','#ff5aa8','#ff74b8'],['#ff6fb0','#7b4dff','#8e66ff'],['#3fe0d0','#ff8327','#ff9845'],['#ffd23f','#2a86f0','#469af7']],RCO='#3a1458',RCK=['#ff4f8b','#ffd23f','#35c8ff','#7b4dff','#4fdc8a','#ff8a2a'];
 function rcPl(c,q){const w=$('fl').contentWindow;
- c.save();c.translate(q.x+13,q.y+38);c.scale(1.25+.3*q.sq,1.25-.3*q.sq);c.translate(0,-19);c.rotate(q.rot||0);c.translate(-13,-19);
+ /* Figur 1,4x so groß wie die Trefferfläche (26x38), Füße bleiben auf dem Boden; nicht größer, sonst ragt der Kopf sichtbar in Stampfer */
+ c.save();c.translate(q.x+13,q.y+38);c.scale(1.4+.3*q.sq,1.4-.3*q.sq);c.translate(0,-19);c.rotate(q.rot||0);c.translate(-13,-19);
  try{w.PA.drawRacer(c,q.p.co,q.p.ch,q.p.hat,q.vx,q.vy,q.on,q.dir,q.inv,null)}
  catch(e){c.fillStyle=COL[q.p.co];c.beginPath();c.roundRect(0,0,26,38,10);c.fill()}
  c.restore()}
@@ -1760,9 +1761,9 @@ function rcDraw(){const R=RC,cv=$('rcv'),sc=Math.min(apPW()/RW,innerHeight/RH),p
  for(const s of R.S){if(s.x>cam+VW+50||s.x+s.w<cam-50||(s.k==='f'&&s.st===3))continue;rcSolid(c,R,s,cam,VW,BG)}
  if(RFIN>cam-160&&RFIN<cam+VW+160)rcZiel(c,RFIN,now);
  rcGefahr(c,R,cam,VW);
- const nz=Math.round(17/Math.sqrt(zk));for(const q of R.pl){if(q.out)continue;if(q.on)mEl(c,q.x+13,q.y+39,18,4,'#3a145866');rcPl(c,q)}
+ const nz=Math.round(17/Math.sqrt(zk));for(const q of R.pl){if(q.out)continue;if(q.on)mEl(c,q.x+13,q.y+39,21,4.5,'#3a145866');rcPl(c,q)}
  /* Namen: Menschen zuerst direkt am Kopf, überlappende rutschen weich eine Zeile höher; Bots ohne Platz bleiben ohne Namen */
- {const NB=[],e=Math.min(1,Math.max(0,now-(R.nT||0))*12);R.nT=now;for(const q of R.pl.filter(q=>!q.out).sort((a,b)=>!!a.bot-!!b.bot)){const v=rcName(q,q.bot?nz*.8:nz,ch/RH*zk),x=q.x+13-v.w/2,y=q.y-22-nz*1.4,z=nz*1.15;let l=0;while(l<5&&NB.some(r=>x<r[0]+r[2]&&x+v.w>r[0]&&Math.abs(y-l*z-r[1])<z*.95))l++;if(l>4||l>2&&q.bot)continue;NB.push([x,y-l*z,v.w]);q.nl=q.nl==null?l:q.nl+(l-q.nl)*e;c.drawImage(v,x,y-q.nl*z,v.w,v.h)}}
+ {const NB=[],e=Math.min(1,Math.max(0,now-(R.nT||0))*12);R.nT=now;for(const q of R.pl.filter(q=>!q.out).sort((a,b)=>!!a.bot-!!b.bot)){const v=rcName(q,q.bot?nz*.8:nz,ch/RH*zk),x=q.x+13-v.w/2,y=q.y-29-nz*1.4,z=nz*1.15;let l=0;while(l<5&&NB.some(r=>x<r[0]+r[2]&&x+v.w>r[0]&&Math.abs(y-l*z-r[1])<z*.95))l++;if(l>4||l>2&&q.bot)continue;NB.push([x,y-l*z,v.w]);q.nl=q.nl==null?l:q.nl+(l-q.nl)*e;c.drawImage(v,x,y-q.nl*z,v.w,v.h)}}
  for(const e of R.ex){const u=e.t/.34,s=(u<.35?bmBack(u/.35):1-(u-.35)/.65)*e.s;if(s>1){mStar(c,e.x,e.y,10,s*1.14,s*.68,e.r,RCO);mStar(c,e.x,e.y,10,s,s*.58,e.r,'#ff5aa8');mStar(c,e.x,e.y,8,s*.64,s*.38,-e.r,'#ffe14a')}}
  for(const p of R.pa){c.globalAlpha=Math.max(0,Math.min(1,p.t/p.L*1.6));mDot(c,p.x,p.y,p.s*.75,p.c)}
  for(const t of R.tx){c.globalAlpha=Math.min(1,t.t*2);bmBig(c,t.s,t.x+13,t.y,24/Math.sqrt(zk),t.c)}c.globalAlpha=1;
