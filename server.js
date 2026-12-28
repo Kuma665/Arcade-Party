@@ -75,7 +75,7 @@ http.createServer((q, r) => {
       let m = null;
       try { m = JSON.parse(b); } catch (_) {}
       if (m && typeof m.id === 'string' && m.id.length < 20) {
-        const msg = 'data: ' + JSON.stringify({ id: m.id, name: String(m.name || '').slice(0, 10), b: m.b | 0 }) + '\n\n';
+        const msg = 'data: ' + JSON.stringify({ id: m.id, name: String(m.name || '').slice(0, 10), b: m.b | 0, an: m.an == null ? -1 : m.an | 0 }) + '\n\n';
         for (const c of tv) c.write(msg);
       }
       r.writeHead(204, { 'Cache-Control': 'no-store' });

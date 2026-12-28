@@ -293,7 +293,7 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-12-28b';
+var VER='v2026-12-28c';
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Gleich geht es weiter · alle {A} = sofort',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boCtl:'◀ ▶ laufen · {A} springen · {B} Angriff · {B} halten = Spezial',boSel:'◀ ▶ wählen · {A} bestätigen · {B} ändern',boHold:'🛡 {A} halten!',
  mute:'Ton an/aus (M)',fs:'Vollbild an/aus',err:'Fehler: ',line:'Zeile ',rot:'📱 ↻<br>Bitte quer drehen',
  credits:'Ein Spiel von Arox Games · Entwickelt von Aram Simon<br><b>Arcade Party</b> '+VER+' · Musik (Pixabay): „That Game Arcade“ von moodmode, „Retro Arcade Game Music“ von mondamusic, „Chiptune Medium Boss“ von nickpanek · Soundeffekte: im Spiel erzeugt<br>Schriften: Bungee, Rajdhani (Google Fonts) · QR-Code: qrcodejs (davidshimjs) · Handy-Verbindung: PeerJS (peerjs.com)'};
@@ -754,6 +754,7 @@ function onMsg(m){if(m&&m.b&&typeof m.id==='string'&&!/^bot/.test(m.id))apKindSe
  if(((m.b|0)&32768)&&!fixed(m.id)){if(p)leaveP(m.id);return}
  if(!p){const used=list().map(x=>x.slot),slot=[0,1,2,3,4,5,6,7].find(i=>!used.includes(i));if(slot===undefined)return;
   p=P[m.id]={id:m.id,slot,name:nameFor(m),pts:LEFTP[m.id]||0,b:0,rd:false,seen:Date.now(),taps:0,ch:slot,hat:-1,co:freeCo(slot),eo:((m.b|0)>>8)&63,tm:0};restoreLook(p);joinSnd();render();push();return}
+ if(!fixed(p.id))p.stA=m.an>=0&&m.an<32?m.an*Math.PI/16:null; /* Handy-Stick: 32 Richtungen, sonst null */
  const old=p.b;{let nb=m.b|0;if(fixed(p.id)){const r=nb,o=p.rb||0;p.rb=r;nb=wheelStep(p,r,o)?0:r&~256}p.b=nb}p.seen=Date.now();if(m.name&&m.name!==p.name&&!fixed(m.id)){p.name=m.name;saveLook(p);render()}
  const dn=k=>(p.b&k)&&!(old&k);
  if(HG){hgIn(p,dn);return}
@@ -980,7 +981,7 @@ function peerOpen(){let code='';try{code=localStorage.apRoom||''}catch(_){}if(!/
 function padData(c,m){if(!m||typeof m!=='object')return;if(m.pg!=null)try{c.send({pg:+m.pg||0})}catch(_){}
  if(typeof m.id!=='string'||!m.id||m.id.length>=20||fixed(m.id))return;
  if(PC[m.id]!==c){PC[m.id]=c;if(PL[m.id])try{c.send(PL[m.id])}catch(_){}}
- if(m.b!=null)onMsg({id:m.id,name:String(m.name||'').slice(0,10),b:m.b|0})}
+ if(m.b!=null)onMsg({id:m.id,name:String(m.name||'').slice(0,10),b:m.b|0,an:m.an==null?-1:m.an|0})}
 {if(location.protocol.startsWith('http'))fetch('/info',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(!j||!j.url)throw 0;srvStart(j)}).catch(peerStart);else peerStart()
 }
 setInterval(()=>{let ch=false;for(const id in P)if(!fixed(id)&&Date.now()-P[id].seen>30000&&st!=='demo'&&st!=='bm'&&st!=='sm'&&st!=='rc'&&st!=='fk'){delete P[id];ch=true}if(ch){leaveSnd();render();checkReady()}},2000);
@@ -1127,6 +1128,8 @@ function pollPads(){if(!apGpOk()){requestAnimationFrame(pollPads);return}const g
   {const y3=bt(3),edge=y3&&!gpt[id];gpt[id]=y3?1:0;if(edge&&st==='lobby'&&lp&&!lp.rd&&!cdT&&!(ned&&ned.id===id)){leaveP(id);gpb[id]=b;continue}}
   if(GPOFF[id]){if(!bt(0)){gpb[id]=0;continue}delete GPOFF[id]}
   if(b===(gpb[id]||0))continue;gpb[id]=b;onMsg({id,name:'Controller '+(g.index+1),b})}
+ /* Stick-Winkel stufenlos (Farbkrieg); Steuerkreuz allein = null -> 8 Richtungen aus den Tasten */
+ for(const g of gs){if(!g)continue;const p=P['gp'+g.index];if(p){const x=g.axes[0]||0,y=g.axes[1]||0;p.stA=x*x+y*y>.25?Math.atan2(y,x):null}}
  for(const g of gs){if(!g)continue;const p=P['gp'+g.index];if(!p||!p.wh)continue;let ax=g.axes[0]||0,ay=g.axes[1]||0;const[rx,ry]=rStick(g);if(p.wh.fr||rx*rx+ry*ry>ax*ax+ay*ay){ax=rx;ay=ry}
   if(ax*ax+ay*ay>.36){const s=Math.round(Math.atan2(ax,-ay)/(Math.PI/4)+8)%8;if(s!==p.wh.sel){p.wh.sel=s;renderEw()}}}
  requestAnimationFrame(pollPads)}
@@ -2134,7 +2137,8 @@ function upd(dt){const B=FK,S=B.pl;B.sh=Math.max(0,B.sh-dt*1.8);
   q.sp=Math.max(0,q.sp-dt);q.scd=Math.max(0,q.scd-dt);if(q.inv>0)q.inv-=dt;if(q.shd>0)q.shd-=dt;if(q.tb>0){q.tb-=dt;q.scd=0}
   if(B.end!=null)continue;
   if(q.fz>0){q.fz-=dt;continue}
-  if(q.bot)ai(q,dt);else{const b=(P[q.p.id]||{b:0}).b,dx=b&1?-1:b&2?1:0,dy=b&32?-1:b&64?1:0;if(dx||dy)q.ta=Math.atan2(dy,dx)}
+  /* Stick (Controller, Handy) lenkt stufenlos über stA, Tasten/Steuerkreuz weiter in 8 Richtungen */
+  if(q.bot)ai(q,dt);else{const pp=P[q.p.id]||{b:0},b=pp.b,dx=b&1?-1:b&2?1:0,dy=b&32?-1:b&64?1:0;if(pp.stA!=null)q.ta=pp.stA;else if(dx||dy)q.ta=Math.atan2(dy,dx)}
   let d=((q.ta-q.a+Math.PI)%PI2+PI2)%PI2-Math.PI;const tm=TURN*dt;q.a+=Math.max(-tm,Math.min(tm,d));
   for(let i=B.it.length-1;i>=0;i--){const it=B.it[i];if(hyp(it.x-q.x,it.y-q.y)<1.4){B.it.splice(i,1);itTake(q,it);if(!q.al)break}}
   if(!q.al)continue;
