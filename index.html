@@ -293,7 +293,7 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-12-29b';
+var VER='v2026-12-29c';
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Gleich geht es weiter · alle {A} = sofort',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boCtl:'◀ ▶ laufen · {A} springen · {B} Angriff · {B} halten = Spezial',boSel:'◀ ▶ wählen · {A} bestätigen · {B} ändern',boHold:'🛡 {A} halten!',
  mute:'Ton an/aus (M)',fs:'Vollbild an/aus',err:'Fehler: ',line:'Zeile ',rot:'📱 ↻<br>Bitte quer drehen',
  credits:'Ein Spiel von Arox Games · Entwickelt von Aram Simon<br><b>Arcade Party</b> '+VER+' · Musik (Pixabay): „That Game Arcade“ von moodmode, „Retro Arcade Game Music“ von mondamusic, „Chiptune Medium Boss“ von nickpanek · Soundeffekte: im Spiel erzeugt<br>Schriften: Bungee, Rajdhani (Google Fonts) · QR-Code: qrcodejs (davidshimjs) · Handy-Verbindung: PeerJS (peerjs.com)'};
@@ -1923,24 +1923,26 @@ function jingle(){snd('win')}
    Koordinaten: Ring in 1280x720, die Leinwand füllt das ganze Fenster (ox/oy = Rand links/oben) --- */
 const mkCv=(w,h,k,f)=>{const v=document.createElement('canvas');v.width=Math.max(1,Math.round(w*k));v.height=Math.max(1,Math.round(h*k));const c=v.getContext('2d');c.scale(k,k);f(c);return v};
 let BGC={},RGC={},HDC={};
-function smBg(VW,VH,ox,oy,k){const key=[VW|0,VH|0,k,apQ].join();if(BGC.k===key)return BGC.v;const fans=[[],[]];
+function smBg(VW,VH,ox,oy,k){const key=[VW|0,VH|0,k,apQ].join();if(BGC.k===key)return BGC.v;const fans=[];
  /* gerade Sitzreihen wie im Stadion, um den Ring bleibt ein dunkler Graben frei; s.r = Abstand -> dunkler */
- for(let r=0,y=24-Math.ceil(oy/70)*70;y<H+oy+60;y+=70,r++)for(let i=0,x=-Math.ceil(ox/66)*66+(r%2)*33;x<W+ox+40;x+=66,i++){const e=hyp((x-CX)/392,(y+16-CY-14)/372);if(e>1)fans[(i+r)%2].push({x,y,r:Math.min(5,(e-1)*5|0),h:(i*7+r*3)%5})}
+ for(let r=0,y=24-Math.ceil(oy/70)*70;y<H+oy+60;y+=70,r++)for(let i=0,x=-Math.ceil(ox/66)*66+(r%2)*33;x<W+ox+40;x+=66,i++){const e=hyp((x-CX)/392,(y+16-CY-14)/372);if(e>1)(fans[r]||(fans[r]=[])).push({x,y,r:Math.min(5,(e-1)*5|0),h:(i*7+r*3)%5})}
  /* Publikum: 3 Farbfamilien (nach hinten dunkler), knapp die Hälfte mit Fähnchen, Leuchtstab, Stern-Schild oder Jubelhänden; Akzente nach hinten blasser, damit der Ring der Blickfang bleibt */
  const TNE=[['#6b3fc0','#5f37ae','#542f9d','#4a298c','#41237d','#391e70'],['#4f55c6','#474bb3','#3f42a1','#37398f','#30317f','#2a2b71'],['#8b3db9','#7c35a7','#6e2e96','#602885','#532276','#481d69']],ACZ=['#ff5a6e','#ffc93c','#3fd0ff','#7dff8a'],DK='#241052';
  const row=l=>c=>{c.translate(ox,oy);c.lineCap='round';for(const s of l.sort((a,b)=>a.y-b.y)){const {x,y,h}=s,v=Math.abs(x*.37+y*.61|0),col=TNE[v%5<3?0:v%5-2][s.r],it=(v*7+s.r)%11,ac=ACZ[v%4],lx=(CX-x)*.006,ly=(CY-y)*.006;
    mBox(c,x-27,y+15,54,60,20,DK);mBox(c,x-24,y+18,48,60,18,col);
    c.globalAlpha=.92-s.r*.1;
-   if(it===0){c.strokeStyle=DK;c.lineWidth=5;c.beginPath();c.moveTo(x+25,y+14);c.lineTo(x+31,y-36);c.stroke();c.fillStyle=ac;c.beginPath();c.moveTo(x+31,y-39);c.lineTo(x+57,y-29);c.lineTo(x+32,y-18);c.fill()}
+   if(it===0){c.strokeStyle=DK;c.lineWidth=5;c.beginPath();c.moveTo(x+25,y+14);c.lineTo(x+30,y-46);c.stroke();c.fillStyle=ac;c.beginPath();c.moveTo(x+30,y-49);c.lineTo(x+50,y-41);c.lineTo(x+31,y-32);c.fill()}
    else if(it===1){c.strokeStyle=DK;c.lineWidth=9;c.beginPath();c.moveTo(x-25,y+10);c.lineTo(x-33,y-30);c.stroke();c.strokeStyle=ac;c.lineWidth=5;c.stroke();mDot(c,x-33,y-30,10,ac+'38')}
-   else if(it===2){mBox(c,x-2,y-40,4,24,2,DK);mBox(c,x-19,y-62,38,26,6,DK);mBox(c,x-16,y-59,32,20,4,'#fff1dc');mStar(c,x,y-49,5,8,3.6,-1.571,ac)}
+   else if(it===2){mBox(c,x-2,y-36,4,22,2,DK);mBox(c,x-18,y-56,36,25,6,DK);mBox(c,x-15,y-53,30,19,4,'#f1e2cf');mStar(c,x,y-43.5,5,7.5,3.4,-1.571,ac)}
    c.globalAlpha=1;if(it===3||it===4)for(const d of[-1,1]){mDot(c,x+d*27,y-15,8.5,DK);mDot(c,x+d*27,y-15,6.5,col)}
    for(const d of[-1,1]){if(h===0)mDot(c,x+d*15,y-14,8,col);else if(h===1){c.fillStyle=col;c.beginPath();c.moveTo(x+d*19,y-6);c.lineTo(x+d*17,y-27);c.lineTo(x+d*3,y-16);c.fill()}else if(h===2)mEl(c,x+d*8,y-25,5,14,col)}
    if(h===3)mBox(c,x-13,y-27,26,10,4,s.r%2?'#9c3a86':'#a8683a');
    mDot(c,x,y,20,col);mEl(c,x+lx*3,y-12+ly*3,11,4.5,'#ffffff14');for(const d of[-1,1]){mDot(c,x+d*7.5,y-1,5,'#cbb6f2');mDot(c,x+d*7.5+lx,y-1+ly,2.7,'#1a0b3a')}
    if(h===4||it===3||it===4)mEl(c,x,y+10,4,5,'#1a0b3a');else{c.strokeStyle='#1a0b3a';c.lineWidth=2.2;c.beginPath();c.arc(x,y+6,5,.3,2.84);c.stroke()}}};
+ /* Reihe für Reihe von hinten nach vorn (sonst liegen hintere Zuschauer über vorderen): je Reihe ein Streifen von 140 Höhe, der für sich hüpft */
+ const RW=fans.filter(l=>l&&l.length),top=l=>Math.round((oy+l[0].y-62)*k)/k;
  const v=[mkCv(VW,VH,k,c=>{const g=c.createLinearGradient(0,0,0,VH);g.addColorStop(0,'#1d0b4a');g.addColorStop(1,'#4a1f96');c.fillStyle=g;c.fillRect(0,0,VW,VH);c.translate(ox,oy);
-   mEl(c,CX,CY+26,384,350,'#1a0840');if(apQ<2){row(fans[0])(c);c.setTransform(k,0,0,k,0,0);row(fans[1])(c)}}),...(apQ<2?[]:fans.map(l=>mkCv(VW,VH,k,row(l))))];
+   mEl(c,CX,CY+26,384,350,'#1a0840');if(apQ<2)for(const l of RW){c.setTransform(k,0,0,k,0,0);row(l)(c)}}),...(apQ<2?[]:RW.map(l=>mkCv(VW,140,k,c=>{c.translate(0,-top(l));row(l)(c)})))];v.ty=RW.map(top);
  BGC={k:key,v};return v}
 /* Ring: rot-weißes Podest, Lehmboden (ruhig, zwei Flächen), Strohseil am Rand. Bildmitte = Ringmitte, Kante 2*RM */
 const RM=R0+44;
@@ -1977,7 +1979,7 @@ function draw(){const B=SM,cv=$('smc'),pwC=apPW(),sc=Math.min(pwC/W,innerHeight/
  if(cv.width!==cwq||cv.height!==chq){cv.width=cwq;cv.height=chq}cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';
  const c=cv.getContext('2d'),now=B.ani||0,k=.6;c.setTransform(kq,0,0,kq,0,0);c.textBaseline='middle';c.textAlign='center';
  const A=smBg(VW,VH,ox,oy,kq),hop=g=>-Math.abs(Math.sin(now*4+g*1.4))*(5+B.sh*24);c.drawImage(A[0],0,0,VW,VH);
- if(A[1]){c.drawImage(A[1],0,hop(0),VW,VH);c.drawImage(A[2],0,hop(1),VW,VH);
+ if(A[1]){for(let i=1;i<A.length;i++)c.drawImage(A[i],0,A.ty[i-1]+hop(i),VW,140);
   for(const[x,f]of[[150,.5],[1130,.63]]){const a=Math.sin(now*f)*130;c.fillStyle='#ffe9a812';c.beginPath();c.moveTo(ox+x-14,0);c.lineTo(ox+x+14,0);c.lineTo(ox+CX+a+150,VH);c.lineTo(ox+CX+a-150,VH);c.fill()}}
  {const m=ox*.55,b=B.end!=null?Math.abs(Math.sin(now*9)):Math.min(1,B.sh*1.6);[[70,108,1],[190,76,.8],[1210,108,1],[1090,76,.8]].forEach(([x,y,s],i)=>lamp(c,x+(x<CX?ox-m:ox+m),y+20,Math.sin(now*1.3+i*1.7)*.05+B.sh*.08*(i%2?1:-1),s));if(pwC>=innerWidth)for(const d of[-1,1])drum(c,ox+CX+d*(530+m),oy+602,b)}
  c.save();c.translate(ox,oy);if(B.sh>0&&!B.pz)c.translate((rnd()-.5)*B.sh*16,(rnd()-.5)*B.sh*16);
