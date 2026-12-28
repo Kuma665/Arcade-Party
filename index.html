@@ -293,7 +293,7 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-12-28';
+var VER='v2026-12-28b';
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Gleich geht es weiter · alle {A} = sofort',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boCtl:'◀ ▶ laufen · {A} springen · {B} Angriff · {B} halten = Spezial',boSel:'◀ ▶ wählen · {A} bestätigen · {B} ändern',boHold:'🛡 {A} halten!',
  mute:'Ton an/aus (M)',fs:'Vollbild an/aus',err:'Fehler: ',line:'Zeile ',rot:'📱 ↻<br>Bitte quer drehen',
  credits:'Ein Spiel von Arox Games · Entwickelt von Aram Simon<br><b>Arcade Party</b> '+VER+' · Musik (Pixabay): „That Game Arcade“ von moodmode, „Retro Arcade Game Music“ von mondamusic, „Chiptune Medium Boss“ von nickpanek · Soundeffekte: im Spiel erzeugt<br>Schriften: Bungee, Rajdhani (Google Fonts) · QR-Code: qrcodejs (davidshimjs) · Handy-Verbindung: PeerJS (peerjs.com)'};
@@ -1940,10 +1940,10 @@ function smRing(R,k){const key=R+'_'+k;if(RGC.k===key)return RGC.v;const v=RGC.v
  mDot(c,0,0,R+3,'#2b0a2e');mDot(c,0,0,R,'#a85a30');
  /* Lehmboden: Licht von oben, Strahlen, gefegte Kreise, Sprenkel, Stern in der Mitte. Muster liegt fest (schrumpft nicht mit), bewusst kontrastarm */
  {const Ri=Math.max(10,R-20);c.save();c.beginPath();c.arc(0,0,Ri,0,7);c.clip();const g=c.createRadialGradient(-30,-80,20,0,0,R0);g.addColorStop(0,'#f4bb7e');g.addColorStop(.55,'#de935b');g.addColorStop(1,'#c27240');c.fillStyle=g;c.fillRect(-Ri,-Ri,Ri*2,Ri*2);
-  c.fillStyle='#fff3d612';for(let i=0;i<12;i++){const a=i*.5236+.13;c.beginPath();c.moveTo(0,0);c.arc(0,0,R0,a,a+.2618);c.fill()}
+  c.fillStyle='#fff3d626';for(let i=0;i<12;i++){const a=i*.5236+.13;c.beginPath();c.moveTo(0,0);c.arc(0,0,R0,a,a+.2618);c.fill()}
   c.strokeStyle='#a4532730';c.lineWidth=3;for(const r of[148,214]){c.beginPath();c.arc(0,0,r,0,7);c.stroke()}
   for(let i=0;i<48;i++){const a=i*2.39996,r=30+Math.sqrt(i/48)*(R0-52);mDot(c,Math.cos(a)*r,Math.sin(a)*r,1.6+i%3*.8,i%2?'#a9592c4d':'#ffe0b05c')}
-  mDot(c,0,0,98,'#b9683650');mDot(c,0,0,92,'#cf8249');mStar(c,0,5,5,76,34,-1.571,'#e6a268');
+  mDot(c,0,0,100,'#9c4f2470');mDot(c,0,0,95,'#ffdf9c');mDot(c,0,0,90,'#c4713a');mStar(c,0,5,5,76,34,-1.571,'#f3b577');
   c.strokeStyle='#7a391738';c.lineWidth=14;c.beginPath();c.arc(0,0,Ri-3,0,7);c.stroke();c.restore()}
  for(const d of[-1,1])mBox(c,d*34-7,-28,14,62,6,'#a9592c');
  const s=Math.max(12,Math.round(R/11)),q=6.283/s;c.lineCap='round';for(let i=0;i<s;i++){const a=i*q+.05,b=(i+1)*q-.05;for(const[w,col]of[[19,'#5e2f14'],[13,'#ffe3a0']]){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.arc(0,0,R-11,a,b);c.stroke()}c.strokeStyle='#d9a550';c.lineWidth=3;c.beginPath();c.arc(0,0,R-8,a,b);c.stroke()}
