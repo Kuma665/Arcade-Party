@@ -294,7 +294,7 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-12-29t';
+var VER='v2026-12-29u';
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Gleich geht es weiter · alle {A} = sofort',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boCtl:'◀ ▶ laufen · {A} springen · {B} schlagen: Bomben zurückhauen!',
  mute:'Ton an/aus (M)',fs:'Vollbild an/aus',err:'Fehler: ',line:'Zeile ',rot:'📱 ↻<br>Bitte quer drehen',
  credits:'Ein Spiel von Arox Games · Entwickelt von Aram Simon<br><b>Arcade Party</b> '+VER+' · Musik (Pixabay): „That Game Arcade“ von moodmode, „Retro Arcade Game Music“ von mondamusic, „Chiptune Medium Boss“ von nickpanek · Soundeffekte: im Spiel erzeugt<br>Schriften: Bungee, Rajdhani (Google Fonts) · QR-Code: qrcodejs (davidshimjs) · Handy-Verbindung: PeerJS (peerjs.com)'};
@@ -327,7 +327,7 @@ Object.assign(TX_UI,{teamN:['Team Rot','Team Blau','Team Grün','Team Gelb'],gHs
  edge:'⚠ Der Rand bricht weg!',sumoMin:'Sumo braucht mindestens 2 Spieler.',angry:'🔥 Der {n} wird wütend!',rage:'💢 WUTANFALL!',boEsc:'💨 Der {n} entkommt!',bossWin:'Boss besiegt in ',bossLose:'Der Boss ist entkommen',boLast:'Letzter Schlag!',boLastN:'🏆 {n}: letzter Schlag!',boZu:'Gepanzert · Bomben zurück!',boAuf:'Draufhauen!',boDrauf:'DRAUF!',boBack:'Zurück!',boPt:' Punkte',boN:['Drache','Roboter','Eisriese','Geisterkönig'],boArr:'Der {n} erscheint!',boFrz:'❄ Langsam!',boStun:'💫 Betäubt!',
  lgMain:'◀ ▶ Figur · ▲ ▼ Hut · {B} Farbe · {A} Bereit',
  lgMore:'<b>Controller:</b> Team L1 / R1 · Name Start · Emoji L2 / R2 halten · Verlassen {Y} &nbsp; <b>Tastatur:</b> Team G · Name N &nbsp; <b>Handy:</b> Team ⚑ · Name oben antippen',
- hct:{0:['🌊 The Flood','◀ ▶ laufen · ▲ oder {A} springen · {B} = Mitspieler packen und werfen. Gemeinsam überleben, das Wasser steigt!'],1:['💥 Bomben-Chaos','◀ ▶ ▲ ▼ laufen · {A} = Bombe legen. Wer getroffen wird, ist raus. Der letzte Überlebende gewinnt! Items: 👢 Bomben wegkicken · 🛡️ Schild · 🟣 Stachelbombe (Feuer geht durch Kisten) · 🧤 Handschuh (auf der eigenen Bombe nochmal {A} = werfen).'],2:['🤼 Sumo-Arena','◀ ▶ ▲ ▼ laufen · {A} = Dash · {B} = Block (kurz vor dem Treffer = Parade!). Schubs die anderen runter! Wer fällt, ist gleich zurück. Die meisten K.o.s gewinnen! Items: 🍙 Riese · 🌶️ Chili-Dash (stärker und öfter) · 👣 Donner-Stampfer (wirft alle um dich weg).'],3:['🏁 Hindernisrennen','◀ ▶ laufen · {A} oder ▲ springen · {B} schubsen. Wer zuerst im Ziel ist, gewinnt. In den ❓-Kisten steckt Turbo, Schild, Pustewind oder für die Hinteren eine Rakete. Wer rausfliegt, hilft dem Letzten mit {A} (Rückenwind).'],4:['🐲 Boss-Rush','◀ ▶ laufen · {A} springen · {B} = schlagen. Hau dem Boss seine Bomben zurück, auf ihn (4 Punkte) oder auf die anderen (2)! Ist er müde, draufhauen (1, am Kopf 2). Letzter Schlag = 5. Die meisten Punkte gewinnen!'],5:['🖌️ Farbkrieg','◀ ▶ ▲ ▼ lenken · {A} = Sprint. Fahr aus deinem Gebiet und wieder zurück: alles Eingekreiste gehört dir! Fährt jemand über deine Spur, bist du kurz raus. Items: 🎨 färbt um dich herum · 🛡️ Spur unverwundbar · ⚡ schneller · ❄️ friert Gegner ein.'],6:['🎯 Panzerchen','◀ ▶ ▲ ▼ fahren und zielen · {A} = Schuss · {B} = Schub. Kugeln prallen einmal von der Wand ab, Kisten gehen kaputt. Wer getroffen wird, ist gleich zurück. Items: 🔱 Dreifach-Schuss · 🛡️ Schild · ⚡ Turbo · 🔴 Riesenkugel. Wer die 👑 trifft, bekommt doppelte Punkte!']},
+ hct:{0:['🌊 The Flood','◀ ▶ laufen · ▲ oder {A} springen · {B} = Mitspieler packen und werfen. Gemeinsam überleben, das Wasser steigt!'],1:['💥 Bomben-Chaos','◀ ▶ ▲ ▼ laufen · {A} = Bombe legen. Wer getroffen wird, ist raus. Der letzte Überlebende gewinnt! Items: 👢 Bomben wegkicken · 🛡️ Schild · 🟣 Stachelbombe (Feuer geht durch Kisten) · 🧤 Handschuh (auf der eigenen Bombe nochmal {A} = werfen).'],2:['🤼 Sumo-Arena','◀ ▶ ▲ ▼ laufen · {A} = Dash · {B} = Block (kurz vor dem Treffer = Parade!). Schubs die anderen runter! Wer fällt, ist gleich zurück. Die meisten K.o.s gewinnen! Items: 🍙 Riese · 🌶️ Chili-Dash (stärker und öfter) · 👣 Donner-Stampfer (wirft alle um dich weg).'],3:['🏁 Hindernisrennen','◀ ▶ laufen · {A} oder ▲ springen · {B} schubsen. Wer zuerst im Ziel ist, gewinnt. In den ❓-Kisten steckt Turbo, Schild, Pustewind oder für die Hinteren eine Rakete. Wer rausfliegt, hilft dem Letzten mit {A} (Rückenwind).'],4:['🐲 Boss-Rush','◀ ▶ laufen · {A} springen · {B} = schlagen. Hau dem Boss seine Bomben zurück, auf ihn (4 Punkte) oder auf die anderen (2)! Ist er müde, draufhauen (1, am Kopf 2). Letzter Schlag = 5. Die meisten Punkte gewinnen!'],5:['🖌️ Farbkrieg','◀ ▶ ▲ ▼ lenken · {A} = Sprint. Fahr aus deinem Gebiet und wieder zurück: alles Eingekreiste gehört dir! Fährt jemand über deine Spur, bist du kurz raus. Items: 🎨 färbt um dich herum · 🛡️ Spur unverwundbar · ⚡ schneller · ❄️ friert Gegner ein · 🖌️ Roller malt breit und sofort. Wer den ⭐ Goldstern einkreist, bekommt +3 %!'],6:['🎯 Panzerchen','◀ ▶ ▲ ▼ fahren und zielen · {A} = Schuss · {B} = Schub. Kugeln prallen einmal von der Wand ab, Kisten gehen kaputt. Wer getroffen wird, ist gleich zurück. Items: 🔱 Dreifach-Schuss · 🛡️ Schild · ⚡ Turbo · 🔴 Riesenkugel. Wer die 👑 trifft, bekommt doppelte Punkte!']},
  thint:{0:'Gemeinsam überleben, das Wasser steigt!',1:'{A} = Bombe. Der letzte Überlebende gewinnt!',2:'{A} = Dash · {B} = Block. Schubs die anderen runter!',4:'Gemeinsam gegen den Drachen: Schwert, Bogen oder Schild!',3:'{A} / ▲ springen · {B} schubsen. Wer zuerst im Ziel ist, gewinnt.', 5:'Gebiet einkreisen · {A} = Sprint. Fremde Spur kreuzen = Gegner raus!',d:'Tippe {A} so schnell du kannst!'}});
 TN.push(...TX_UI.teamN);
 /* Listen, Optionen, kurze Spieltexte (24.11.2026) */
@@ -335,7 +335,7 @@ Object.assign(TX_UI,{chn:['Roboter','Katze','Eule','Hase','Küken','Fuchs','Alie
  opts:{0:[{k:'diff',n:'Schwierigkeit',v:['Leicht','Normal','Schwer']},{k:'rain',n:'Regen',v:['Aus','An']}],1:[{k:'bots',n:'Bot-Stärke',v:['Schwach','Normal','Stark']}],2:[{k:'sp',n:'Schrumpf-Tempo',v:['Gemütlich','Normal','Hektisch']},{k:'it',n:'Items',v:['Aus','An']},{k:'bots',n:'Bot-Stärke',v:['Schwach','Normal','Stark']}],3:[{k:'diff',n:'Schwierigkeit',v:['Leicht','Normal','Schwer']},{k:'bots',n:'Bot-Stärke',v:['Schwach','Normal','Stark']}],4:[{k:'diff',n:'Boss-Stärke',v:['Leicht','Normal','Schwer']},{k:'bots',n:'Bot-Stärke',v:['Schwach','Normal','Stark']}], 5:[{k:'tl',n:'Rundenzeit',v:['60 s','90 s','120 s']},{k:'it',n:'Items',v:['Aus','An']},{k:'bots',n:'Bot-Stärke',v:['Schwach','Normal','Stark']}],6:[{k:'it',n:'Items',v:['Aus','An']},{k:'bots',n:'Bot-Stärke',v:['Schwach','Normal','Stark']}],11:[{k:'n',n:'Runden',v:['3 Runden','5 Runden','7 Runden']},{k:'pool',n:'Spiele',v:['Hauptspiele','Alle Spiele']}]},
  uPts:'Punkte',uSec:'Sek.',uTaps:'Taps',nmPl:'Spieler',noTeam:'Kein Team',go:'Los!',nmBot:'Bot ',tmScore:'Team-Punktzahl: ',connecting:'Verbinde…',interim:'Zwischenstand',pt1:'Punkt',draw:'Unentschieden',drawX:'🤝 Unentschieden!',drawH:'🤝 Unentschieden',wins:' gewinnt',
  plop:'Plumps!',finish:'ZIEL',goBig:'LOS!',parry:'PARADE!',blocked:'Geblockt!',clash:'Zusammenprall!',voteA:'✔ nochmal',voteB:'✔ Menü',ready:'✔ bereit',tourWinT:'🏆 Turniersieger: ',tourWinner:'🏆 Turniersieger',winnerBig:'🏆 SIEGER!',winner:'🏆 Sieger',bossDown:'🏆 BOSS BESIEGT!',sudden:'🔥 SUDDEN DEATH!',
- fkCd:'Kreis fahren = Fläche gehört dir · Fremde Spur kreuzen = Gegner raus',fk10:'⏱ 10 s · Neues Gebiet ×2!',fkTime:'⏱ Zeit!',fkNoLand:'Kein Gebiet mehr!',fkIt:['Farbbombe!','Schild!','Turbo!','Frost!'],fkLoot:'Beute! +'});
+ fkCd:'Kreis fahren = Fläche gehört dir · Fremde Spur kreuzen = Gegner raus',fk10:'⏱ 10 s · Neues Gebiet ×2!',fkTime:'⏱ Zeit!',fkNoLand:'Kein Gebiet mehr!',fkIt:['Farbbombe!','Schild!','Turbo!','Frost!','Farbroller!'],fkMega:'MEGA-KLECKS! +',fkStar:'⭐ Goldstern! Einkreisen = +3 %',fkStarN:'⭐ +3 %',fkLoot:'Beute! +'});
 Object.assign(TX_UI,{mqJoin:'Handys: mitspielen',qrScan:'Mitspielen: mit dem Handy scannen',teamsL:'🎲 Teams',bkAll:'Alle müssen danach wieder „Bereit“ drücken.',hsSub:'Siege ab 2 Spielern',hsW1:'Sieg',hsWn:'Siege',hsR1:'Runde',hsRn:'Runden',hsNew:'noch offen',hsNo:'Noch frei!',hsNone:'Noch keine Siege.<br>Spielt zu zweit oder mehr gegeneinander!',hatEdit:'▲▼ ändern · ▶ weiter · ◀ zurück',
  aRem:'Spieler entfernen',aName:'Name',aHatN:'Hut weiter',aHatP:'Hut zurück',aChN:'Figur weiter',aChP:'Figur zurück',aCoN:'Farbe weiter',aCoP:'Farbe zurück',aTmN:'Team weiter',aTmP:'Team zurück'});
 const GAMES=TX_UI.games;
@@ -2452,7 +2452,10 @@ const cx_=c=>c%FK.C+.5,cy_=c=>(c/FK.C|0)+.5;
 
 /* --- Gebiet --- */
 /* cnt = echte Flaeche, sc = Wertung: im Schlussspurt (B.o10 = Karte bei 10 s) zaehlt neu gewonnene Flaeche doppelt */
-function recount(){const B=FK,o10=B.o10;B.cnt.fill(0);B.sc.fill(0);for(let c=0;c<B.N;c++){const o=B.own[c];B.cnt[o]++;if(o10&&o&&o10[c]!==o)B.sc[o]++}for(const o of B.os)B.sc[o]+=B.cnt[o]}
+function recount(){const B=FK,o10=B.o10;B.cnt.fill(0);B.sc.fill(0);for(let c=0;c<B.N;c++){const o=B.own[c];B.cnt[o]++;if(o10&&o&&o10[c]!==o)B.sc[o]++}/* Goldstern: wer seine Zelle neu gewinnt, bekommt 3 % der Fläche gutgeschrieben */
+ const g=B.gs;if(g&&B.end==null){const o=B.own[g.c];if(o!==g.o){g.o=o;if(o){B.bon[o]+=Math.round(B.N*.03);B.gs=null;B.gst=12;const X=px(g.x),Y=py(g.y);B.tx.push({x:X,y:Y-20,s:TX_UI.fkStarN,c:'#ffe14a',t:1.6,z:46});fx(X,Y,30,'#ffe14a',340,.8);fx(X,Y,16,B.oc[o],260,.7);B.sh=Math.max(B.sh,.5);snd('event');for(const q of B.pl)if(q.o===o&&!q.bot)padBuzz(q.p,'good')}}}
+ for(const o of B.os)B.sc[o]+=B.cnt[o]+B.bon[o]}
+function starSet(){const B=FK,C=B.C;for(let k=0;k<80;k++){const x=5+rnd()*(C-10)|0,y=5+rnd()*(B.R-10)|0,c=y*C+x;if(k<60&&B.own[c]||B.pl.some(r=>r.tg[c]||r.al&&hyp(r.x-x,r.y-y)<6))continue;B.gs={x:x+.5,y:y+.5,c,o:B.own[c],t:0};if(!B.gs1){B.gs1=1;banner(TX_UI.fkStar)}snd('good',.7);return}}
 function square(o,x0,y0,r){const B=FK;for(let y=y0-r;y<=y0+r;y++)for(let x=x0-r;x<=x0+r;x++)if(x>=0&&y>=0&&x<B.C&&y<B.R){B.own[y*B.C+x]=o;if(B.o10)B.o10[y*B.C+x]=o}B.dirty=1}
 function clearTrail(q){for(const c of q.tr)q.tg[c]=0;q.tr.length=0}
 function capture(q){const B=FK,C=B.C,R=B.R,own=B.own,sn=B.seen,qu=B.qu,o=q.o;let n0=B.cnt[o];
@@ -2462,28 +2465,30 @@ function capture(q){const B=FK,C=B.C,R=B.R,own=B.own,sn=B.seen,qu=B.qu,o=q.o;let
  while(h<t){const c=qu[h++],x=c%C;if(x>0)add(c-1);if(x<C-1)add(c+1);if(c>=C)add(c-C);if(c<B.N-C)add(c+C)}
  for(let c=0;c<B.N;c++)if(!sn[c]&&own[c]!==o)own[c]=o;
  B.dirty=1;recount();const g=B.cnt[o]-n0;
- if(g>0){if(g/B.N>=.01)pop(px(q.x),py(q.y)-34,'+'+Math.round(g/B.N*100)+' %',B.oc[o]);fx(px(q.x),py(q.y),Math.min(24,6+g/8|0),B.oc[o],220,.5);
+ if(g>0){if(g/B.N>=.07){B.tx.push({x:Math.max(230,Math.min(W-230,px(q.x))),y:py(q.y)-50,s:TX_UI.fkMega+Math.round(g/B.N*100)+' %',c:B.oc[o],t:1.5,z:40});B.sh=Math.max(B.sh,.5);fx(px(q.x),py(q.y),20,'#ffffff',340,.6);padBuzz(q.p,'good')}else if(g/B.N>=.01)pop(px(q.x),py(q.y)-34,'+'+Math.round(g/B.N*100)+' %',B.oc[o]);fx(px(q.x),py(q.y),Math.min(24,6+g/8|0),B.oc[o],220,.5);
   snd('cap',q.bot?.35:1,g/300)}
  noLand(q)}
 function noLand(q){const B=FK;for(const r of B.pl)if(r.al&&r!==q&&!B.cnt[r.o]){kill(r,q);pop(px(r.x),py(r.y)-60,TX_UI.fkNoLand,'#ffffff')}}
 
-/* --- Items: 0 Farbbombe, 1 Schild, 2 Turbo, 3 Frost --- */
-const IE=['🎨','🛡️','⚡','❄️'],IC=['#ff4fd8','#7ff2ff','#ffe13c','#9fd8ff'],ITMAX=3,ITLIFE=15;
+/* --- Items: 0 Farbbombe, 1 Schild, 2 Turbo, 3 Frost, 4 Farbroller (4 s lang 3 Zellen breit, sofort eigenes Gebiet) --- */
+function roll(q,c){const B=FK,C=B.C,x=c%C,y=c/C|0;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++)if(x+i>=0&&y+j>=0&&x+i<C&&y+j<B.R)B.own[(y+j)*C+x+i]=q.o;B.dirty=1;recount();noLand(q)}
+const IE=['🎨','🛡️','⚡','❄️','🖌️'],IC=['#ff4fd8','#7ff2ff','#ffe13c','#9fd8ff','#c9a6ff'],ITMAX=3,ITLIFE=15;
 function itSpawn(){const B=FK,C=B.C,R=B.R;for(let k=0;k<40;k++){const x=2+rnd()*(C-4)|0,y=2+rnd()*(R-4)|0,c=y*C+x;
   if(B.own[c]||B.pl.some(r=>r.tg[c]||(r.al&&hyp(r.x-x-.5,r.y-y-.5)<4))||B.it.some(i=>hyp(i.x-x-.5,i.y-y-.5)<6))continue;
-  B.it.push({k:rnd()*4|0,x:x+.5,y:y+.5,t:0});beep(cfgG.sfx,0,880);return}}
+  B.it.push({k:rnd()*5|0,x:x+.5,y:y+.5,t:0});beep(cfgG.sfx,0,880);return}}
 function itTake(q,it){const B=FK,X=px(q.x),Y=py(q.y),o=q.o;fx(px(it.x),py(it.y),14,IC[it.k],220,.5);pop(X,Y-56,IE[it.k]+' '+TX_UI.fkIt[it.k],IC[it.k]);snd('pick',q.bot?.35:1);padBuzz(q.p,'pick');
  if(it.k===0){const r=4,C=B.C;for(let y=Math.max(0,(q.y|0)-r);y<=Math.min(B.R-1,(q.y|0)+r);y++)for(let x=Math.max(0,(q.x|0)-r);x<=Math.min(C-1,(q.x|0)+r);x++)if(hyp(x+.5-q.x,y+.5-q.y)<=r+.3)B.own[y*C+x]=o;
   B.dirty=1;if(q.tr.length)capture(q);else{recount();noLand(q)}B.sh=Math.max(B.sh,.3);snd('boom',q.bot?.4:.7,.2)}
  else if(it.k===1){q.shd=5;snd('good',q.bot?.35:1)}
  else if(it.k===2){q.tb=4;q.scd=0;snd('dash',q.bot?.4:1)}
+ else if(it.k===4){if(q.tr.length)capture(q);q.rol=4;roll(q,q.c);snd('good',q.bot?.35:1)}
  else{/* Frost: alle Gegner im Umkreis, sonst der naechste Gegner per Eisstrahl */
   const fr=r=>{r.fz=1.5;fx(px(r.x),py(r.y),10,'#bfe9ff',160,.5);padBuzz(r.p,'hit');if(B.zp.length<8)B.zp.push({x1:q.x,y1:q.y,r,t:.45})};
   const en=B.pl.filter(r=>r.al&&r.o!==o),nb=en.filter(r=>hyp(r.x-q.x,r.y-q.y)<10);
   if(nb.length)nb.forEach(fr);else if(en.length)fr(en.reduce((a,r)=>hyp(r.x-q.x,r.y-q.y)<hyp(a.x-q.x,a.y-q.y)?r:a));
   snd('brk')}}
 
-function kill(q,by){const B=FK;if(!q.al)return;q.al=0;q.rt=RESP;q.sp=0;q.shd=q.tb=q.fz=0;clearTrail(q);
+function kill(q,by){const B=FK;if(!q.al)return;q.al=0;q.rt=RESP;q.sp=0;q.shd=q.tb=q.fz=q.rol=0;clearTrail(q);
  B.ex.push({x:px(q.x),y:py(q.y),t:0,r:rnd()*6,c:B.oc[q.o]});fx(px(q.x),py(q.y),18,B.oc[q.o],280,.7);B.sh=Math.max(B.sh,.45);stb(q.p,'d');padBuzz(q.p,'ko');snd('ko');
  if(by&&by!==q){stb(by.p,'k');padBuzz(by.p,'good');pop(px(q.x),py(q.y)-40,'✂ '+by.p.name.slice(0,8),'#ffffff')}
  /* Jeder gegen jeden: Gebiet geht als Beute an den Abschneider (Verbindung weg: neutral). Teams: das Team behaelt es */
@@ -2497,12 +2502,13 @@ function respawn(q){const B=FK,C=B.C,R=B.R;let x=-1,y=-1;
    for(let yy=cy-3;yy<=cy+3;yy++)for(let xx=cx-3;xx<=cx+3;xx++){const c=yy*C+xx;if(!B.own[c]&&!B.pl.some(r=>r.tg[c]))s++}
    if(s>bs){bs=s;x=cx;y=cy}if(s===49)break}
   square(q.o,x,y,2);recount()}
- q.x=x+.5;q.y=y+.5;q.c=y*C+x;q.a=q.ta=Math.atan2(R/2-q.y,C/2-q.x);q.ai.at=0;q.ai.wp=[];q.ai.home=0;q.ai.ta=q.a;q.al=1;q.sp=0;q.scd=0;q.inv=1;q.shd=q.tb=q.fz=0;
+ q.x=x+.5;q.y=y+.5;q.c=y*C+x;q.a=q.ta=Math.atan2(R/2-q.y,C/2-q.x);q.ai.at=0;q.ai.wp=[];q.ai.home=0;q.ai.ta=q.a;q.al=1;q.sp=0;q.scd=0;q.inv=1;q.shd=q.tb=q.fz=q.rol=0;
  fx(px(q.x),py(q.y),12,'#ffffff',180,.4);snd('back',q.bot?.35:1)}
 
 /* Kopf betritt Zelle c (immer true; frueher false bei eigener Spur) */
 function enter(q,c){const B=FK;q.c=c;
  for(const r of B.pl)if(r!==q&&r.al&&r.o!==q.o&&r.tg[c]&&!(r.inv>0)&&!(r.shd>0))kill(r,q);
+ if(q.rol>0){roll(q,c);return true}
  if(B.own[c]===q.o){if(q.tr.length)capture(q);return true}
  if(q.tg[c])return true; /* eigene Spur kreuzen ist erlaubt */
  q.tg[c]=++q.ti;q.tr.push(c);return true}
@@ -2523,7 +2529,7 @@ function ai(q,dt){const B=FK,A=q.ai;A.at-=dt;
   let tg=null;if(tl<10&&dm>=safe&&rnd()<.8*q.sk){let bd=(4+5*q.sk)**2;for(const it of B.it){const d=(it.x-q.x)**2+(it.y-q.y)**2;if(d<bd){bd=d;tg=[it.x,it.y]}}}
   if(!tg&&tl<12&&rnd()<.6*q.sk){let bd=(5+4*q.sk)**2;for(const r of B.pl)if(r.al&&r.o!==q.o&&r.tr.length>2&&!(r.inv>0)&&!(r.shd>0))for(let i=0;i<r.tr.length;i+=2){const c=r.tr[i],d=(cx_(c)-q.x)**2+(cy_(c)-q.y)**2;if(d<bd){bd=d;tg=[cx_(c),cy_(c)]}}}
   if(tg)A.wp=[];else if(tl&&(dm<safe||tl>14+22*q.sk)){A.wp=[];A.home=1}
-  if(inOwn&&!tl){A.home=0;if(!A.wp.length&&!tg){const a=rnd()*PI2,L=4+rnd()*(4+7*q.sk),Wd=(3+rnd()*(3+4*q.sk))*(rnd()<.5?-1:1),dx=Math.cos(a),dy=Math.sin(a);
+  if(inOwn&&!tl){A.home=0;if(!A.wp.length&&!tg){const g=B.gs,gd=g?hyp(g.x-q.x,g.y-q.y):99,gt=gd<8+10*q.sk&&rnd()<.6,a=gt?Math.atan2(g.y-q.y,g.x-q.x)+.12:rnd()*PI2,L=gt?gd+2:4+rnd()*(4+7*q.sk),Wd=(3+rnd()*(3+4*q.sk))*(rnd()<.5?-1:1),dx=Math.cos(a),dy=Math.sin(a);
     const p1=[cl(q.x+dx*L,B.C),cl(q.y+dy*L,B.R)];A.wp=[p1,[cl(p1[0]-dy*Wd,B.C),cl(p1[1]+dx*Wd,B.R)]]}}
   let tx=q.x+Math.cos(q.a),ty=q.y+Math.sin(q.a);
   const home=()=>{const c=nearOwn(q);if(c<0){tx=B.C/2;ty=B.R/2}else{tx=cx_(c);ty=cy_(c)}};
@@ -2546,9 +2552,10 @@ function upd(dt){const B=FK,S=B.pl;B.sh=Math.max(0,B.sh-dt*1.8);
  if(B.cd>0){B.cd-=dt;cdTick(Math.max(0,Math.ceil(B.cd)));return}
  if(B.end==null){B.t+=dt;if(!B.w10&&B.tl-B.t<=10){B.w10=1;B.o10=B.own.slice();banner(TX_UI.fk10);snd('warn')}}
  if(B.itOn&&B.end==null){for(const it of B.it)it.t+=dt;B.it=B.it.filter(it=>it.t<ITLIFE);if((B.its-=dt)<=0){B.its=6.5+rnd()*3;if(B.it.length<ITMAX)itSpawn()}}
+ if(B.itOn&&B.end==null){if(B.gs)B.gs.t+=dt;else if((B.gst-=dt)<=0&&B.tl-B.t>6)starSet()}
  for(const q of S){if(q.gone)continue;
   if(!q.al){if(B.end==null&&(q.rt-=dt)<=0)respawn(q);continue}
-  q.sp=Math.max(0,q.sp-dt);q.scd=Math.max(0,q.scd-dt);if(q.inv>0)q.inv-=dt;if(q.shd>0)q.shd-=dt;if(q.tb>0){q.tb-=dt;q.scd=0}
+  q.sp=Math.max(0,q.sp-dt);q.scd=Math.max(0,q.scd-dt);if(q.inv>0)q.inv-=dt;if(q.shd>0)q.shd-=dt;if(q.rol>0&&(q.rol-=dt)<=0){q.rol=0;capture(q)}if(q.tb>0){q.tb-=dt;q.scd=0}
   if(B.end!=null)continue;
   if(q.fz>0){q.fz-=dt;continue}
   /* Stick (Controller, Handy) lenkt stufenlos über stA, Tasten/Steuerkreuz weiter in 8 Richtungen */
@@ -2662,10 +2669,11 @@ function fkBg(VW,VH,mx,my,k,tp){const key=[VW|0,VH|0,k,tp].join();if(BGC.k===key
    if(!tp){c.translate(x,VH-20);c.scale(u,u);const p=d?'#ff8c28':'#22c4f0';c.save();c.translate(14,-104);c.rotate(.3);mBox(c,-8,-96,16,96,7,INK);mBox(c,-5,-93,10,90,5,'#e0a050');mBox(c,-11,-116,22,26,4,INK);mBox(c,-8,-113,16,20,3,'#c9d2e6');c.restore();
     c.fillStyle=INK;c.beginPath();c.moveTo(-54,-104);c.lineTo(54,-104);c.lineTo(44,4);c.lineTo(-44,4);c.fill();c.fillStyle='#e8ecf7';c.beginPath();c.moveTo(-49,-99);c.lineTo(49,-99);c.lineTo(40,-1);c.lineTo(-40,-1);c.fill();mBox(c,-58,-114,116,20,10,INK);mBox(c,-54,-111,108,14,7,p);for(const[a,l]of[[-34,40],[-14,24],[12,52],[33,30]])mBox(c,a-7,-106,14,l,7,p);mBox(c,-44,-108,40,4,2,'#ffffff90')}c.restore()}})}).v}
 /* Item-Symbole: 0 Farbklecks, 1 Schild, 2 Blitz, 3 Schneeflocke */
-const ITC=['#ff3fa8','#1787d8','#ffb01f','#38b6ff'];
+const ITC=['#ff3fa8','#1787d8','#ffb01f','#38b6ff','#7b4dff'];
 function itIc(c,k,x,y,r){mDot(c,x,y,r,INK);mDot(c,x,y,r*.9,'#fff');mDot(c,x,y,r*.76,ITC[k]);
  if(k===0)splat(c,x,y,r*.55,2,'#fff');else if(k===1)bmIc(c,5,x,y+r*.03,r*1.08);
  else if(k===2){c.fillStyle='#fff';c.beginPath();for(const[a,b]of[[.12,-.6],[-.38,.1],[-.04,.1],[-.14,.6],[.38,-.14],[.04,-.14]])c.lineTo(x+a*r,y+b*r);c.fill()}
+ else if(k===4){mBox(c,x-r*.48,y-r*.5,r*.84,r*.36,r*.1,'#fff');c.strokeStyle='#fff';c.lineWidth=r*.11;c.lineCap=c.lineJoin='round';c.beginPath();c.moveTo(x+r*.36,y-r*.32);c.lineTo(x+r*.52,y-r*.32);c.lineTo(x+r*.52,y);c.lineTo(x,y);c.lineTo(x,y+r*.16);c.stroke();mBox(c,x-r*.09,y+r*.12,r*.18,r*.46,r*.07,'#ffe14a')}
  else{c.strokeStyle='#fff';c.lineWidth=r*.15;c.lineCap='round';c.beginPath();for(let i=0;i<6;i++){const a=i*PI2/6+.52,q=(f,o)=>[x+Math.cos(a+o)*r*f,y+Math.sin(a+o)*r*f];c.moveTo(x,y);c.lineTo(...q(.56,0));c.moveTo(...q(.5,.42));c.lineTo(...q(.32,0));c.lineTo(...q(.5,-.42))}c.stroke()}}
 /* Kopfleiste: Karte je Besitzer + Anteilsbalken */
 function fkHud(PW,L,k){const B=FK,ld=lead(),E=B.os.map(o=>{const m=B.pl.filter(q=>q.o===o),q0=m[0],dead=m.every(q=>!q.al);return{o,q:q0,nm:TMON&&q0.p.tm?TN[q0.p.tm-1]:q0.p.name,dead,rt:dead?Math.ceil(Math.max(...m.map(q=>q.gone?0:q.rt))):0}}),key=[PW,L,k,ld,...E.map(e=>[e.nm,e.dead,e.rt,B.sc[e.o],B.cnt[e.o]])].join();if(HDC.k===key&&HDC.B===B)return HDC.v;
@@ -2695,23 +2703,25 @@ function draw(){const B=FK,cv=$('fkc'),pwC=apPW(),sc=Math.min(pwC/W,innerHeight/
  for(const z of B.zp){const a=z.t/.45,x1=px(z.x1),y1=py(z.y1),x2=px(z.r.x),y2=py(z.r.y);c.globalAlpha=a;c.beginPath();c.moveTo(x1,y1);for(let i=1;i<6;i++)c.lineTo(x1+(x2-x1)*i/6+Math.sin(i*9+now*40)*cs*.6,y1+(y2-y1)*i/6+Math.cos(i*7+now*40)*cs*.6);c.lineTo(x2,y2);for(const[w,l]of[[.95,INK],[.6,'#7fd4ff'],[.22,'#fff']]){c.lineWidth=cs*w;c.strokeStyle=l;c.stroke()}c.globalAlpha=1}
  /* Items: blinken in den letzten 3 s */
  for(const it of B.it){if(ITLIFE-it.t<3&&Math.floor(now*8)%2)continue;const X=px(it.x),Y=py(it.y)+Math.sin(now*4+it.x)*cs*.15;mEl(c,X,py(it.y)+cs*1.35,cs*.9,cs*.25,'#2b165055');itIc(c,it.k,X,Y,cs*1.3*bmBack(Math.min(1,it.t*4))+.1)}
+ if(B.gs){const X=px(B.gs.x),Y=py(B.gs.y),p=bmBack(Math.min(1,B.gs.t*3)),s=cs*(2.1+.18*Math.sin(now*5))*p;c.strokeStyle='#ffc21f';c.lineWidth=cs*.28;c.setLineDash([cs*.8,cs*.6]);c.lineDashOffset=-now*cs*2;dis(X,Y,cs*3*p+.1);c.stroke();c.setLineDash([]);mStar(c,X,Y,5,s*1.28,s*.68,-1.571+Math.sin(now*2)*.15,INK);mStar(c,X,Y,5,s,s*.5,-1.571+Math.sin(now*2)*.15,'#ffd21f');mStar(c,X,Y,5,s*.55,s*.28,-1.571+Math.sin(now*2)*.15,'#fff3a8')}
  /* Figuren */
  const kk=cs*5/158,live=B.pl.filter(q=>q.al).sort((a,b)=>a.y-b.y);
  for(const q of live){const X=px(q.x),Y=py(q.y),ca=Math.cos(q.a),sa=Math.sin(q.a),col=B.oc[q.o],lauf=B.cd<=0&&B.end==null&&!(q.fz>0);
   if(q.sp>0||q.tb>0){c.strokeStyle='#fff';c.lineWidth=cs*.24;c.beginPath();for(let i=-1;i<=1;i++){const l=i?2.6:3.4;c.moveTo(X-ca*cs*1.2+i*cs*.6*sa,Y-sa*cs*1.2-i*cs*.6*ca);c.lineTo(X-ca*cs*l+i*cs*.6*sa,Y-sa*cs*l-i*cs*.6*ca)}c.stroke()}
   const tr=(d,s,l)=>{c.fillStyle=l;c.beginPath();c.moveTo(X+ca*cs*(d+s),Y+sa*cs*(d+s));c.lineTo(X+ca*cs*d-sa*cs*s*.85,Y+sa*cs*d+ca*cs*s*.85);c.lineTo(X+ca*cs*d+sa*cs*s*.85,Y+sa*cs*d-ca*cs*s*.85);c.fill()};tr(1.12,1.05,INK);tr(1.3,.62,'#fff');
   mDot(c,X,Y,cs*1.02,INK);mDot(c,X,Y,cs*.86,'#fff');mDot(c,X,Y,cs*.68,col);
-  if(q.inv>0&&Math.floor(now*14)%2)c.globalAlpha=.5;
+  if(q.inv>0){c.strokeStyle='#fff';c.lineWidth=cs*.26;c.setLineDash([cs*.6,cs*.45]);c.lineDashOffset=-now*cs*4;dis(X,Y,cs*1.6);c.stroke();c.setLineDash([])}
+  if(q.rol>0){c.save();c.translate(X,Y);c.rotate(q.a);mBox(c,cs*1.1,-cs*1.7,cs*1.1,cs*3.4,cs*.4,INK);mBox(c,cs*1.3,-cs*1.5,cs*.7,cs*3,cs*.3,col);mBox(c,cs*1.42,-cs*1.3,cs*.16,cs*2.6,cs*.08,'#ffffffa0');c.restore()}
   c.save();c.translate(X,Y+cs*.35-(lauf?Math.abs(Math.sin(now*11+q.o))*cs*.22:0));c.rotate(lauf?Math.sin(now*11+q.o)*.07:0);c.drawImage(apFig(q),16,4,124,166,-62*kk,-156*kk,124*kk,166*kk);c.restore();c.globalAlpha=1;
   if(q.shd>0&&(q.shd>1.2||Math.floor(now*10)%2)){c.fillStyle='#7fe8ff22';c.strokeStyle=INK;c.lineWidth=cs*.42;c.beginPath();c.ellipse(X,Y-cs*1.8,cs*2.4,cs*3,0,0,7);c.fill();c.stroke();c.strokeStyle='#5fe0ff';c.lineWidth=cs*.22;c.stroke();mEl(c,X-cs*.9,Y-cs*2.8,cs*.25,cs*.5,'#ffffffcc')}
   if(q.fz>0){const w=cs*1.9;c.beginPath();c.roundRect(X-w,Y-cs*4.5,w*2,cs*5.4,cs*.5);c.fillStyle='#a8e2ff80';c.fill();c.strokeStyle=INK;c.lineWidth=cs*.4;c.stroke();c.strokeStyle='#e4f7ff';c.lineWidth=cs*.2;c.stroke();mBox(c,X-w*.7,Y-cs*4,cs*.35,cs*2.2,cs*.17,'#ffffffcc')}
-  const ic=q.fz>0?3:q.shd>0?1:q.tb>0?2:-1;if(ic>=0)itIc(c,ic,X+cs*2.2,Y-cs*4.2,cs*.8);
+  const ic=q.fz>0?3:q.shd>0?1:q.rol>0?4:q.tb>0?2:-1;if(ic>=0)itIc(c,ic,X+cs*2.2,Y-cs*4.2,cs*.8);
   const rd=Math.max(0,Math.min(1,1-q.scd/SCD));mBox(c,X-cs*1.2,Y+cs*1.15,cs*2.4,8,4,'#1a0b3a');if(rd>.12)mBox(c,X-cs*1.2+2,Y+cs*1.15+2,(cs*2.4-4)*rd,4,2,rd>=1?'#2fe0ff':'#2fe0ff80')}
  if(B.cd>0)for(const q of live)if(!q.bot)bmBig(c,q.p.name,Math.max(90,Math.min(W-90,px(q.x))),py(q.y)-cs*5.4,24,'#fff',170);
  for(const q of live)if(q.em){const el=2.2-q.em.t,pp=Math.min(1,el*7),s=.6+.4*pp,X=Math.max(50,Math.min(W-50,px(q.x)));let Y=py(q.y)-cs*6.4-Math.min(el,.6)*14;if(Y<TOP+40)Y=py(q.y)+cs*3.6;
   c.globalAlpha=Math.min(1,q.em.t*3);mDot(c,X,Y,37*s,'#1a0b3a');mDot(c,X,Y,34*s,B.oc[q.o]);mDot(c,X,Y,29*s,'#fff');c.fillStyle='#1a0b3a';c.font=`${42*s}px sans-serif`;c.fillText(q.em.e,X,Y+2);c.globalAlpha=1}
  for(const p of B.pa){c.globalAlpha=Math.max(0,Math.min(1,p.t/p.L*1.5));mDot(c,p.x,p.y,p.s*.8,p.c)}
- for(const t of B.tx){c.globalAlpha=Math.min(1,t.t*2);bmBig(c,t.s,t.x,Math.max(TOP+34,t.y),t.s.length>7?24:30,t.c)}c.globalAlpha=1;
+ for(const t of B.tx){c.globalAlpha=Math.min(1,t.t*2);bmBig(c,t.s,t.x,Math.max(TOP+34,t.y),t.z?t.z*bmBack(Math.min(1,((t.z>42?1.6:1.5)-t.t)/.18))+1:t.s.length>7?24:30,t.c)}c.globalAlpha=1;
  c.restore();
  const X=VW/2,PW=pwC/sc,x0=(VW-PW)/2,L=!$('tpc').hidden&&pwC===innerWidth?38/sc:0;
  {const v=fkHud(PW,L,kq),r=Math.max(0,B.tl-B.t),s=Math.ceil(r),n=B.os.length,ld=lead();hudLive(c,v,x0,PW,80,{x0:L+7,w:Math.min(220,(PW-L-142-7*(n+1))/n),g:7,y:4,h:54,pw:46},B.os.map(o=>[Math.floor(B.sc[o]/B.N*50),B.pl.some(q=>q.o===o&&q.al)?0:99]),now,B,ld==null||!(B.t>1)?-1:B.os.indexOf(ld));
@@ -2744,14 +2754,14 @@ window.startFk=function(){let l=list();if(!l.length)return;if(l.length<2){addBot
  /* Besitzer: jeder Spieler oder jedes Team; Teammitglieder nebeneinander starten */
  const keys=[],ow={};l=l.slice().sort((a,b)=>tkey(a).localeCompare(tkey(b)));l.forEach(p=>{const k=tkey(p);if(!ow[k]){keys.push(k);ow[k]=keys.length}});
  const n=l.length,C=48+4*n,cs=AW/C,R=Math.floor(AH/cs),N=C*R;
- FK={C,R,N,cs,ox:(W-C*cs)/2,oy:TOP+(AH-R*cs)/2+6,own:new Uint8Array(N),seen:new Uint8Array(N),qu:new Int32Array(N),cnt:new Int32Array(keys.length+1),sc:new Int32Array(keys.length+1),o10:null,cer:null,ex:[],fl:[],gl:[],pv:null,os:keys.map((k,i)=>i+1),oc:[],
+ FK={C,R,N,cs,ox:(W-C*cs)/2,oy:TOP+(AH-R*cs)/2+6,own:new Uint8Array(N),seen:new Uint8Array(N),qu:new Int32Array(N),cnt:new Int32Array(keys.length+1),sc:new Int32Array(keys.length+1),bon:new Int32Array(keys.length+1),gs:null,gst:12,o10:null,cer:null,ex:[],fl:[],gl:[],pv:null,os:keys.map((k,i)=>i+1),oc:[],
   pl:[],pa:[],tx:[],bn:null,sh:0,slo:0,t:0,tl,w10:0,cd:3,end:null,done:0,pz:0,pzi:0,dirty:1,last:performance.now(),it:[],zp:[],its:4,itOn:(o.it!=null?o.it:1)===1};
  const B=FK;B.img=document.createElement('canvas');
  B.pl=l.map((p,i)=>{const oo=ow[tkey(p)],a=Math.PI+i*PI2/n,x=n<2?C/2|0:Math.round(C/2+Math.cos(a)*C*.34),y=n<2?R/2|0:Math.round(R/2+Math.sin(a)*R*.3);
   B.oc[oo]=pcol(p);square(oo,x,y,2);
   const spr=document.createElement('canvas');spr.width=144;spr.height=184;drawPv(spr,TMON&&p.tm?Object.assign({},p,{trgb:TRGB[p.tm-1]}):p);
   const hd=Math.atan2(R/2-y-.5,C/2-x-.5);
-  return{p,o:oo,bot:p.id.startsWith('bot'),x:x+.5,y:y+.5,c:y*C+x,a:hd,ta:hd,al:1,rt:0,gone:0,inv:0,tg:new Int32Array(N),tr:[],ti:0,sp:0,scd:0,shd:0,tb:0,fz:0,em:null,spr,
+  return{p,o:oo,bot:p.id.startsWith('bot'),x:x+.5,y:y+.5,c:y*C+x,a:hd,ta:hd,al:1,rt:0,gone:0,inv:0,tg:new Int32Array(N),tr:[],ti:0,sp:0,scd:0,shd:0,tb:0,fz:0,rol:0,em:null,spr,
    sk:bs*(.8+rnd()*.3),ai:{at:rnd()*.2,wp:[],home:0,ta:hd}}});
  recount();show('fk');requestAnimationFrame(loop)};
 })();
