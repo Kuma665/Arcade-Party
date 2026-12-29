@@ -294,7 +294,7 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-12-29j';
+var VER='v2026-12-29k';
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Gleich geht es weiter · alle {A} = sofort',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boCtl:'◀ ▶ laufen · {A} springen · {B} Angriff · {B} halten = Spezial',boSel:'◀ ▶ wählen · {A} bestätigen · {B} ändern',boHold:'🛡 {A} halten!',
  mute:'Ton an/aus (M)',fs:'Vollbild an/aus',err:'Fehler: ',line:'Zeile ',rot:'📱 ↻<br>Bitte quer drehen',
  credits:'Ein Spiel von Arox Games · Entwickelt von Aram Simon<br><b>Arcade Party</b> '+VER+' · Musik (Pixabay): „That Game Arcade“ von moodmode, „Retro Arcade Game Music“ von mondamusic, „Chiptune Medium Boss“ von nickpanek · Soundeffekte: im Spiel erzeugt<br>Schriften: Bungee, Rajdhani (Google Fonts) · QR-Code: qrcodejs (davidshimjs) · Handy-Verbindung: PeerJS (peerjs.com)'};
@@ -2233,10 +2233,12 @@ function tkBg(VW,VH,ox,oy,k){const B=TK,key=[VW,VH,k].join();if(BGK&&BGK.k===key
   c.strokeStyle='#a9692c';c.lineWidth=6;c.lineCap='round';c.beginPath();c.moveTo(14,14);c.lineTo(CS-14,CS-14);c.moveTo(CS-14,14);c.lineTo(14,CS-14);c.stroke();mBox(c,8,7.5,CS-16,4,2,'#ffffff40')});
  return BGK={k:key,B,v,kr}}
 const tkLd=()=>{const p=TK.pl,m=Math.max(...p.map(q=>q.sc)),w=p.filter(q=>q.sc===m);return m>0&&w.length===1?w[0]:null};
-function tkHud(PW,L,k){const B=TK,mx=Math.max(...B.pl.map(q=>q.sc)),key=[PW,L,k,TMON,...B.pl.map(q=>[q.al,q.sc,q.al?0:Math.ceil(q.rt),q.p.name,pcol(q.p)])].join();if(HDC.k===key&&HDC.B===B)return HDC.v;const n=B.pl.length,g=7,w=Math.min(210,(PW-L-142-g*(n+1))/n),h=62,pw=48;
+function tkHud(PW,L,k){const B=TK,mx=Math.max(...B.pl.map(q=>q.sc)),key=[PW,L,k,TMON,...B.pl.map(q=>[q.al,q.sc,q.al?0:Math.ceil(q.rt),q.p.name,pcol(q.p),q.tri>0,q.shd,q.tur>0,q.big])].join();if(HDC.k===key&&HDC.B===B)return HDC.v;const n=B.pl.length,g=7,w=Math.min(210,(PW-L-142-g*(n+1))/n),h=62,pw=48;
  const v=mkCv(PW,72,k,c=>{c.textBaseline='middle';B.pl.forEach((q,i)=>{const x=L+g+i*(w+g),y=6,pc=q.al?pcol(q.p):'#77708c',tx=x+pw+5,rw=w-pw-10;mBox(c,x,y,w,h,13,'#1a0b3a');mBox(c,x+3,y+3,w-6,h-6,11,pc);mBox(c,x+pw,y+6,w-pw-6,h-12,8,'#2a1248');
   c.save();c.beginPath();c.roundRect(x+3,y+3,pw-5,h-6,11);c.clip();c.globalAlpha=q.al?1:.45;c.drawImage(q.spr,14,2,116,158,x-6,y-14,62,84);c.restore();
   c.textAlign='left';c.fillStyle=q.al?'#fff':'#b9b0d0';c.font='700 21px Rajdhani,sans-serif';c.fillText((TMON&&q.p.tm?TG[q.p.tm-1]+' ':'')+q.p.name.slice(0,10),tx,y+19,rw);
+  /* eingesammelte Items als Symbole unter dem Namen */
+  if(q.al){let ix=tx+9;[q.tri>0,q.shd,q.tur>0,q.big].forEach((on,j)=>{if(!on||ix>x+w-48)return;mDot(c,ix,y+43,9.500,ITC[j]);mDot(c,ix,y+43,7.500,'#fff8e8');c.textAlign='center';c.fillStyle='#1a0b3a';c.font='10px sans-serif';c.fillText(ITE[j],ix,y+43.500);c.textAlign='left';ix+=22})}
   if(!q.al){c.fillStyle='#ff9aa6';c.font='700 18px Rajdhani,sans-serif';c.fillText('⏱ '+Math.max(1,Math.ceil(q.rt)),tx,y+43,rw-34)}
   const sx=x+w-23,ld=q.sc>0&&q.sc===mx;if(ld)mStar(c,sx,y+42,10,20,14.5,.2,'#ff8a1f');c.textAlign='center';bmBig(c,q.sc,sx,y+43,20,ld?'#fff':'#ffe14a')})});
  HDC={k:key,B,v};return v}
@@ -2250,7 +2252,7 @@ function tank(c,q,now,B,kr){const col=TMON&&q.p.tm?TC[q.p.tm-1]:pcol(q.p),sq=q.a
  const hp=B.end!=null?Math.abs(Math.sin(now*8+q.x))*7:Math.abs(sq)*5;c.drawImage(apFig(q),16,4,124,100,-23,-41-hp,46,37);
  mBox(c,-17,-7,34,12,6,'#1a0b3a');mBox(c,-14.5,-4.5,29,7,3.5,col);mBox(c,-12,-3.5,24,2.5,1.2,'#ffffff55');c.restore();
  if(q.inv>0||q.shd){c.strokeStyle=q.shd?'#7ff2ff':'#7ff2ffcc';c.lineWidth=q.shd?4.5:3;c.beginPath();c.arc(q.x,q.y-6,34,0,7);if(q.shd){c.fillStyle='#7ff2ff2b';c.fill();mEl(c,q.x-15,q.y-24,5,9,'#ffffffaa')}c.stroke()}
- if(kr===q){const X=q.x,Y=q.y-55-Math.abs(Math.sin(now*4))*3;for(const[e,cl]of[[3,'#1a0b3a'],[0,'#ffcf3f']]){c.fillStyle=cl;c.beginPath();c.moveTo(X-13-e,Y+7+e);c.lineTo(X-15-e,Y-7-e);c.lineTo(X-7,Y-1-e*.6);c.lineTo(X,Y-11-e*1.3);c.lineTo(X+7,Y-1-e*.6);c.lineTo(X+15+e,Y-7-e);c.lineTo(X+13+e,Y+7+e);c.fill()}}
+ if(kr===q){c.save();c.translate(q.x,q.y-64-Math.abs(Math.sin(now*4))*4);c.scale(1.4,1.4);mStar(c,0,-1,8,19,12,now*1.5,'#1a0b3a');mStar(c,0,-1,8,16.500,10,now*1.5,'#fff3a0');const X=0,Y=0;for(const[e,cl]of[[3,'#1a0b3a'],[0,'#ffb01f']]){c.fillStyle=cl;c.beginPath();c.moveTo(X-13-e,Y+7+e);c.lineTo(X-15-e,Y-7-e);c.lineTo(X-7,Y-1-e*.6);c.lineTo(X,Y-11-e*1.3);c.lineTo(X+7,Y-1-e*.6);c.lineTo(X+15+e,Y-7-e);c.lineTo(X+13+e,Y+7+e);c.fill()}mBox(c,-12,3,24,3,1.500,'#ffe9a0');c.restore()}
  /* Anzeige: links Kugeln im Lauf, rechts Schub bereit */
  mBox(c,q.x-25,q.y+TR+8,50,11,5,'#1a0b3a');const nb=BMAX-mine(q);for(let i=0;i<BMAX;i++)mDot(c,q.x-19+i*7.5,q.y+TR+13.5,2.8,i<nb?q.tri>0?'#ff8a1f':'#ffe14a':'#4a4468');
  const r=Math.max(0,Math.min(1,1-q.dcd/SCD));if(r>.1)mBox(c,q.x+2,q.y+TR+10,21*r,7,3,r>=1?'#ff5aa8':'#ff5aa888')}
