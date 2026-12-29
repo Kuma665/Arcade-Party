@@ -299,7 +299,7 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-12-29zj';
+var VER='v2026-12-29zk';
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Gleich geht es weiter · alle {A} = sofort',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boCtl:'◀ ▶ laufen · {A} springen · {B} schlagen: Bomben zurückhauen!',
  mute:'Ton an/aus (M)',fs:'Vollbild an/aus',err:'Fehler: ',line:'Zeile ',rot:'📱 ↻<br>Bitte quer drehen',
  credits:'Ein Spiel von Arox Games · Entwickelt von Aram Simon<br><b>Arcade Party</b> '+VER+' · Musik (Pixabay): „That Game Arcade“ von moodmode, „Retro Arcade Game Music“ von mondamusic, „Chiptune Medium Boss“ von nickpanek · Soundeffekte: im Spiel erzeugt<br>Schriften: Bungee, Rajdhani (Google Fonts) · QR-Code: qrcodejs (davidshimjs) · Handy-Verbindung: PeerJS (peerjs.com)'};
@@ -1826,15 +1826,17 @@ function rcSurf(cx,f,T,L){let b=1e9;for(const s of L||RC.S){if(s.k==='f'&&s.st>=
 function rcUpJ(cx,f){if(cx<8200||cx>9300)return 0;for(const s of RC.S)if(s.k==='p'&&s.y<f-50&&s.y>f-100&&s.x>cx+40&&s.x<cx+90)return 1;return 0}
 /* Vorausschau-Plan: w0 s stehen bleiben, dann laufen; ja = Sprung ja s nach dem Loslaufen (null = nur nötige Sprünge an Kanten/Stufen).
    Ergebnis: Zeit bis zum ersten Treffer/Absturz, 1e9 = H s lang sicher */
-function rcSim(q,w0,ja,H){const R=RC,v=235*q.sk*(q.bst>0?1.25:1),cv=(q.on&&q.ground&&q.ground.cv)||0;let x=q.x,f=q.y+38,vy=q.on?0:q.vy,on=q.on,jd=ja==null;
+const rcV=q=>235*q.sk*(1+Math.min(.12,Math.max(0,((RC.ref||0)-q.x-350)/4500))+(q.bst>0?.25:0));/* echtes Lauftempo eines Bots, mit Aufhol-Zuschlag und Turbo */
+function rcSim(q,w0,ja,H){const R=RC,v=rcV(q),cv=(q.on&&q.ground&&q.ground.cv)||0;let x=q.x,f=q.y+38,vy=q.on?0:q.vy,on=q.on,jd=ja==null,vx=q.vx;
  for(let t=0;t<H;t+=.05){const T=R.t+t,cx=x+13,run=t>=w0-1e-6;
   if(on&&run){if(!jd&&t-w0>=ja-1e-6){jd=1;vy=-570;on=false}else if(rcSurf(cx+46,f,T,RSL)-f>110||rcUpJ(cx,f)){vy=-570;on=false}}
-  x+=((run?v:0)+(on?cv:0))*.05;
+  vx+=((run?v:0)-vx)*(on?.55:.26);x+=(vx+(on?cv:0))*.05;
   if(on&&rcSurf(x+13,f-2,T,RSL)>f+2)on=false;
   if(!on){vy=Math.min(vy+75,900);const nf=f+vy*.05;if(vy>=0){const g=rcSurf(x+13,f,T,RSL);if(g<=nf){f=g;vy=0;on=true}else f=nf}else f=nf}
-  if(f>720||rcHz(x,f-38,T+.05))return t+.05}
+  if(f>720||rcHz(x,f-38,T+.05))return t+.05;
+  for(const b of R.B){if(Math.abs(b.x-x-13)>160)continue;const a=b.a0+b.w*(T+.05),dx=Math.cos(a)*b.L,dy=Math.sin(a)*b.L;if(rcSeg(x+13,f-19,b.x-dx,b.y-dy,b.x+dx,b.y+dy)<23)return t+.05}}
  return 1e9}
-const RPW=[0,.15,.3,.5],RPJ=[null,0,.1,.2,.3,.45,.6];
+const RPW=[0,.15,.3,.5,.8,1.1],RPJ=[null,0,.1,.2,.3,.45,.6];
 const rcFx=(x,y,n,c,sp,L)=>{for(let i=0;i<n;i++){const a=Math.random()*6.283,v=(.3+Math.random())*sp*60;RC.pa.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-120,t:L||.6,L:L||.6,c,s:3+Math.random()*4})}};
 const rcPop=(x,y,s,c)=>RC.tx.push({x,y,s,c:c||'#ffc83d',t:1.6})
 const rcEx=(x,y,s)=>RC.ex.push({x,y,s,t:0,r:Math.random()*6});
@@ -1861,28 +1863,39 @@ function rcRespawn(q,left){const R=RC;let k=q.cp,c=RCP[k];
  if(ref-(c[0]-70)+90>RW*RZ)return rcKo(q);
  q.gr=1.4;q.x=c[0]-13+(q.p.slot-3.5)*6;q.y=c[1]-38-160;q.vx=0;q.vy=0;q.st=0;q.inv=.6;q.on=false;q.ground=null;q.cp=Math.max(q.cp,k);if(q.ai)q.ai.rs=1;
  rcFx(q.x+13,q.y+19,12,'#18c9e8',5,.5);if(!left)rcPop(q.x,q.y+60,TX_UI.plop,'#ff7ab8')}
+/* Luftsteuerung: welche Eingabe landet auf einer Fläche? [weiterlaufen, loslassen, zurücklenken] */
+function rcLand(q){const R=RC,f=q.y+38,cx=q.x+13,v=rcV(q),vx=q.vx,o=[0,0,0];
+ for(const s of R.S){if(s.x>cx+420||s.x+s.w<cx-160)continue;const u=q.vy*q.vy+3000*(s.y-f);if(u<0)continue;const t=(Math.sqrt(u)-q.vy)/1500;if(t<=0)continue;
+  if(s.k==='f'&&!(s.st===0||s.st===1&&s.tm>t||s.st===3&&s.tm<t))continue;
+  const sx=s.k==='m'?s.bx+s.amp*Math.sin((R.t+t)*s.sp+s.ph):s.x,E=(1-Math.exp(-6*t))/6,a=sx+2,b=sx+s.w-2,x1=cx+v*t+(vx-v)*E,x0=cx+vx*E;
+  if(x1>a&&x1<b)o[0]=1;if(x0>a&&x0<b||x1>=b&&x0<b)o[1]=1;if(x0>=b&&cx-v*t+(vx+v)*E<b)o[2]=1}
+ return o}
 function rcBot(q,dt){const R=RC;if(q.ai.rs){if(!q.on)return{l:0,r:0,j:0,s:0};q.ai.rs=0;q.at=0}/* nach dem Absetzen erst landen, sonst läuft er in der Luft über kurze Plattformen hinaus */q.at-=dt;
  if(q.at<=0){q.at=.08;const f=q.y+38,cx=q.x+13,ahead=x=>{let b=1e9;for(const s of R.S){if(s.k==='f'&&s.st>=2)continue;if(x>s.x&&x<s.x+s.w&&s.y>=f-30&&s.y<b)b=s.y}return b};
   /* Lücke: nur springen, wenn drüben etwas zum Landen ist (Wackel-Plattformen abwarten), nach 1,5 s Warten trotzdem */
   const g1=ahead(cx+46);q.ai.j=g1-f>110&&g1<1e8?1:0;q.ai.w=0;
   if(g1>1e8){let ok=!q.on;for(const s of R.S){if(s.k==='f'&&s.st>=2)continue;const sx=s.k==='m'?s.bx+s.amp*Math.sin((R.t+.55)*s.sp+s.ph):s.x;if(sx<cx+150&&sx+s.w>cx+130&&s.y>f-100&&s.y<f+180){ok=1;break}}
+   /* Fallplatten: vom festen Rand erst los, wenn alle Platten bei der Ankunft da sind (höchstens 5,5 s); auf einer Platte nie warten */
+   if(q.on){if(q.ground&&q.ground.k==='f')ok=1;else{let i=0;for(const s of R.S)if(s.k==='f'&&s.x>cx&&s.x<cx+640){const t=.65*++i;if(!(s.st===0||s.st===3&&s.tm<t))ok=0}if(i&&!ok&&(q.ai.wp=(q.ai.wp||0)+.08)<5.5)q.ai.wt=0;else q.ai.wp=0}}
    if(ok||(q.ai.wt=(q.ai.wt||0)+.08)>3){q.ai.j=1;q.ai.wt=0}else q.ai.w=1}
-  /* Balken abpassen: vor der Achse warten, solange ein Ende nach unten zeigt oder gleich zeigen wird; Hammer überspringen, wenn die Kugel tief und nah ist */
-  for(const b of R.B){const d=b.x-cx;if(d<15||d>150)continue;const v=235*q.sk+((q.ground&&q.ground.cv)||0);
-   for(let t=0;t<1.6;t+=.08){const e=d-v*t;if(e<-65)break;if(e<65&&Math.abs(Math.sin(b.a0+b.w*(R.t+t)))>.88){q.ai.w=1;break}}}
   /* Schieber-Finale: Stufe hoch (Sprung halten) */
   if(q.on&&rcUpJ(cx,f)){q.ai.j=1;q.ai.hj=.3}
-  /* Hammer, Stampfer, Schieber: ersten Plan nehmen, der 1,2 s sicher ist (sonst den, der am längsten hält) */
-  if(R.H.some(h=>Math.abs(h.x-cx)<420)||R.T.some(s=>s.x-cx>-90&&s.x-cx<300)||R.P.some(p=>p.ax-cx>-30&&p.ax-cx<300&&Math.abs(p.y-f)<120)){
+  /* Drehbalken, Hammer, Stampfer, Schieber: ersten Plan nehmen, der nach dem Loslaufen 1,2 s sicher ist (sonst den, der am längsten hält) */
+  if(R.B.some(b=>b.x-cx>-150&&b.x-cx<330)||R.H.some(h=>Math.abs(h.x-cx)<420)||R.T.some(s=>s.x-cx>-90&&s.x-cx<300)||R.P.some(p=>p.ax-cx>-30&&p.ax-cx<300&&Math.abs(p.y-f)<120)){
    RSL.length=0;for(const s of R.S)if(s.x+s.w>cx-120&&s.x<cx+420+(s.amp||0))RSL.push(s);
    let bw=0,bj=null,bs=-1;
-   pl:for(const w0 of RPW)for(const ja of RPJ){if(ja===0&&w0===0&&!q.on)continue;const s=rcSim(q,w0,ja,1.2);if(s>bs){bs=s;bw=w0;bj=ja}if(s>=1e9)break pl}
+   pl:for(const w0 of RPW)for(const ja of RPJ){if(ja===0&&w0===0&&!q.on)continue;const s=rcSim(q,w0,ja,1.2+w0);if(s>bs){bs=s;bw=w0;bj=ja}if(s>=1e9)break pl}
    if(bw>0){q.ai.w=1;q.ai.j=0}else if(bj===0){q.ai.j=1;q.ai.w=0;q.ai.hj=.3}}
-  q.ai.s=0;if(Math.random()<.05)for(const o of R.pl)if(o!==q&&!o.out&&!o.fin&&(o.x-q.x)>0&&(o.x-q.x)<50&&Math.abs(o.y-q.y)<40)q.ai.s=1}
+  /* Schubsen: nicht beim Warten und nicht gegen Springende */
+  q.ai.s=0;if(!q.ai.w&&Math.random()<.05)for(const o of R.pl)if(o!==q&&o.on&&!o.out&&!o.fin&&(o.x-q.x)>0&&(o.x-q.x)<50&&Math.abs(o.y-q.y)<40)q.ai.s=1}
  q.ai.hj=(q.ai.hj||0)-dt;
  /* Beim Warten Position halten (sonst schiebt ein Laufband den Bot immer wieder zurück) */
- if(!q.ai.w)q.ai.wx=null;else if(q.ai.wx==null)q.ai.wx=q.x;
- return{l:0,r:q.ai.w?(q.x<q.ai.wx-4?1:0):1,j:(q.ai.j||q.ai.hj>0)|0,s:q.ai.s|0}}
+ if(!q.ai.w)q.ai.wx=null;else if(q.ai.wx==null)q.ai.wx=q.x;else if(q.on&&q.ground&&q.ground.k==='m')q.ai.wx+=q.ground.dx;
+ let l=0,r=q.ai.w?(q.x<q.ai.wx-4?1:0):1,j=(q.ai.j||q.ai.hj>0)|0;
+ if(!q.on&&q.st<=0){const o=rcLand(q),u=r?(o[0]?0:o[1]?1:o[2]?2:0):(o[1]?1:o[0]?0:o[2]?2:1);r=u===0?1:0;l=u===2?1:0}
+ /* Aus dem Stand erst Anlauf bis kurz vor die Kante; nach der Landung Taste kurz loslassen, sonst zählt der nächste Sprung nicht */
+ if(q.on&&(q.jh||q.vx<150&&!(q.ai.hj>0)&&q.ground&&q.x+13<q.ground.x+q.ground.w-10))j=0;
+ return{l,r,j,s:q.ai.s|0}}
 function rcPlayer(q,dt){if(q.rk>0)return rcRak(q,dt);const R=RC,f=q.fin,b=q.bot?0:((P[q.p.id]||{}).b|0),
  inp=f?{l:0,r:0,j:0,s:0}:q.bot?rcBot(q,dt):{l:b&1,r:b&2,j:(b&4)||(b&32),s:(b&8)||(b&128)};
  q.inv=Math.max(0,q.inv-dt);q.gr=Math.max(0,(q.gr||0)-dt);q.cdS=Math.max(0,q.cdS-dt);q.st=Math.max(0,q.st-dt);q.sq*=Math.exp(-dt*9);
