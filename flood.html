@@ -26,6 +26,8 @@ button:focus-visible{outline:3px solid var(--btn2);outline-offset:3px}
 button.pf{outline:3px solid #fff;outline-offset:3px;transform:translateY(-2px)}
 button:disabled{opacity:.4;cursor:default}
 button.alt{background:var(--btn2);color:#041018}
+/* Lautstärke in der Pause: Füllung zeigt den Wert */
+.vz{display:flex;gap:10px}.vz button{flex:1;white-space:nowrap;color:#fff;background:linear-gradient(90deg,#0e8fb0 var(--v,50%),#130c3c var(--v,50%));box-shadow:inset 0 0 0 2px #8fdcff}
 button.ghost{background:transparent;color:var(--text);box-shadow:none;border:2px solid var(--line)}
 #tc{position:absolute;inset:0;pointer-events:none;z-index:6;--sz:clamp(64px,17vmin,112px)}
 #tc[hidden],.tb[hidden]{display:none}
@@ -59,7 +61,7 @@ html,body{height:100dvh;overscroll-behavior:none;touch-action:manipulation;-webk
  <div class="panel" id="p-over" hidden><h2 data-t="over">Überschwemmt!</h2><div class="big" id="o-score">0</div><p id="o-note"></p>
   <button data-a="next" data-t="next">Weiter</button></div>
  <div class="panel" id="p-pause" hidden><h2 data-t="pause">Pause</h2><p id="pz-note"></p>
-  <button id="b-resume" data-a="resume" data-t="next">Weiter</button><button class="alt" id="b-drop" data-a="drop" hidden data-t="drop">Ohne sie weiter</button><button class="alt" data-a="restart" data-t="restart">Neustart</button><button class="ghost" data-a="main" data-t="menu">Zum Menü</button></div>
+  <button id="b-resume" data-a="resume" data-t="next">Weiter</button><button class="alt" id="b-drop" data-a="drop" hidden data-t="drop">Ohne sie weiter</button><button class="alt" data-a="restart" data-t="restart">Neustart</button><div class="vz"><button class="alt" id="b-mus" data-a="mus"></button><button class="alt" id="b-sfx" data-a="sfx"></button></div><button class="ghost" data-a="main" data-t="menu">Zum Menü</button></div>
 </div>
 <div id="tc" hidden>
  <div class="tb" id="tl" data-k="l">◀</div><div class="tb" id="tr" data-k="r">▶</div>
@@ -1047,7 +1049,9 @@ const phones={};
 const lostPh=p=>typeof p.pad==='string'&&p.pad.slice(0,3)==='ph:'&&(!phones[p.pad.slice(3)]||time-phones[p.pad.slice(3)].seen>3);
 const lostPlayers=()=>players.filter(p=>p.alive&&lostPh(p));
 let pauseWhy='';
-function pauseGame(why){if(state!=='play')return;state='pause';{const r=document.querySelector('[data-a=restart]');if(r){r.dataset.q='';r.textContent=FT.restart}}pauseWhy=why||'';refreshPause();show('pause')}
+function pauseGame(why){if(state!=='play')return;state='pause';{const r=document.querySelector('[data-a=restart]');if(r){r.dataset.q='';r.textContent=FT.restart}}pauseWhy=why||'';refreshPause();volSh();show('pause')}
+function volSh(){try{const v=parent.flVols();for(const k of['mus','sfx']){const b=$('b-'+k);b.textContent=(k==='mus'?v.mt:v.st)+' '+v[k]+' %';b.style.setProperty('--v',v[k]+'%')}}catch(_){}}
+function volSet(k,d){try{parent.flVol(k,d)}catch(_){}volSh()}
 function resumeGame(){if(state!=='pause')return;state='play';show(null)}
 function togglePause(){if(state==='play')pauseGame('');else if(state==='pause'&&!$('b-resume').disabled)resumeGame()}
 function dropLost(){players.filter(lostPh).forEach(p=>{if(p.alive)kill(p,true);p.pad=null});refreshPause()}
@@ -1056,6 +1060,7 @@ function phoneIn(id,bits){let ph=phones[id];if(!ph)ph=phones[id]={bits:0,seen:0}
 function phoneTick(){if(state==='play'&&lostPlayers().length)pauseGame('');for(const id in phones)if(time-phones[id].seen>6)delete phones[id]}
 $('ui').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;initAudio();const a=b.dataset.a;
  if(a==='resume')resumeGame();else if(a==='drop')dropLost();
+ else if(a==='mus'||a==='sfx'){let v=0;try{v=parent.flVols()[a]}catch(_){}volSet(a,v>=100?-100:10)}
  else if(a==='restart'){if(b.dataset.q){b.dataset.q='';b.textContent=FT.restart;try{parent.floodRestart()}catch(_){}}else{b.dataset.q='1';b.textContent=FT.rsq}}
  else if(a==='main'){state='menu';show(null)}
  else if(a==='next'){try{parent.floodEnd()}catch(_){}}});
@@ -1084,7 +1089,8 @@ function menuPad(){const ps=state==='over'?pads():pads().concat(Object.values(ph
    if(dir!==navDir){navDir=dir;navT=time+.4;step=!!dir}else if(dir&&time>=navT){navT=time+.14;step=true}
    const locked=state==='over'&&time-overAt<1;
    if(step){
-    if(cu.closest('.row')&&(dir==='l'||dir==='r')){if(!locked){initAudio();cu.click()}}
+    if(cu.closest('.vz')&&(dir==='l'||dir==='r'))volSet(cu.dataset.a,dir==='l'?-10:10);
+    else if(cu.closest('.row')&&(dir==='l'||dir==='r')){if(!locked){initAudio();cu.click()}}
     else{const r=cu.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,vert=dir==='u'||dir==='d';let best=null,bd=1e9,wrap=null,wd=1e9;
      for(const b of bs){if(b===cu)continue;const q=b.getBoundingClientRect(),dx=q.left+q.width/2-cx,dy=q.top+q.height/2-cy;
       const ok=dir==='u'?dy<-4:dir==='d'?dy>4:dir==='l'?dx<-4:dx>4;
@@ -1114,6 +1120,7 @@ window.PA={
  configure(o){cfg.sound=true;cfg.music=true;cfg.vib=true;cfg.rain=!!o.rain;cfg.diff=o.diff;bestVal=o.best|0;
   if(ac){if(!ac.__bus){const real=ac.destination,bus=ac.createGain();bus.connect(real);Object.defineProperty(ac,'destination',{get:()=>bus,configurable:true});ac.__bus=bus;if(!MUS.gain){MUS.gain=ac.createGain();MUS.gain.connect(real)}}
    ac.__bus.gain.value=o.sfx;MUS.gain.gain.value=.55*o.mus}},
+ vol(s,m){if(ac&&ac.__bus){ac.__bus.gain.value=s;MUS.gain.gain.value=.55*m}},
  getState(){return state},
  toMenu(){state='menu';show(null)},
  score(){return sc()},
