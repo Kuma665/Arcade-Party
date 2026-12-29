@@ -316,7 +316,7 @@ function anArm(A,p,k,sw){
 function anDust(p,n,sp){burst(p.x+p.w/2,p.y+p.h-1,n,sp,'215,205,255',4,.42,0,'smoke')}
 function anGhost(p){if(p.y>H-12)return;const dr=p.air<=0,A=p.an||{};
  const o=Object.assign({},p,{alive:true,inv:0,shield:0,carry:null,held:null,em:null,air:5,on:false,vx:0,
-  an:Object.assign({},A,{rot:A.rot||0,fl:1,lean:0,sq:0,hop:0,cheer:0,panic:0,pop:0,tum:0})});
+  an:Object.assign({},A,{rot:A.rot||0,geist:1,fl:1,lean:0,sq:0,hop:0,cheer:0,panic:0,pop:0,tum:0})});
  const sg=Math.random()<.5?-1:1;
  ghosts.push(dr?{o,vx:0,vy:-70,g:0,dm:1.6,tv:p.dir*3,life:1}
   :{o,vx:(p.vx||0)*.6+(Math.random()-.5)*240,vy:-380-Math.random()*130,g:1500,dm:0,tv:sg*(9+Math.random()*5),life:.85})}
@@ -332,13 +332,13 @@ function animUpd(p,dt){
  A.pop=Math.max(0,A.pop-dt);
  // Watschel-Lauf (Beine laufen im Takt mit dem Wackeln)
  if(mv)A.wt+=dt*18;
- const wob=mv?Math.sin(A.wt+ci)*.075:0,run=mv?p.dir*Math.min(1,sp/215)*.08:0;
+ const wob=0,run=0; /* Lauf steckt jetzt in der Pose (posFl) */
  // Wackelfeder (Schildbruch, Landung, Emote)
  A.lv+=(-260*A.la-14*A.lv)*dt;A.la+=A.lv*dt;
  A.lg=Math.max(0,A.lg-dt);
  // Emote-Hüpfer mit hochgerissenen Armen
  const em=p.em&&p.em.t<.8?p.em.t:-1;A.cheer=em>=0;
- A.hop=em>=0&&p.on?Math.abs(Math.sin(em*Math.PI*3.4))*7*(1-em/.8):0;
+ A.hop=0;
  // Panik beim Ertrinken, Strampeln in der Luft und beim Festhalten
  A.panic=wet&&p.air>0&&p.air<2;
  A.fl=(!p.on&&p.vy>100&&!p.carry)||!!p.held;
@@ -890,7 +890,7 @@ function hatPass(h,dir,ink){const s=-dir;ctx.save();ctx.translate(13+dir*1.1,1);
   C(dir*5.9,-12.3,.95,'#14141c');C(dir*6.2,-12.6,.3,'#fff');C(dir*3.2,-9.6,1.1,'rgba(255,130,120,.5)');E(-dir*3,-7,2.4,1.1,'rgba(255,255,255,.5)',-.4*dir);ctx.restore()}
  ctx.restore()}
 function playerDraw(p){if(!p.alive)return;ctx.save();ctx.translate(p.x,p.y);
- if(p.inv>0&&Math.floor(time*20)%2)ctx.globalAlpha=.4;
+ if(p.inv>0&&!(p.shield>0)){ctx.save();ctx.strokeStyle="#fff";ctx.lineWidth=3;ctx.setLineDash([8,6]);ctx.lineDashOffset=-time*50;ctx.beginPath();ctx.ellipse(p.w/2,p.h/2,p.w*.98,p.h*.74,0,0,6.3);ctx.stroke();ctx.restore()}
  if(p.shield>0){ctx.fillStyle='rgba(150,235,255,.35)';ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(p.w/2,p.h/2,p.w*.98,p.h*.74,0,0,6.3);ctx.fill();ctx.stroke();ctx.fillStyle='#ffffffcc';ctx.beginPath();ctx.ellipse(p.w/2-13,p.h/2-15,5,3.5,-.7,0,7);ctx.fill()}
  ctx.fillStyle='rgba(0,0,0,.2)';ctx.beginPath();ctx.ellipse(p.w/2,p.h+1,p.w*.6,4,0,0,6.3);ctx.fill();if(p.tm){ctx.beginPath();ctx.ellipse(p.w/2,p.h+1,p.w*.78,5.5,0,0,6.3);ctx.strokeStyle='#fff';ctx.lineWidth=6;ctx.stroke();ctx.strokeStyle=['#ff2e4d','#3d7bff','#39ff6a','#ffe13c'][p.tm-1];ctx.lineWidth=3;ctx.stroke()}
  const i=p.ch!=null?p.ch:p.i,up=Math.max(i===3?12:i===11?13:i===2?8:i===10?9:i===5?12:i===7?8:i===21&&!(p.hat>=0)?19:i===20||i===22?9:(i===1||i===6||i===8||i===14||i===17)?5:0,p.hat>=0?HH[p.hat]:0);
@@ -898,8 +898,8 @@ function playerDraw(p){if(!p.alive)return;ctx.save();ctx.translate(p.x,p.y);
   ctx.save();ctx.translate(W2/2,p.h);ctx.scale(1-st*.7,1+st);ctx.translate(-W2/2,-p.h);
   if(A){ctx.translate(0,-A.hop);const pp=A.pop>0?1-.7*(A.pop/.4)*(A.pop/.4):1;ctx.translate(W2/2,p.h);ctx.scale((1+.22*A.sq)*pp,(1-.22*A.sq)*pp);ctx.rotate(A.lean);ctx.translate(-W2/2,-p.h);
    if(A.rot){ctx.translate(W2/2,p.h/2);ctx.rotate(A.rot);ctx.translate(-W2/2,-p.h/2)}}
-  FIG(p,i,A);
-  if(p.hat>=0)hatDraw(p.hat,p.dir);
+  if(A&&!p.nb){if(p.dir<0){ctx.translate(26,0);ctx.scale(-1,1)}posP(i,p.hat,p.col,posFl(p,A))}
+  else{FIG(p,i,A);if(p.hat>=0)hatDraw(p.hat,p.dir)}
   ctx.restore()}
  if(mode>1&&p.tm&&p.pad==='bot'){ctx.fillStyle=['#ff2e4d','#3d7bff','#39ff6a','#ffe13c'][p.tm-1];ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(p.w/2-7,-18-up,14,13,5);ctx.fill();ctx.stroke()}
  if(p.air<5){const f=Math.max(0,p.air/5);ctx.fillStyle='rgba(0,0,0,.5)';ctx.beginPath();ctx.roundRect(p.w/2-19,-28-up,38,8,4);ctx.fill();ctx.fillStyle=f<.35?'#ff5a5f':'#5ee7ff';ctx.beginPath();ctx.roundRect(p.w/2-17,-26-up,34*f,4,2);ctx.fill()}
@@ -912,8 +912,19 @@ function playerDraw(p){if(!p.alive)return;ctx.save();ctx.translate(p.x,p.y);
    ctx.beginPath();ctx.roundRect(-9,0,5,2.6,1.3);ctx.fill()}
   ctx.restore()}
  ctx.restore()}
+/* Pose eines Flood-Spielers aus dem Spielstand; Zeit in 48 Stufen, damit der Pfad-Zwischenspeicher begrenzt bleibt */
+function posFl(p,A){const S=(n,u)=>ANIM[n].f(Math.round(u*48)/48),z=k=>Math.round(Math.sin(k)*4)/4;let P;
+ if(A.geist||A.tum)P=S('treffer',.2);
+ else if(A.panic||p.held){P=S('sprung',1);P.h=[[-7,5+z(time*30)*3],[33,5+z(time*30+2)*3]];P.eye='aua';P.mo='auf'}
+ else if(A.cheer)P=S('jubel',(p.em.t/.86)%1);
+ else if(A.lg>0)P=S('schlagen',.42+.4*(1-A.lg/.22));
+ else if(!p.on)P=S('sprung',Math.max(0,Math.min(1,(p.vy+430)/900)));
+ else if(Math.abs(p.vx)>15)P=S('laufen',(A.wt*.21)%1);
+ else P=S('stehen',(time/2.4+p.i*.13)%1);
+ if(p.carry&&!A.lg){P.h=[[1,-3],[25,-3]];P.fr=[0,0]}
+ if(p.air<2&&!P.mo)P.mo='auf';return P}
 /* ---------- Posen fuer die Spiele: ANIM[name].f(0..1), gezeichnet ueber PA.pose ---------- */
-const {ANIM,posZ}=(()=>{
+const {ANIM,posZ,posP}=(()=>{
 /* Posen als reine Funktion von Animation und Zeit (0..1), dadurch vorzeichenbar.
    x,y,r,k,sx,sy = Koerper (Drehpunkt Fuesse), j = Sprunghoehe, f = Fuesse [x,y,Drehung] am Boden, h = Haende, fr = Arm vor dem Koerper, hs = Handgroesse,
    tl/tt = Schweif Wurzel/Spitze, ea = Ohren, hy/hr = Hut hinkt nach, eye/mo/br = Gesicht */
@@ -937,15 +948,16 @@ const ANIM={
   return folge([[0,{mo:'biss',br:1,fr:[1,1]}],[.3,aus,raus],[.4,{...hau,h:[[-6,19],[45,17.6]],hs:[1,1.75],x:7},u=>u*u],[.52,hau],[.7,{...hau,x:4.9,h:[[-6,20],[40,18.4]]}],[1,{}]],u)}},
  treffer:{s:.62,n:10,f(u){const a={x:-5.5,y:-.5,r:-.34,sx:.94,sy:1.05,j:3.4,f:[[8.6,34.6,-.3],[23.4,31.6,-.75]],h:[[-7,11.5],[36.4,11]],fr:[0,0],hs:[1.05,1.05],tl:.7,tt:1.4,ea:-.22,hy:2.6,hr:-.12,eye:'aua',mo:'auf'};
   return folge([[0,{...a,x:1.5,r:.1,j:0,sx:.84,sy:1.1,f:RUHE.f,h:[[-2,20],[28.5,20]],ea:0,hy:0,hr:0}],[.17,a,raus],[.42,{...a,x:-7,r:-.24,j:0,sx:1.05,sy:.95,f:[[1,35.2,0],[17.6,34,-.5]],h:[[-5,15],[30,17]],tt:-.2,hy:-.4,ea:.12,fr:[0,0]}],[.64,{x:-4,r:.1,y:.6,sx:1.05,sy:.95,f:[[2.6,35.2,0],[14.8,35.2,0]],h:[[-4,20],[30.4,21]],tt:1,eye:'aua',mo:'auf',fr:[0,0]}],[.82,{x:-1,r:-.05,eye:'zu'}],[1,{}]],u)}},
+ sprung:{s:1,n:7,f(u){return folge([[0,{y:-.6,r:.08,sx:.93,sy:1.09,f:[[8,36,.5],[17,35,.35]],h:[[-5.6,15],[31.6,13]],hs:[1,1],tl:.05,tt:-.5,ea:.14,hy:-.3}],[.5,{y:-.4,r:.03,sx:1.02,sy:.99,f:[[8.6,33.4,.3],[19.6,32.4,-.25]],h:[[-7,17.6],[33,17]],tl:.35,tt:.5,ea:-.04,hy:1}],[1,{y:-.6,r:-.05,sx:.96,sy:1.05,f:[[5.8,35.6,.12],[20.6,34.8,-.35]],h:[[-7.4,5.6],[33.4,5.2]],tl:.8,tt:1.4,ea:-.24,hy:2.4,hr:-.05}]],u)}},
  block:{s:1,n:1,f(){return{...RUHE,y:2,sx:1.09,sy:.89,f:[[5.6,35.2,0],[20,35.2,0]],h:[[10,22.6],[17.6,24]],fr:[1,1],hs:[1.3,1.3],ea:.14,tl:.2,tt:-.2,hy:-.3,mo:'biss',br:1}}},
  jubel:{s:.86,n:12,f(u){const tief={y:2.6,sx:1.12,sy:.85,h:[[-5,25.6],[31,25.6]],tl:.25,tt:-.1,ea:.12,eye:'froh',mo:'froh',hs:[1,1]};
   if(u<.16||u>=.72){const v=u<.16?u+.28:u-.72;/* Landen, Nachfedern und Ausholen gehen ineinander ueber */
    return folge([[0,{...tief,y:0,sx:.97,sy:1.03,h:[[-6,5],[32,5]],tl:.5,tt:1.1}],[.07,{...tief,y:3.4,sx:1.18,sy:.79,h:[[-7,18],[33,18]],hy:-.4,tt:.9},raus],[.2,{...tief,y:1,sx:1.05,sy:.93,h:[[-5.4,23.4],[31.4,23.4]],hy:.8}],[.34,tief],[.44,{...tief,y:-.6,sx:.92,sy:1.1,h:[[-7,8],[33,8]],hy:-.3,tt:-.5},w=>w*w]],v)}
   const v=(u-.16)/.56,j=4*v*(1-v),z=Math.sin(v*TAU*2);return{...RUHE,j:15*j,y:-.6*(1-v),r:Math.sin(v*TAU)*.07,sx:.92+.05*v+.05*j,sy:1.1-.07*v-.06*j,f:[[7.4+1.6*j,35.2+1.6*j,.45*j],[18.2+2.6*j,35.2-1*j,-.4*j]],h:[[-7+z*1.7+v,8-7.4*j-3*v*(1-j)],[33+z*1.7-v,8-7.4*j-3*v*(1-j)]],hs:[1.05,1.05],tl:.25+.25*v,tt:-.5+1.6*v,ea:.1-.24*v,hy:-.3+2.2*v*(j*.8+.1),eye:'froh',mo:'froh'}}}};
-const posZ=(ch,hat,rgb,n,u)=>{const P=ANIM[n].f(u),M=P.M=new DOMMatrix().translate(13+P.x,31+P.y).rotate(P.r*57.2958).multiply(new DOMMatrix([1,0,P.k,1,0,0])).scale(P.sx,P.sy).translate(-13,-31);P.Mi=M.inverse();FIG.set(P);const fq=FXQ;FXQ=0;
- try{ctx.save();ctx.translate(0,-P.j);ctx.transform(M.a,M.b,M.c,M.d,M.e,M.f);FIG({i:0,ch,hat,vx:0,vy:0,on:true,dir:1,air:5,nb:1,col:'rgb('+rgb+')'},ch,null);
-  if(hat>=0){ctx.save();ctx.translate(13,4-P.hy);ctx.rotate(P.hr);ctx.translate(-13,-4);hatDraw(hat,1);ctx.restore()}FIG.spaet();ctx.restore()}finally{FIG.set(null);FXQ=fq}return P.j};
-return{ANIM,posZ}})();
+const posZ=(ch,hat,rgb,n,u)=>posP(ch,hat,'rgb('+rgb+')',ANIM[n].f(u)),posP=(ch,hat,col,P)=>{const M=P.M=new DOMMatrix().translate(13+P.x,31+P.y).rotate(P.r*57.2958).multiply(new DOMMatrix([1,0,P.k,1,0,0])).scale(P.sx,P.sy).translate(-13,-31);P.Mi=M.inverse();FIG.set(P);const fq=FXQ;FXQ=0;
+ try{ctx.save();ctx.translate(0,-P.j);ctx.transform(M.a,M.b,M.c,M.d,M.e,M.f);FIG({i:0,ch,hat,vx:0,vy:0,on:true,dir:1,air:5,nb:1,col},ch,null);
+  if(hat>=0){ctx.save();ctx.translate(13,4-P.hy);ctx.rotate(P.hr);ctx.translate(-13,-4);hatDraw(hat,1);ctx.restore()}FIG.spaet();ctx.restore()}finally{FIG.set(null);FXQ=fq}const q=M.transformPoint({x:P.h[1][0],y:P.h[1][1]});return{j:P.j,x:q.x-13,y:q.y-37-P.j}};
+return{ANIM,posZ,posP}})();
 function capDraw(c){if(c.life<6&&Math.floor(time*8)%2)return;const rgb=c.rgb||PRGB[c.i],q=players.find(z=>z.i===c.i),y=c.y-9+Math.sin(time*4+c.i)*2;
  dot(c.x,y,25,'#fff');dot(c.x,y,22,'rgb('+rgb+')');dot(c.x,y,19,'#dff6ff');if(q){ctx.save();ctx.beginPath();ctx.arc(c.x,y,19,0,7);ctx.clip();ctx.drawImage(head(q),c.x-19,y-19,38,38);ctx.restore()}ell(c.x-9,y-10,6,4,'#ffffffcc');
  ctx.lineWidth=6;ctx.strokeStyle='#17113c';if(c.prog>0){ctx.beginPath();ctx.arc(c.x,y,31,0,7);ctx.stroke();ctx.strokeStyle='#5dff9d';ctx.lineWidth=5;ctx.beginPath();ctx.arc(c.x,y,31,-Math.PI/2,-Math.PI/2+c.prog*6.283);ctx.stroke()}
@@ -1094,7 +1106,7 @@ window.PA={
  freeze(slot,v){const q=players.find(z=>z.i===slot);if(q)q.ew=v},
  /* Figur-Vorschau (Lobby, Bestenliste) */
  drawPreview(c2,i,ch,hat,rgb,nb){const m=ctx,md=mode;ctx=c2;mode=1;try{playerDraw({i,ch,hat,x:18,y:26,w:26,h:38,nb,vx:0,vy:0,on:true,dir:1,alive:true,air:5,col:'rgb('+(rgb||PRGB[i])+')',inv:0,shield:0})}finally{ctx=m;mode=md}},
- /* Figur in einer Pose (stehen, laufen, schlagen, treffer, block, jubel), u = 0..1; Fuesse bei y = 37, Mitte x = 13 */
+ /* Figur in einer Pose (stehen, laufen, sprung, schlagen, treffer, block, jubel), u = 0..1; Fuesse bei y = 37, Mitte x = 13; liefert Sprunghoehe j und Ort der rechten Hand x/y */
  pose(c2,co,ch,hat,rgb,n,u){const m=ctx,tz=time;ctx=c2;time=1;try{return posZ(ch,hat,rgb||PRGB[co],n,u)}finally{ctx=m;time=tz}},
  posen(){const o={};for(const n in ANIM)o[n]={s:ANIM[n].s,n:ANIM[n].n};return o},
  /* Figur im Hindernisrennen */
