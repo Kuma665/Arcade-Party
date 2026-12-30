@@ -311,7 +311,7 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-12-30k';
+var VER='v2026-12-30l';
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Gleich geht es weiter · alle {A} = sofort',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boCtl:'◀ ▶ laufen · {A} springen · {B} schlagen: Bomben zurückhauen!',
  mute:'Ton an/aus (M)',fs:'Vollbild an/aus',err:'Fehler: ',line:'Zeile ',rot:'📱 ↻<br>Bitte quer drehen',
  credits:'Ein Spiel von Arox Games · Entwickelt von Aram Simon<br><b>Arcade Party</b> '+VER+' · Musik (Pixabay): „That Game Arcade“ von moodmode, „Retro Arcade Game Music“ von mondamusic, „Chiptune Medium Boss“ von nickpanek · Soundeffekte: im Spiel erzeugt<br>Schriften: Bungee, Rajdhani (Google Fonts) · QR-Code: qrcodejs (davidshimjs) · Handy-Verbindung: PeerJS (peerjs.com)'};
@@ -3415,7 +3415,7 @@ function upd(B,dt){const S=B.pl;for(const w of B.we)w.t+=dt;B.we=B.we.filter(w=>
  for(const o of B.ha)fxT(o,dt);for(const o of B.bm){const k=o.kt>0;fxT(o,dt);if(k&&!(o.kt>0))puf(o.x+o.kd*40,o.y-4,5,4,15,120,.45)}for(const q of S)if(q.sp&&q.sp.length){for(const s of q.sp)s.t+=dt;q.sp=q.sp.filter(s=>s.t<3)}
  for(const q of S){for(const k of['wcd','dcd','pl','stun','inv','wurf','rol','hit'])q[k]=max(0,(q[k]||0)-dt);const zi=q.gw;q.gr+=max(-dt*2.6,min(dt*1.9,zi-q.gr))}
  if(B.end!=null)return;const r=B.r;
- if(B.bon){B.bon.t+=dt;for(const q of S)if(fit(q)&&!q.weg&&D(q,B.bon.x,B.bon.y)<40){gross(q);break}}
+ if(B.bon){B.bon.t+=dt;const F=S.filter(q=>fit(q)&&!q.weg&&D(q,B.bon.x,B.bon.y)<40);/* gleichzeitig da = Los */if(F.length)gross(F[rnd()*F.length|0])}
  if(r&&!(r.inv>0)){B.rt+=dt;/* nach 9 s wird er müde, damit keiner ewig Riese bleibt */if(B.rt>9){B.hp-=B.hpM*(.05+.012*(B.rt-9))*dt;if(B.hp<=0)um()}}
  for(const q of S){const R=B.r===q;let d=null;if(q.weg)d=null;else if(q.bot)d=ai(q,dt);else d=K.dir(q);
   if(q.sta>0&&(q.sta-=dt)<=0){q.sta=0;q.an.sq=1;rums(q,q.x+Math.cos(q.a)*VO,q.y+Math.sin(q.a)*VO*.7,R1,R2)}
@@ -3609,7 +3609,7 @@ BA=[
 const K=arKern({id:'gf',i:19,bs:1,FW,FH,fh:70,OY:104,cv:'gfc',pz:'gfz',raus:()=>0,tip:()=>TX_UI.gfTip,name:n=>n+TX_UI.gfP,ic:q=>q.drin?[['⛳','#5fe08a']]:[['🏌️','#ffffff']],weg(q){},t10(){},fertig:()=>0,rest:B=>B.rz,neu,act,upd,draw,bg,spr});
 window.start_gf=K.start;window.gfBA=BA;
 function neu(B,l){Object.assign(B,{lo:0,rf:BA.map((_,i)=>i).sort(()=>rnd()-.5).slice(0,HN),spur:[]});for(const q of l)Object.assign(q,{cs:rnd()*6,sl:0});loch()}
-function loch(){const B=K.B;B.kn=window.gfMap!=null?window.gfMap:B.rf[B.lo];B.lo++;B.m=BA[B.kn];B.bgK=B.lo;B.rz=RZ;B.nr=0;B.pt=0;B.alle=0;const n=B.pl.length,s=B.m.s;B.pl.forEach((q,i)=>{const a=i/n*2*PI;Object.assign(q,{x:s[0]+cos(a)*(n>1?34:0),y:s[1]+sin(a)*(n>1?34:0),vx:0,vy:0,z:0,vz:0,drin:0,sl:0,ch:0,chd:1,lad:0,nass:0,hop:1,jub:0,hieb:0,bk:0,pw:null});q.fx=q.x-22;q.fy=q.y+4;q.a=at2(B.m.h[1]-q.y,B.m.h[0]-q.x);q.ls=[q.x,q.y]});B.fd=feld(B.m);if(B.lo>1){K.banner(TX_UI.gfL+B.lo+' · '+TX_UI.gfB[B.m.n]);snd('event',.7)}else K.banner(TX_UI.gfB[B.m.n])}
+function loch(){const B=K.B;B.kn=window.gfMap!=null?window.gfMap:B.rf[B.lo];B.lo++;B.m=BA[B.kn];B.bgK=B.lo;B.rz=RZ;B.nr=0;B.pt=0;B.alle=0;const n=B.pl.length,s=B.m.s,od=B.pl.map((_,i)=>i).sort(()=>rnd()-.5);/* Abschlagplätze je Loch auslosen */B.pl.forEach((q,i)=>{const a=od[i]/n*2*PI;Object.assign(q,{x:s[0]+cos(a)*(n>1?34:0),y:s[1]+sin(a)*(n>1?34:0),vx:0,vy:0,z:0,vz:0,drin:0,sl:0,ch:0,chd:1,lad:0,nass:0,hop:1,jub:0,hieb:0,bk:0,pw:null});q.fx=q.x-22;q.fy=q.y+4;q.a=at2(B.m.h[1]-q.y,B.m.h[0]-q.x);q.ls=[q.x,q.y]});B.fd=feld(B.m);if(B.lo>1){K.banner(TX_UI.gfL+B.lo+' · '+TX_UI.gfB[B.m.n]);snd('event',.7)}else K.banner(TX_UI.gfB[B.m.n])}
 /* Abstandsfeld zum Loch für die Bots */
 function feld(m){const D=new Int16Array(GW*GH).fill(9999),zu=(i,j)=>{const x=i*Z+Z/2,y=j*Z+Z/2;return x<R||y<R||m.w.some(w=>x>w[0]-R-3&&x<w[0]+w[2]+R+3&&y>w[1]-R-3&&y<w[1]+w[3]+R+3)||(m.wa||[]).some(w=>x>w[0]-8&&x<w[0]+w[2]+8&&y>w[1]-8&&y<w[1]+w[3]+8)},q=[(m.h[1]/Z|0)*GW+(m.h[0]/Z|0)];D[q[0]]=0;for(let n=0;n<q.length;n++){const c=q[n],i=c%GW,j=c/GW|0;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(x<0||y<0||x>=GW||y>=GH||D[y*GW+x]<9999||zu(x,y))continue;D[y*GW+x]=D[c]+1;q.push(y*GW+x)}}return D}
 const ruht=q=>hyp(q.vx,q.vy)<34&&!q.z,frei=(q,x,y,m)=>{const d=hyp(x-q.x,y-q.y),n=Math.ceil(d/12);for(let i=1;i<=n;i++){const a=q.x+(x-q.x)*i/n,b=q.y+(y-q.y)*i/n;if(m.w.some(w=>a>w[0]-R-1&&a<w[0]+w[2]+R+1&&b>w[1]-R-1&&b<w[1]+w[3]+R+1)||(m.wa||[]).some(w=>a>w[0]-4&&a<w[0]+w[2]+4&&b>w[1]-4&&b<w[1]+w[3]+4)||(m.k||[]).some(k=>hyp(a-k[0],b-k[1])<k[2]+R))return 0}return 1};
@@ -3981,7 +3981,7 @@ function runde(){const B=K.B,S=B.pl;B.rd++;B.kn=window.buMap!=null?window.buMap:
  if(B.md===4){B.such=B.zu[(B.rd-1)%n];B.vz=6;for(let i=0;i<16;i++){const p=platz(40);B.ding.push({x:p[0],y:p[1],k:i%4,w:0})}for(const q of S)if(q!==B.such){q.prop=1+(rnd()*4|0);q.hand=0}else{const p=frei2(CX,CY+60);q.x=p[0];q.y=p[1]}K.banner('🙈 '+B.such.p.name.slice(0,10)+TX_UI.buZu)}
  else if(B.rd>1)K.banner(TX_UI.buRd+B.rd+' · '+TX_UI.buKa[B.kn]);if(B.rd>1)snd('event',.7)}
 /* Rundenende: Punkte vergeben, dann nächste Karte oder Schluss */
-function schluss(q,s){const B=K.B;if(B.ph!=='spiel')return;B.ph='ende';B.pt=2;B.slo=max(B.slo,.5);if(s)K.banner(s);snd('fin',.8);const T={};for(const p of B.pl)T[pt(p)]=max(T[pt(p)]||0,p.sc);if(B.rd>=B.nr||B.md<3&&B.md!==1&&max(...Object.values(T))>=3)B.letzt=1}
+function schluss(q,s){const B=K.B;if(B.ph!=='spiel')return;B.ph='ende';B.pt=2;B.slo=max(B.slo,.5);if(s)K.banner(s);snd('fin',.8);const T={};for(const p of B.pl)T[pt(p)]=max(T[pt(p)]||0,p.sc);/* lange Runden: ab 75 s ist Schluss, sobald jemand allein führt */const V=Object.values(T).sort((a,b)=>b-a);if(B.rd>=B.nr||B.t>75&&V[0]>(V[1]||0)||B.md<3&&B.md!==1&&max(...Object.values(T))>=3)B.letzt=1}
 function siegR(k){const B=K.B;const L=B.pl.filter(q=>pt(q)===k);for(const q of L){q.sc++;q.jub=2;padBuzz(q.p,'good');K.pop(q.x,q.y-90,'+1','#ffe14a',30)}const q=L[0];schluss(q,'🏆 '+(B.md===2&&!TMON?TX_UI.puT[q.s]:L.length>1&&q.p.tm?TN[q.p.tm-1]:q.p.name.slice(0,10))+TX_UI.buSieg)}
 
 /* --- Gelände --- */
@@ -4571,7 +4571,8 @@ window.startFk=function(){let l=list();if(!l.length)return;if(l.length<2){addBot
  FK={C,R,N,cs,ox:(W-C*cs)/2,oy:TOP+(AH-R*cs)/2+6,own:new Uint8Array(N),seen:new Uint8Array(N),qu:new Int32Array(N),cnt:new Int32Array(keys.length+1),sc:new Int32Array(keys.length+1),bon:new Int32Array(keys.length+1),gs:null,gst:12,o10:null,cer:null,ex:[],fl:[],gl:[],pv:null,os:keys.map((k,i)=>i+1),oc:[],
   pl:[],pa:[],dr:[],ri:[],tx:[],bn:null,sh:0,slo:0,t:0,tl,w10:0,cd:3,end:null,done:0,pz:0,pzi:0,dirty:1,last:performance.now(),it:[],zp:[],its:4,itOn:(o.it!=null?o.it:1)===1};
  const B=FK;B.img=document.createElement('canvas');
- B.pl=l.map((p,i)=>{const oo=ow[tkey(p)],a=Math.PI+i*PI2/n,x=n<2?C/2|0:Math.round(C/2+Math.cos(a)*C*.34),y=n<2?R/2|0:Math.round(R/2+Math.sin(a)*R*.3);
+ const r0=rnd()*n|0;/* Startseite auslosen, Teams bleiben nebeneinander */
+ B.pl=l.map((p,i)=>{const oo=ow[tkey(p)],a=Math.PI+(i+r0)*PI2/n,x=n<2?C/2|0:Math.round(C/2+Math.cos(a)*C*.34),y=n<2?R/2|0:Math.round(R/2+Math.sin(a)*R*.3);
   B.oc[oo]=pcol(p);square(oo,x,y,2);
   const spr=document.createElement('canvas');spr.width=144;spr.height=184;drawPv(spr,TMON&&p.tm?Object.assign({},p,{trgb:TRGB[p.tm-1]}):p);
   const hd=Math.atan2(R/2-y-.5,C/2-x-.5);
@@ -4581,7 +4582,7 @@ window.startFk=function(){let l=list();if(!l.length)return;if(l.length<2){addBot
 })();
 
 function startRace(){if(!T)ST={};cdL=-1;const l=list();if(!l.length)return;const lv=rcLevel();
- const pl=l.map(p=>({p,bot:p.id.startsWith('bot'),x:60+p.slot*44,y:RGY-38,vx:0,vy:0,on:true,ground:null,dir:1,st:0,inv:0,cdS:0,sq:0,rot:0,sh:0,jh:0,buf:0,coy:.1,cp:0,fin:0,ft:0,out:0,ib:0,bst:0,shd:0,rk:0,rx:0,sk:(.82+Math.random()*.16)*[.86,1,1.1][gset[3].bots],at:0,ai:{}}));
+ /* Startplätze auslosen: vorn stehen ist ein Vorteil */const od=l.map((_,i)=>i).sort(()=>Math.random()-.5),pl=l.map((p,i)=>({p,bot:p.id.startsWith('bot'),x:60+od[i]*44,y:RGY-38,vx:0,vy:0,on:true,ground:null,dir:1,st:0,inv:0,cdS:0,sq:0,rot:0,sh:0,jh:0,buf:0,coy:.1,cp:0,fin:0,ft:0,out:0,ib:0,bst:0,shd:0,rk:0,rx:0,sk:(.82+Math.random()*.16)*[.86,1,1.1][gset[3].bots],at:0,ai:{}}));
  RC={jub:1,rz:lv.rz,IB:lv.IB,S:lv.S,B:lv.B,H:lv.H,T:lv.T,P:lv.P,df:rcDf(),pl,order:[],pf:[],sh:0,pa:[],tx:[],ex:[],wv:[],bn:null,cam:0,vw:RW,cd:3,t:0,tt:0,fT:null,tl:15,end:null,done:0,pz:0,pzi:0,go:0,last:performance.now()};
  show('rc');requestAnimationFrame(rcLoop)}
 function rcLoop(now){{const fw=flWin();if(fw)fw.APHOLD=!!(st==='rc'&&RC&&RC.pz&&!RC.done)}if(st!=='rc'||!RC||RC.done)return;const dt0=Math.min(.05,RT*(now-RC.last)/1000);RC.last=now;let dt=dt0;if(RC.slo>0){RC.slo-=dt0;dt=dt0*.3}
@@ -4860,7 +4861,7 @@ window.boPzClick=i=>PZ.click(i);
 function arMove(q,dt,B){let l=0,r=0,j=0,b=0;
  /* während des Seitenwechsels zielen Bots schon auf die neue Seite */
  const tbx=B.mv?B.mv.x1:B.bx,tfd=B.mv?(B.mv.x1<W/2?1:-1):B.fd;
- if(q.bot){const nah=offen(B),tx=tbx+tfd*(nah?125+(q.i%8)*9:260+(q.i%5)*75);let kd=0;
+ if(q.bot){const nah=offen(B),tx=tbx+tfd*(nah?125+((q.i+(B.t/7|0)*3)%8)*9:260+((q.i+(B.t/7|0))%5)*75/* Warteplatz wechselt, sonst stehen dieselben Bots immer hinten */);let kd=0;
   if(Math.abs(q.x-tx)>14){if(q.x<tx)r=1;else l=1}
   if(q.on&&rnd()<dt*.3)j=1;
   /* am Boss draufhauen */
