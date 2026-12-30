@@ -317,7 +317,7 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-12-30q';
+var VER='v2026-12-30r';
 /* faire Reihenfolge auslosen (sort mit Zufall bevorzugt die vorderen Plätze, gemessen): mischt die Liste selbst und gibt sie zurück */
 function misch(a){for(let i=a.length;i>1;){const j=Math.random()*i--|0,z=a[i];a[i]=a[j];a[j]=z}return a}
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Gleich geht es weiter · alle {A} = sofort',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boCtl:'◀ ▶ laufen · {A} springen · {B} schlagen: Bomben zurückhauen!',
@@ -437,9 +437,9 @@ function tipIn(p,dn){if(p.id.startsWith('bot'))return;
  else return;
  tipRender();push1(p);
  if(tipHum().every(q=>TIP.pick[q.id]!=null))setTimeout(tourGo,Math.max(350,1550-(Date.now()-T.t0)))}
-function tipEval(rows){if(!T||!Object.keys(TIP.pick).length)return '';const w=rows.filter(r=>(r.raw||r.tr)===1).map(r=>r.p.id),ok=[],tm=new Set();/* im Team zählt ein richtiger Tipp für alle, höchstens einmal pro Runde */
- for(const pid in TIP.pick){const p=P[pid];if(p&&w.includes(TIP.pick[pid])){const k=tkey(p);if(!tm.has(k)){tm.add(k);for(const q of list().filter(q=>tkey(q)===k)){q.pts+=1;const e=TOT[q.name];if(e){e.pts+=1;saveHS()}}}stb(p,'t');ok.push(p.name)}}
- TIP.pick={};return ok.length?TX_UI.tipOk+ok.join(', ')+(TMON?TX_UI.tipTm:' (+1)'):TX_UI.tipNone}
+function tipEval(rows){if(!T||!Object.keys(TIP.pick).length)return '';const w=rows.filter(r=>(r.raw||r.tr)===1).map(r=>r.p.id),ok=[],okT=[],tm=new Set();/* im Team zählt ein richtiger Tipp für alle, höchstens einmal pro Runde */
+ for(const pid in TIP.pick){const p=P[pid];if(p&&w.includes(TIP.pick[pid])){const k=tkey(p);if(!tm.has(k)){tm.add(k);for(const q of list().filter(q=>tkey(q)===k)){q.pts+=1;const e=TOT[q.name];if(e){e.pts+=1;saveHS()}}}stb(p,'t');(TMON&&p.tm?okT:ok).push(p.name)}}
+ TIP.pick={};return ok.length+okT.length?TX_UI.tipOk+[ok.length?ok.join(', ')+' (+1)':'',okT.length?okT.join(', ')+TX_UI.tipTm:''].filter(Boolean).join(', '):TX_UI.tipNone}
 /* Controller-Vibration (Gamepad-API), gemeinsamer Schalter cfgG.vib */
 function gpRumble(id,pat){if(!cfgG.vib||!apFoc||typeof id!=='string'||!/^gp/.test(id))return;const g=gpOf(id),a=g&&g.vibrationActuator;if(!a||!a.playEffect)return;const ms=Array.isArray(pat)?pat.reduce((s,v,i)=>i%2?s:s+v,0):(+pat||120);try{a.playEffect('dual-rumble',{duration:Math.min(400,Math.max(40,ms)),strongMagnitude:ms>=150?.8:.45,weakMagnitude:.6})}catch(e){}}
 /* Vibration für einen Spieler: pick Einsammeln, give eigener Treffer, hit getroffen, good Erfolg, ko raus, win Sieg (Handy fühlt das Muster, Controller Dauer + Stärke).
