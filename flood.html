@@ -1074,7 +1074,7 @@ function touchUI(){const on=state==='play'&&players.some(p=>p.pad==='touch');
  if(on)$('ta').hidden=mode===1}
 let navDir='',navT=0;
 /* fürs Handy: 0 = im Spiel, -1 = raus */
-function padRaus(id){const p=players.find(q=>q.pad==='ph:'+id);return p&&!p.alive?-1:0}
+function padRaus(id){const p=players.find(q=>q.pad==='ph:'+id||'gp'+q.pad===id);return p&&!p.alive?-1:0}
 /* Handys bedienen das Pausenmenü mit (Stick, A, B); am Rundenende nicht, damit dort niemand aus Versehen neu startet */
 const PHB={0:4,1:8,12:32,13:64,14:1,15:2},phPad=ph=>({axes:[],buttons:Array.from({length:16},(_,i)=>({pressed:!!(ph.bits&(PHB[i]||0))}))});
 function menuPad(){const ps=state==='over'?pads():pads().concat(Object.values(phones).map(phPad));if(!ps.length)return;
