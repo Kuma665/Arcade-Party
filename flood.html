@@ -27,7 +27,8 @@ button.pf{outline:3px solid #fff;outline-offset:3px;transform:translateY(-2px)}
 button:disabled{opacity:.4;cursor:default}
 button.alt{background:var(--btn2);color:#041018}
 /* Lautstärke in der Pause: Füllung zeigt den Wert */
-.vz{display:flex;gap:10px}.vz button{flex:1;white-space:nowrap;color:#fff;background:linear-gradient(90deg,#0e8fb0 var(--v,50%),#130c3c var(--v,50%));box-shadow:inset 0 0 0 2px #8fdcff}
+.vz{display:flex;flex-direction:column;gap:10px;width:min(330px,70vw);align-self:center}.vz button{display:flex;justify-content:space-between;white-space:nowrap;padding-top:9px;padding-bottom:9px;color:#fff;background:linear-gradient(90deg,#0e8fb0 var(--v,50%),#130c3c var(--v,50%));box-shadow:inset 0 0 0 2px #8fdcff}
+.vz i{font-style:normal;font-variant-numeric:tabular-nums;width:6.4em;display:flex;justify-content:space-between}
 button.ghost{background:transparent;color:var(--text);box-shadow:none;border:2px solid var(--line)}
 #tc{position:absolute;inset:0;pointer-events:none;z-index:6;--sz:clamp(64px,17vmin,112px)}
 #tc[hidden],.tb[hidden]{display:none}
@@ -1134,8 +1135,8 @@ const phones={};
 const lostPh=p=>typeof p.pad==='string'&&p.pad.slice(0,3)==='ph:'&&(!phones[p.pad.slice(3)]||time-phones[p.pad.slice(3)].seen>3);
 const lostPlayers=()=>players.filter(p=>p.alive&&lostPh(p));
 let pauseWhy='';
-function pauseGame(why){if(state!=='play')return;state='pause';{const r=document.querySelector('[data-a=restart]');if(r){r.dataset.q='';r.textContent=FT.restart}}pauseWhy=why||'';refreshPause();volSh();show('pause')}
-function volSh(){try{const v=parent.flVols();for(const k of['mus','sfx']){const b=$('b-'+k);b.textContent=(k==='mus'?v.mt:v.st)+' '+v[k]+' %';b.style.setProperty('--v',v[k]+'%')}}catch(_){}}
+function pauseGame(why){if(state!=='play')return;state='pause';{const r=document.querySelector('[data-a=restart]');if(r){r.dataset.q='';r.textContent=FT.restart}}pauseWhy=why||'';refreshPause();volSh();show('pause');$('b-resume').focus()}
+function volSh(){try{const v=parent.flVols();for(const k of['mus','sfx']){const b=$('b-'+k);b.innerHTML=(k==='mus'?v.mt:v.st)+'<i><span>◀</span>'+v[k]+' %<span>▶</span></i>';b.style.setProperty('--v',v[k]+'%')}}catch(_){}}
 function volSet(k,d){try{parent.flVol(k,d)}catch(_){}volSh()}
 function resumeGame(){if(state!=='pause')return;state='play';show(null)}
 function togglePause(){if(state==='play')pauseGame('');else if(state==='pause'&&!$('b-resume').disabled)resumeGame()}
@@ -1145,7 +1146,7 @@ function phoneIn(id,bits){let ph=phones[id];if(!ph)ph=phones[id]={bits:0,seen:0}
 function phoneTick(){if(state==='play'&&lostPlayers().length)pauseGame('');for(const id in phones)if(time-phones[id].seen>6)delete phones[id]}
 $('ui').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;initAudio();const a=b.dataset.a;
  if(a==='resume')resumeGame();else if(a==='drop')dropLost();
- else if(a==='mus'||a==='sfx'){let v=0;try{v=parent.flVols()[a]}catch(_){}volSet(a,v>=100?-100:10)}
+ else if(a==='mus'||a==='sfx'){/* Maus/Finger: Stelle im Balken; Controller A (Klick ohne Maus): stumm und zurück */try{const r=b.getBoundingClientRect();if(e.detail)volSet(a,Math.round((e.clientX-r.left)/r.width*10)*10-parent.flVols()[a]);else{parent.volTog(a);volSet(a,0)}}catch(_){}}
  else if(a==='restart'){if(b.dataset.q){b.dataset.q='';b.textContent=FT.restart;try{parent.floodRestart()}catch(_){}}else{b.dataset.q='1';b.textContent=FT.rsq}}
  else if(a==='main'){state='menu';show(null)}
  else if(a==='next'){try{parent.floodEnd()}catch(_){}}});
@@ -1164,7 +1165,7 @@ function padRaus(id){const p=players.find(q=>q.pad==='ph:'+id||'gp'+q.pad===id);
 const PHB={0:4,1:8,12:32,13:64,14:1,15:2},phPad=ph=>({axes:[],buttons:Array.from({length:16},(_,i)=>({pressed:!!(ph.bits&(PHB[i]||0))}))});
 function menuPad(){const ps=state==='over'?pads():pads().concat(Object.values(phones).map(phPad));if(!ps.length)return;
  
- const bt=i=>ps.some(q=>q.buttons[i]&&q.buttons[i].pressed),axv=i=>ps.reduce((m,q)=>Math.abs(q.axes[i]||0)>Math.abs(m)?q.axes[i]:m,0),ay=axv(1),ax=axv(0);
+ const bt=i=>ps.some(q=>q.buttons[i]&&q.buttons[i].pressed),axv=i=>ps.reduce((m,q)=>Math.abs(q.axes[i]||0)>Math.abs(m)?q.axes[i]:m,0),ay0=axv(1),ax0=axv(0),ay=Math.abs(ay0)>=Math.abs(ax0)?ay0:0,ax=ay?0:ax0;/* nur die stärkere Richtung */
  const cur={u:bt(12)||ay<-.5,d:bt(13)||ay>.5,l:bt(14)||ax<-.5,r:bt(15)||ax>.5,a:bt(0)||bt(9),b:bt(1),s:bt(9)},edge=k=>cur[k]&&!pPrev[k];
  if(state==='play'){if(edge('s'))pauseGame('')}
  else{const pn=panels.map(p=>$('p-'+p)).find(e=>!e.hidden);
