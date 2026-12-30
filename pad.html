@@ -253,7 +253,7 @@ function figRa(m){const B=document.getElementById('fgb').classList,r=NG.includes
  B.add('raus');raE=r>0?performance.now()+r*1000:-1;raZeig();if(r>0&&!m.pz)raI=setInterval(raZeig,100)}
 setInterval(()=>{if(fNg&&!wopen&&document.visibilityState==='visible'){figDraw(1);setTimeout(figDraw,120)}},3600);
 if(window.ResizeObserver)new ResizeObserver(()=>figDraw()).observe(document.getElementById('fgw'));else addEventListener('resize',()=>figDraw());
-{const ld=n=>{const s=document.createElement('script');s.src='figuren.js?v=3';s.onload=()=>figDraw();s.onerror=()=>{s.remove();if(n)setTimeout(()=>ld(n-1),4000)};document.head.appendChild(s)};
+{const ld=n=>{const s=document.createElement('script');s.src='figuren.js?v=4';s.onload=()=>figDraw();s.onerror=()=>{s.remove();if(n)setTimeout(()=>ld(n-1),4000)};document.head.appendChild(s)};
  const go=()=>{ld(2);const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Bungee&family=Rajdhani:wght@600;700&display=swap';document.head.appendChild(l)};if(document.readyState==='complete')go();else addEventListener('load',go)}
 /* Verbindung: mit ?room=CODE direkt per WebRTC (PeerJS) zum Fernseher, sonst über den lokalen Server (server.js). */
 if(!ROOM){const es=new EventSource('/pev?id='+id);es.onopen=()=>{sse=1;cx()};es.onerror=()=>{sse=0;cx()};es.onmessage=e=>{try{onTv(JSON.parse(e.data))}catch(_){}}}
