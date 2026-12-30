@@ -311,7 +311,7 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-12-30l';
+var VER='v2026-12-30m';
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Gleich geht es weiter · alle {A} = sofort',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boCtl:'◀ ▶ laufen · {A} springen · {B} schlagen: Bomben zurückhauen!',
  mute:'Ton an/aus (M)',fs:'Vollbild an/aus',err:'Fehler: ',line:'Zeile ',rot:'📱 ↻<br>Bitte quer drehen',
  credits:'Ein Spiel von Arox Games · Entwickelt von Aram Simon<br><b>Arcade Party</b> '+VER+' · Musik (Pixabay): „That Game Arcade“ von moodmode, „Retro Arcade Game Music“ von mondamusic, „Chiptune Medium Boss“ von nickpanek · Soundeffekte: im Spiel erzeugt<br>Schriften: Bungee, Rajdhani (Google Fonts) · QR-Code: qrcodejs (davidshimjs) · Handy-Verbindung: PeerJS (peerjs.com)'};
@@ -4861,7 +4861,7 @@ window.boPzClick=i=>PZ.click(i);
 function arMove(q,dt,B){let l=0,r=0,j=0,b=0;
  /* während des Seitenwechsels zielen Bots schon auf die neue Seite */
  const tbx=B.mv?B.mv.x1:B.bx,tfd=B.mv?(B.mv.x1<W/2?1:-1):B.fd;
- if(q.bot){const nah=offen(B),tx=tbx+tfd*(nah?125+((q.i+(B.t/7|0)*3)%8)*9:260+((q.i+(B.t/7|0))%5)*75/* Warteplatz wechselt, sonst stehen dieselben Bots immer hinten */);let kd=0;
+ if(q.bot){const nah=offen(B),tx=tbx+tfd*(nah?125+((q.i+B.botPl+(B.t/7|0)*3)%8)*9:260+((q.i+B.botPl+(B.t/7|0))%5)*75/* Warteplatz wechselt, sonst stehen dieselben Bots immer hinten */);let kd=0;
   if(Math.abs(q.x-tx)>14){if(q.x<tx)r=1;else l=1}
   if(q.on&&rnd()<dt*.3)j=1;
   /* am Boss draufhauen */
@@ -5122,7 +5122,7 @@ window.startBoss=function(){let l=list();if(!l.length)return;while(l.length<3&&l
   return{p,i,bot:p.id.startsWith('bot'),x:90+i*Math.min(110,640/Math.max(1,n-1)),y:FY+8,vx:0,vy:0,on:1,dir:1,bh:0,inv:0,hp:HPM,rt:0,fl:0,hf:0,acd:0,at:rnd()*.8,slow:0,sc:0,bp:0,spr,sk:bs*(.85+rnd()*.25)}});
  const stars=[];for(let i=0;i<70;i++)stars.push({x:rnd()*W,y:rnd()*H,f:1+rnd()*2,p:rnd()*6});
  const mx=bLeb(n,df);
- BO={dfi,pl,wo:[],pa:[],tx:[],stars,bn:null,sh:0,hf:0,bo:BOS[bi],bi,hp:mx,mx,pw:Math.pow(df,.5),ph:0,bx:BXR,by:480,fd:-1,mv:null,mvT:MVT[0]+rnd()*3,rst:0,ra:0,wsh:1,ent:0,nx:1,cur:null,fb:[],ku:[],wv:[],mt:[],lz:[],sl:[],stun:0,si:0,t:0,cd:3,end:null,won:0,done:0,pz:0,pzi:0,last:performance.now(),rg:[],hst:0,hsc:0,slo:0,wf:0,vg:0,vgc:0};
+ BO={botPl:Math.random()*40|0,/* Bot-Plätze je Runde auslosen */dfi,pl,wo:[],pa:[],tx:[],stars,bn:null,sh:0,hf:0,bo:BOS[bi],bi,hp:mx,mx,pw:Math.pow(df,.5),ph:0,bx:BXR,by:480,fd:-1,mv:null,mvT:MVT[0]+rnd()*3,rst:0,ra:0,wsh:1,ent:0,nx:1,cur:null,fb:[],ku:[],wv:[],mt:[],lz:[],sl:[],stun:0,si:0,t:0,cd:3,end:null,won:0,done:0,pz:0,pzi:0,last:performance.now(),rg:[],hst:0,hsc:0,slo:0,wf:0,vg:0,vgc:0};
  show('bo');requestAnimationFrame(loop)};
 })();
 
