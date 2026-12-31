@@ -320,7 +320,7 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-12-31d';
+var VER='v2026-12-31e';
 /* faire Reihenfolge auslosen (sort mit Zufall bevorzugt die vorderen Plätze, gemessen): mischt die Liste selbst und gibt sie zurück */
 function misch(a){for(let i=a.length;i>1;){const j=Math.random()*i--|0,z=a[i];a[i]=a[j];a[j]=z}return a}
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Gleich geht es weiter · alle {A} = sofort',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boCtl:'◀ ▶ laufen · {A} springen · {B} schlagen: Bomben zurückhauen!',
@@ -1306,12 +1306,13 @@ $('fl').onload=render;
 var SRV=0,PEER=null,ROOM='',pTry=0,pTmr=0,PC={},PL={};const PJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',GHPAD='https://kuma665.github.io/Arcade-Party/pad.html',RA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function sendPad(id,msg){if(SRV){fetch('/to',{method:'POST',body:JSON.stringify({id,msg})}).catch(()=>{});return}
  PL[id]=msg;const c=PC[id];if(c&&c.open)try{c.send(msg)}catch(_){}}
-function showJoin(url,txt){$('qr').innerHTML='';$('mqc').innerHTML='';new QRCode($('qr'),{text:url,width:150,height:150});new QRCode($('mqc'),{text:url,width:84,height:84});mqOk=1;$('mq').classList.toggle('on',st==='menu');$('qr').style.display='block';$('qu').innerHTML=esc(txt||url).replace(/\//g,'/<wbr>')}
+function showJoin(url,txt){/* QR-Baustein fehlte beim Laden (kurz kein Internet): Adresse schon zeigen, Baustein nachladen */if(typeof QRCode==='undefined'){$('qu').textContent=txt||url;const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';s.onload=()=>showJoin(url,txt);s.onerror=()=>{s.remove();setTimeout(()=>showJoin(url,txt),4000)};document.head.appendChild(s);return}
+ $('qr').innerHTML='';$('mqc').innerHTML='';new QRCode($('qr'),{text:url,width:150,height:150});new QRCode($('mqc'),{text:url,width:84,height:84});mqOk=1;$('mq').classList.toggle('on',st==='menu');$('qr').style.display='block';$('qu').innerHTML=esc(txt||url).replace(/\//g,'/<wbr>')}
 function srvStart(j){SRV=1;const es=new EventSource('/events');es.onmessage=e=>{try{onMsg(JSON.parse(e.data))}catch(_){}};showJoin(j.url)}
 function newRoom(){let c='';for(let i=0;i<4;i++)c+=RA[Math.random()*RA.length|0];try{localStorage.apRoom=c}catch(_){}return c}
 function padUrl(code){return (/github\.io$/.test(location.hostname)?new URL('pad.html',location.href).href:GHPAD)+'?room='+code}
 function peerStart(){if(typeof Peer!=='undefined')return peerOpen();
- $('qu').textContent=TX_UI.connecting;const s=document.createElement('script');s.src=PJS;s.onload=()=>peerOpen();s.onerror=()=>{$('qu').textContent=TX_UI.quNoNet};document.head.appendChild(s)}
+ if($('qu').textContent!==TX_UI.quNoNet)$('qu').textContent=TX_UI.connecting;const s=document.createElement('script');s.src=PJS;s.onload=()=>peerOpen();s.onerror=()=>{s.remove();$('qu').textContent=TX_UI.quNoNet;peerLater(peerStart,4000)};document.head.appendChild(s)}
 function peerLater(f,ms){clearTimeout(pTmr);pTmr=setTimeout(f,ms)}
 function peerOpen(){let code='';try{code=localStorage.apRoom||''}catch(_){}if(!/^[A-Z2-9]{4}$/.test(code))code=newRoom();ROOM=code;
  const pr=new Peer('arcadeparty-'+code.toLowerCase(),{debug:0});PEER=pr;
