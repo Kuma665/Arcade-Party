@@ -320,7 +320,7 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-12-31e';
+var VER='v2026-12-31f';
 /* faire Reihenfolge auslosen (sort mit Zufall bevorzugt die vorderen Plätze, gemessen): mischt die Liste selbst und gibt sie zurück */
 function misch(a){for(let i=a.length;i>1;){const j=Math.random()*i--|0,z=a[i];a[i]=a[j];a[j]=z}return a}
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Gleich geht es weiter · alle {A} = sofort',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boCtl:'◀ ▶ laufen · {A} springen · {B} schlagen: Bomben zurückhauen!',
@@ -431,7 +431,7 @@ const tipIdx=p=>{const c=tipCand();let i=TIP.sel[p.id];if(i==null||i>=c.length)i
 function trsTxt(){if(!T)return;const H=tipHum();$('trs').innerHTML=TX_UI.trsA+T.cd+TX_UI.trsB+H.filter(p=>TIP.pick[p.id]!=null).length+'/'+H.length+apKx(TX.trs)}
 function tipRender(){if(!T||st!=='trn')return;const c=tipCand();$('trp').innerHTML=tipHum().map(p=>{const t=c[tipIdx(p)],ok=TIP.pick[p.id]!=null;return `<span class="${ok?'ok':''}" style="--c:${COL[p.co]}">${esc(p.name)} → ${esc(t?t.name:'?')}${ok?' ✔':''}</span>`}).join('');trsTxt()}
 function tipIn(p,dn){if(p.id.startsWith('bot'))return;
- /* B ohne Tipp: zweimal drücken beendet das Turnier */if(dn(8)&&TIP.pick[p.id]==null){const n=Date.now(),b=$('trE');if(n<(T.qT||0))return tourCancel();T.qT=n+3000;b.innerHTML=apKx(TX_UI.tourSure);b.classList.add('lbf');beep(cfgG.sfx,0,440);const t=T.qT;setTimeout(()=>{if(!T||T.qT===t){b.innerHTML=apKx(TX_UI.tourEnd);b.classList.remove('lbf')}},3000);return}
+ /* B ohne Tipp: zweimal drücken beendet das Turnier (beide Male dieselbe Person, sonst reichte je ein Druck von zwei Leuten) */if(dn(8)&&TIP.pick[p.id]==null){const n=Date.now(),b=$('trE');if(n<(T.qT||0)&&T.qP===p.id)return tourCancel();T.qT=n+3000;T.qP=p.id;b.innerHTML=apKx(TX_UI.tourSure);b.classList.add('lbf');beep(cfgG.sfx,0,440);const t=T.qT;setTimeout(()=>{if(!T||T.qT===t){b.innerHTML=apKx(TX_UI.tourEnd);b.classList.remove('lbf')}},3000);return}
  const c=tipCand();if(!c.length)return;
  if(TIP.pick[p.id]!=null){if(dn(8))delete TIP.pick[p.id];else return}
  else if(dn(1)||dn(32))TIP.sel[p.id]=(tipIdx(p)+c.length-1)%c.length;
