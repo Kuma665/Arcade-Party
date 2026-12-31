@@ -322,7 +322,7 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-12-31i';
+var VER='v2026-12-31j';
 /* faire Reihenfolge auslosen (sort mit Zufall bevorzugt die vorderen Plätze, gemessen): mischt die Liste selbst und gibt sie zurück */
 function misch(a){for(let i=a.length;i>1;){const j=Math.random()*i--|0,z=a[i];a[i]=a[j];a[j]=z}return a}
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Gleich geht es weiter · alle {A} = sofort',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boCtl:'◀ ▶ laufen · {A} springen · {B} schlagen: Bomben zurückhauen!',
@@ -1008,14 +1008,19 @@ function checkReady(){const l=list();if(st==='lobby'&&l.length&&l.every(p=>p.rd)
 
 /* Verlassen: Bit 15 am Handy = "bin weg". Solange es gesetzt ist, wird der Spieler entfernt bzw. nicht neu angelegt. */
 const LEFTP={},LEFTT={},GPOFF={},gpt={};
+/* Platz merken: ausgefallene Spieler (Controller aus, Handy über 30 s still) werden aufgehoben und beim Wiederkommen als derselbe Spieler eingesetzt: Punkte, Platz, Farbe, Figur, Team.
+   Controller nur 10 Minuten, denn der Browser kennt nur ihre Steckplatz-Nummer. Wer selbst geht (leaveP), wird nicht aufgehoben */
+const WEG={};function wegMerk(id){const p=P[id];if(p){p.b=0;p.rb=0;p.rd=false;WEG[id]={p,t:Date.now()}}}
+function wegHol(m){const w=WEG[m.id];if(!w)return null;delete WEG[m.id];if(/^gp/.test(m.id)&&Date.now()-w.t>6e5)return null;const p=w.p,L=list(),u=L.map(x=>x.slot);if(u.includes(p.slot))p.slot=[0,1,2,3,4,5,6,7].find(i=>!u.includes(i));
+ P[m.id]=p;if(L.some(q=>q.co===p.co))p.co=freeCo(p.co,1,p);if(!L.some(q=>q.tm)&&st==='lobby')p.tm=0;p.seen=Date.now();p.eo=((m.b|0)>>8)&63;p.lk0=undefined;p.lz=0;return p}
 function leaveP(id){const p=P[id];if(!p||st!=='lobby'||cdT||(ned&&ned.id===id))return;
- LEFTP[id]=p.pts;
+ LEFTP[id]=p.pts;delete WEG[id];
  if(!fixed(id))sendPad(id,{lf:1});
  if(/^gp/.test(id))GPOFF[id]=1;
  delete P[id];if(BK===id)bkNo();leaveSnd();render();push();checkReady()}
 function onMsg(m){if(m&&m.b&&typeof m.id==='string'&&!/^bot/.test(m.id))apKindSet(apKindOf(m.id));let p=P[m.id];
  if(((m.b|0)&32768)&&!fixed(m.id)){if(p)leaveP(m.id);return}
- if(!p){const used=list().map(x=>x.slot),slot=[0,1,2,3,4,5,6,7].find(i=>!used.includes(i));if(slot===undefined)return;
+ if(!p){const used=list().map(x=>x.slot),slot=[0,1,2,3,4,5,6,7].find(i=>!used.includes(i));if(slot===undefined)return;if(wegHol(m)){joinSnd();render();push();return}
   p=P[m.id]={id:m.id,slot,name:nameFor(m),pts:LEFTP[m.id]||0,b:0,rd:false,seen:Date.now(),taps:0,ch:slot,hat:-1,co:freeCo(slot),eo:((m.b|0)>>8)&63,tm:list().some(q=>q.tm)&&LEFTT[m.id]||0};restoreLook(p);joinSnd();render();push();return}
  if(!fixed(p.id))p.stA=m.an>=0&&m.an<32?m.an*Math.PI/16:null; /* Handy-Stick: 32 Richtungen, sonst null */
  const old=p.b;{let nb=m.b|0;if(fixed(p.id)){const r=nb,o=p.rb||0;p.rb=r;nb=wheelStep(p,r,o)?0:r&~256}p.b=nb}p.seen=Date.now();if(m.name&&m.name!==p.name&&!fixed(m.id)){p.name=m.name;saveLook(p);render()}
@@ -1338,7 +1343,7 @@ function padData(c,m){if(!m||typeof m!=='object')return;if(m.pg!=null)try{c.send
  if(m.b!=null)onMsg({id:m.id,name:String(m.name||'').slice(0,10),b:m.b|0,an:m.an==null?-1:m.an|0})}
 {if(location.protocol.startsWith('http'))fetch('/info',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(!j||!j.url)throw 0;srvStart(j)}).catch(peerStart);else peerStart()
 }
-setInterval(()=>{let ch=false;for(const id in P)if(!fixed(id)&&Date.now()-P[id].seen>30000&&st!=='demo'&&st!=='bm'&&st!=='sm'&&st!=='rc'&&st!=='fk'&&st!=='tk'&&st!=='ka'&&st!=='pu'&&st!=='dg'&&st!=='ri'&&st!=='bu'&&st!=='sz'&&st!=='gf'&&st!=='kk'&&st!=='ss'&&st!=='nw'&&st!=='uc'){LEFTP[id]=P[id].pts;LEFTT[id]=P[id].tm;delete P[id];ch=true}if(ch){leaveSnd();render();checkReady()}},2000);
+setInterval(()=>{let ch=false;for(const id in P)if(!fixed(id)&&Date.now()-P[id].seen>30000&&st!=='demo'&&st!=='bm'&&st!=='sm'&&st!=='rc'&&st!=='fk'&&st!=='tk'&&st!=='ka'&&st!=='pu'&&st!=='dg'&&st!=='ri'&&st!=='bu'&&st!=='sz'&&st!=='gf'&&st!=='kk'&&st!=='ss'&&st!=='nw'&&st!=='uc'){LEFTP[id]=P[id].pts;LEFTT[id]=P[id].tm;wegMerk(id);delete P[id];ch=true}if(ch){leaveSnd();render();checkReady()}},2000);
 /* ===== Grundausstattung (wie in den anderen Spielen): Ton aus beim Verlassen, Stumm-Knopf, Fehleranzeige, Wake Lock,
    Zurück-Taste, Vollbild, Dreh-Hinweis, Mauszeiger ausblenden, Version + Credits. Texte zentral in TX.
    var statt let/const: pollPads() und push1() laufen schon, bevor dieser Block erreicht ist. ===== */
@@ -1490,7 +1495,7 @@ function pollPads(){if(!apGpOk()){requestAnimationFrame(pollPads);return}const g
  requestAnimationFrame(pollPads)}
 pollPads();
 addEventListener('blur',()=>{const g=GS[st];if(g&&g.blur)g.blur()});
-addEventListener('gamepaddisconnected',e=>{apPause();const id='gp'+e.gamepad.index;delete P[id];delete gpb[id];leaveSnd();render()});
+addEventListener('gamepaddisconnected',e=>{apPause();const id='gp'+e.gamepad.index;wegMerk(id);delete P[id];delete gpb[id];leaveSnd();render()});
 const KB={ArrowLeft:1,ArrowRight:2,ArrowUp:32,ArrowDown:64,Backspace:8,Escape:8,c:128,C:128,Enter:4,' ':4,e:256,E:256,g:512,G:512};
 addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT')return;{const g=GS[st];if(g&&/^(Escape|p|P)$/.test(e.key)&&g.pauseKey(e.repeat)){e.preventDefault();return}}if(e.key==='t'||e.key==='T'||e.key==='+'){addBot();return}if(e.key==='-'){removeBot();return}if(/^h$/i.test(e.key)&&P.kb&&st==='lobby'&&!e.repeat){hfTog(P.kb);return}if((e.key==='n'||e.key==='N')&&P.kb&&st==='lobby'){e.preventDefault();const i=document.querySelector('.nmi[data-id="kb"]');if(i){i.focus();i.select()}return}if(KB[e.key]){e.preventDefault();if(!e.repeat)onMsg({id:'kb',name:'Tastatur',b:(kb|=KB[e.key])|tb})}});
 function fKey(e,d){if(d&&!e.repeat&&(e.key==='m'||e.key==='M')&&!apInGame())apMute();if(!P.kb||!KB[e.key])return;if(d&&e.repeat)return;onMsg({id:'kb',name:'Tastatur',b:(d?(kb|=KB[e.key]):(kb&=~KB[e.key]))|tb})}
