@@ -84,7 +84,7 @@ ol li,#hs ol li{border:calc(2*var(--u,1px)) solid color-mix(in srgb,var(--c) 75%
 .sw{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:-1px;box-shadow:0 0 0 2px #ffffff55}
 .sl.rd .cr{visibility:hidden}
 .rb{max-width:98%;overflow:hidden;text-overflow:ellipsis;margin-top:6px;padding:5px 16px;font-size:18px;border:2px solid #ffffff55;border-radius:999px;background:#ffffff1f;color:var(--tx);white-space:nowrap}.rb:hover{background:#ffffff38}.rb.ok{background:#3ddc6a;border-color:#3ddc6a;color:#06210f}.rb.ed{font-size:13px;padding:7px 8px}
-#legend{text-align:center;line-height:1.35;color:var(--tx);font-size:25px;font-weight:700}#legend small{font-weight:500}#legend small{display:block;font-size:14px}
+#legend .wa{display:inline-block;padding:3px 24px;border:3px solid #ffe14a;border-radius:999px;background:#1a0b3a;color:#fff}#legend .wa b{color:#ffe14a;display:inline-block;min-width:1.2em}#legend{text-align:center;line-height:1.35;color:var(--tx);font-size:25px;font-weight:700}#legend small{font-weight:500}#legend small{display:block;font-size:14px}
 .av{width:58px;height:58px;border-radius:50% 50% 42% 42%;background:var(--c);margin:0 auto 6px;position:relative}
 .av::before,.av::after{content:'';position:absolute;top:21px;width:12px;height:15px;background:#fff;border-radius:50%;box-shadow:inset 0 -5px 0 #1a1030}
 .av::before{left:12px}.av::after{right:12px}
@@ -322,7 +322,7 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-12-31j';
+var VER='v2026-12-31k';
 /* faire Reihenfolge auslosen (sort mit Zufall bevorzugt die vorderen Plätze, gemessen): mischt die Liste selbst und gibt sie zurück */
 function misch(a){for(let i=a.length;i>1;){const j=Math.random()*i--|0,z=a[i];a[i]=a[j];a[j]=z}return a}
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Gleich geht es weiter · alle {A} = sofort',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boCtl:'◀ ▶ laufen · {A} springen · {B} schlagen: Bomben zurückhauen!',
@@ -348,7 +348,7 @@ Object.assign(TX_UI,{teamN:['Team Rot','Team Blau','Team Grün','Team Gelb'],gHs
  abz:{g0:['Seebär','Überlebe The Flood'],g1:['Sprengmeister','Gewinne Bomben-Chaos'],g2:['Yokozuna','Gewinne in der Sumo-Arena'],g3:['Flitzer','Gewinne das Hindernisrennen'],g4:['Drachenbändiger','Besiegt einen Boss'],g5:['Malermeister','Gewinne Farbkrieg'],g6:['Panzerknacker','Gewinne Panzerchen'],g7:['Heiße Hände','Gewinne Heiße Kartoffel'],g13:['Eisprinz','Gewinne Puck-Chaos'],g14:['Phantom','Gewinne Doppelgänger'],g16:['Riesenschreck','Gewinne Riesenalarm'],g17:['Fangkünstler','Gewinne Bumerang-Kampf'],g23:["Muskelprotz","Gewinne Umzugs-Chaos"],g22:["Meisterdieb","Gewinne Nachtwächter"],g21:["Hüpfheld","Gewinne Seilsprung"],g20:["Kreidekönig","Gewinne Kreidekurven"],g19:["Lochmeister","Gewinne Lochjagd"],g18:["Eisklotz","Gewinne Stopptanz"],r1:['Dabei!','Spiele deine erste Runde'],r25:['Stammgast','Spiele 25 Runden'],r100:['Partylöwe','Spiele 100 Runden'],s5:['Siegertyp','Gewinne 5 Runden'],s25:['Champion','Gewinne 25 Runden'],sr3:['Lauf','Gewinne 3 Runden hintereinander'],tn:['Pokalsieger','Gewinne ein Turnier'],tn5:['Turnierlegende','Gewinne 5 Turniere'],all:['Entdecker','Spiele jedes Spiel einmal'],k50:['Volltreffer','Schaffe 50 Treffer'],d30:['Stehaufmännchen','Geh 30-mal zu Boden'],tm:['Dream-Team','Gewinne 5 Runden im Team'],t3:['Hellseher','Tippe 3-mal den Sieger'],nt:['Nachteule','Spiele nach 22 Uhr']},gFig:['Figuren','Andere Figur, Farbe oder Hut','🎭'],gTour:['Turnier','Mehrere Spiele am Stück','🏅'],
  noOpp:' · noch kein Gegner',trsA:'Start in ',trsB:' s · 🔮 Tipps ',tipOk:'🔮 Richtig getippt: ',tipTm:' (+1 fürs Team)',tipNone:'🔮 Niemand hat richtig getippt',rain:' · Regen',noRain:' · ohne Regen',
  nmTouch:'Touch',nmKb:'Tastatur',nmGp:'Controller ',errFig:'Die Figuren konnten nicht geladen werden. Drücke F12 und schau im Konsolen-Tab nach roten Fehlern.',bkQ:': Zurück zur Charakterauswahl?',
- noHat:'kein Hut',rdDone:' OK · ',rdAbort:' Nein',rdOk:'✔ Bereit!',rdAsk:'Bereit? ',lobE:'Wer spielt mit?',lobS:'Handy: QR-Code scannen · Controller oder Tastatur: Taste drücken',
+ noHat:'kein Hut',rdDone:' OK · ',rdAbort:' Nein',rdOk:'✔ Bereit!',rdAsk:'Bereit? ',waA:'Alle warten auf Spieler ',waB:' · Start ohne ',waC:' in ',waU:' und ',waD:'Spielst du mit? Drück eine beliebige Taste!',lobE:'Wer spielt mit?',lobS:'Handy: QR-Code scannen · Controller oder Tastatur: Taste drücken',
  tourWin:'Wer nach allen Runden die meisten Punkte hat, gewinnt das Turnier.',recFor:'🏆 Rekord für diese Einstellung: ',noRec:'Noch kein Rekord für diese Einstellung',tqA:'Teams ungleich: ',tqB:' – trotzdem starten?',
  lostA:'Verbindung verloren: ',lostB:'. Das Handy verbindet sich von selbst wieder.',pby:' hat pausiert',newRec:'Neuer Rekord!',rec:'Rekord: ',round:'Runde ',of:' von ',
  flNoSrv:'The Flood wurde vom Server nicht geliefert. Beende den Server (Strg+C), nimm die neue server.js und starte „node server.js“ neu. Prüfe, dass flood.html im selben Ordner liegt.',flErrA:'The Flood konnte nicht gestartet werden: ',flErrB:'. Öffne die Seite über http://localhost:3000 (nicht per Doppelklick) und prüfe, ob flood.html im Ordner liegt.',
@@ -512,7 +512,7 @@ function fixCols(){const rs=resv(),vis=x=>true,L=list();let ch=false;
 const gpKind=g=>/054c|sony|dualshock|dualsense|playstation|wireless controller/i.test(g.id)?'ps':'xbox';
 const gpOf=id=>{const gs=navigator.getGamepads?navigator.getGamepads():[];return gs[+id.slice(2)]};
 function keysOf(p){if(p.id==='kb')return TOUCHDEV?{r:'A',f:'B',b:'◀'}:{r:'Enter',f:'⌫',b:'C'};if(p.id.startsWith('gp')){const g=gpOf(p.id);return g&&gpKind(g)==='ps'?{r:'✕',f:'○',b:'□'}:{r:'A',f:'B',b:'X'}}return{r:'A',f:'B',b:'C'}}
-function legend(){$('legend').innerHTML=apKx(LB?TX_UI.lgBar:TX_UI.lgMain)+'<small>'+apKx(TX_UI.lgMore)+'</small>'}
+function legend(){const w=waTxt();if(w){$('legend').innerHTML=w;return}$('legend').innerHTML=apKx(LB?TX_UI.lgBar:TX_UI.lgMain)+'<small>'+apKx(TX_UI.lgMore)+'</small>'}
 addEventListener('gamepadconnected',()=>{try{render()}catch(e){}});
 const ld=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return{}}};
 const LOOK=ld('pa_look');
@@ -616,7 +616,7 @@ function lobSlots(l){const now=performance.now(),n=l.length;$('slots').className
 /* „Wer bin ich?“: bei jedem Druck hüpft die eigene Figur und ihre Nummer wird kurz groß. Direkt am Element, damit die Lobby dafür nicht neu gebaut wird */
 function werHops(p){const v=document.querySelector('#slots .pv[data-id="'+CSS.escape(p.id)+'"]'),s=v&&v.parentNode;if(!s||performance.now()-(p.aT||0)<(p.aN==='lbN'?750:250))return;p.aN='lbH';p.aT=performance.now();s.className='';s.style.animationDelay='0ms';void s.offsetWidth;s.className='lbH';const n=s.closest('.sl').querySelector('.nr');if(n&&n.animate)n.animate([{transform:'none'},{transform:'scale(1.9)',offset:.35},{transform:'none'}],{duration:420,easing:'ease-out'})}
 let HRW=0;const tmAn=()=>list().some(p=>p.tm);
-function lzCh(id,z,d){const p=P[id];if(!p||lk(p))return;p.lz=z;if(z===2&&tmAn()){if(!p.tm)p.tm=d>0?0:5;else if(p.tm+d<1||p.tm+d>4)p.tm=d>0?0:5;return cycTm(id,d)}beep(cfgG.sfx*.4,0,587);cyc(id,['ch','hat','co'][z],d)}
+function lzCh(id,z,d){const p=P[id];if(!p||lk(p))return;p.inT=Date.now();p.lz=z;if(z===2&&tmAn()){if(!p.tm)p.tm=d>0?0:5;else if(p.tm+d<1||p.tm+d>4)p.tm=d>0?0:5;return cycTm(id,d)}beep(cfgG.sfx*.4,0,587);cyc(id,['ch','hat','co'][z],d)}
 function lzGo(p,d){const z=(p.lz|0)+d;if(z<0)return;if(z>2)return HRW?0:lbAuf(p);p.lz=z;beep(cfgG.sfx*.4,0,440);render();push1(p)}
 /* reihum eine Figur neu zeichnen (Blinzeln) */
 let lbB=0;setInterval(()=>{const b=st==='lobby'?'slots':st==='res'?'rl':st==='tfin'?'tfl':'';if(!b||apQ<2)return;const c=$(b).querySelectorAll('canvas.pv'),e=c[lbB++%(c.length||1)],p=e&&P[e.dataset.id];if(p)drawPv(e,p)},110);
@@ -1012,18 +1012,29 @@ const LEFTP={},LEFTT={},GPOFF={},gpt={};
    Controller nur 10 Minuten, denn der Browser kennt nur ihre Steckplatz-Nummer. Wer selbst geht (leaveP), wird nicht aufgehoben */
 const WEG={};function wegMerk(id){const p=P[id];if(p){p.b=0;p.rb=0;p.rd=false;WEG[id]={p,t:Date.now()}}}
 function wegHol(m){const w=WEG[m.id];if(!w)return null;delete WEG[m.id];if(/^gp/.test(m.id)&&Date.now()-w.t>6e5)return null;const p=w.p,L=list(),u=L.map(x=>x.slot);if(u.includes(p.slot))p.slot=[0,1,2,3,4,5,6,7].find(i=>!u.includes(i));
- P[m.id]=p;if(L.some(q=>q.co===p.co))p.co=freeCo(p.co,1,p);if(!L.some(q=>q.tm)&&st==='lobby')p.tm=0;p.seen=Date.now();p.eo=((m.b|0)>>8)&63;p.lk0=undefined;p.lz=0;return p}
+ P[m.id]=p;if(L.some(q=>q.co===p.co))p.co=freeCo(p.co,1,p);if(!L.some(q=>q.tm)&&st==='lobby')p.tm=0;p.seen=Date.now();p.eo=((m.b|0)>>8)&63;p.lk0=undefined;p.lz=0;p.inT=Date.now();return p}
 function leaveP(id){const p=P[id];if(!p||st!=='lobby'||cdT||(ned&&ned.id===id))return;
  LEFTP[id]=p.pts;delete WEG[id];
  if(!fixed(id))sendPad(id,{lf:1});
  if(/^gp/.test(id))GPOFF[id]=1;
  delete P[id];if(BK===id)bkNo();leaveSnd();render();push();checkReady()}
+/* Niemand blockiert den Start: Sind alle anderen bereit und wer fehlt, drückt WA_RUH ms lang nichts, läuft sichtbar ein Countdown (WA_CD ms). Danach geht es ohne diese Spieler los.
+   Jeder Druck von ihnen bricht ab. Sie kommen später mit Punkten und Figur zurück (WEG). Beim Namen-Tippen, in der Knopfleiste und in Dialogen steht die Uhr */
+const WA_RUH=15000,WA_CD=10000,AUS={};let waT=0,waN=0,waL=[];
+function waTxt(){if(!waN)return '';const z=waL.map(p=>p.slot+1),t=z.length>1?z.slice(0,-1).join(', ')+TX_UI.waU+z[z.length-1]:''+z[0];return '<span class="wa">'+TX_UI.waA+t+TX_UI.waB+t+TX_UI.waC+'<b>'+waN+'</b></span><small>'+TX_UI.waD+'</small>'}
+function waRaus(p){const id=p.id;AUS[id]=Date.now();leaveP(id);if(!P[id]){p.b=0;p.rb=0;p.rd=false;WEG[id]={p,t:Date.now()}}}
+function waTick(){const n=Date.now(),H=list().filter(p=>!p.id.startsWith('bot')),W=H.filter(p=>!p.rd),a=document.activeElement;let z=0;
+ if(st==='lobby'&&!cdT&&!ned&&!LB&&W.length&&W.length<H.length&&$('tq').style.display!=='flex'&&!(a&&a.classList.contains('nmi'))){if(!waT)waT=n;z=Math.ceil((Math.max(waT,...W.map(p=>p.inT||0))+WA_RUH+WA_CD-n)/1000);
+  if(z<=0){waN=0;waT=0;waL=[];W.forEach(waRaus);legend();return}if(z>WA_CD/1000)z=0}else waT=0;
+ if(z&&!waN)W.forEach(p=>padBuzz(p,'good'));if(z!==waN){waN=z;waL=W;if(z)beep(cfgG.sfx*.5,0,523);if(st==='lobby')legend()}}
+setInterval(waTick,250);
 function onMsg(m){if(m&&m.b&&typeof m.id==='string'&&!/^bot/.test(m.id))apKindSet(apKindOf(m.id));let p=P[m.id];
  if(((m.b|0)&32768)&&!fixed(m.id)){if(p)leaveP(m.id);return}
- if(!p){const used=list().map(x=>x.slot),slot=[0,1,2,3,4,5,6,7].find(i=>!used.includes(i));if(slot===undefined)return;if(wegHol(m)){joinSnd();render();push();return}
-  p=P[m.id]={id:m.id,slot,name:nameFor(m),pts:LEFTP[m.id]||0,b:0,rd:false,seen:Date.now(),taps:0,ch:slot,hat:-1,co:freeCo(slot),eo:((m.b|0)>>8)&63,tm:list().some(q=>q.tm)&&LEFTT[m.id]||0};restoreLook(p);joinSnd();render();push();return}
+ if(!p){const used=list().map(x=>x.slot),slot=[0,1,2,3,4,5,6,7].find(i=>!used.includes(i));if(slot===undefined)return;if(AUS[m.id]){if(Date.now()-AUS[m.id]<3000&&!(m.b&255))return;delete AUS[m.id]}if(wegHol(m)){joinSnd();render();push();return}
+  p=P[m.id]={id:m.id,slot,name:nameFor(m),pts:LEFTP[m.id]||0,b:0,rd:false,seen:Date.now(),taps:0,ch:slot,hat:-1,co:freeCo(slot),eo:((m.b|0)>>8)&63,tm:list().some(q=>q.tm)&&LEFTT[m.id]||0};p.inT=Date.now();restoreLook(p);joinSnd();render();push();return}
  if(!fixed(p.id))p.stA=m.an>=0&&m.an<32?m.an*Math.PI/16:null; /* Handy-Stick: 32 Richtungen, sonst null */
  const old=p.b;{let nb=m.b|0;if(fixed(p.id)){const r=nb,o=p.rb||0;p.rb=r;nb=wheelStep(p,r,o)?0:r&~256}p.b=nb}p.seen=Date.now();if(m.name&&m.name!==p.name&&!fixed(m.id)){p.name=m.name;saveLook(p);render()}
+ if(p.b!==old)p.inT=Date.now();
  const dn=k=>(p.b&k)&&!(old&k);
  if(ZL.on){if(dn(4)||dn(8)||dn(16)||dn(128))zlEnde();return}
  if(dn(99))p.hrT=apInGame()?0:Date.now()+400;
