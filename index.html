@@ -63,6 +63,8 @@ ol li,#hs ol li{border:calc(2*var(--u,1px)) solid color-mix(in srgb,var(--c) 75%
 .sl>*{position:relative}
 .sl .nm,.sl .nmi,.sl .nme{max-width:94%;padding:2px 14px;border-radius:999px;background:#0b0820b0;border:2px solid var(--c);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25;z-index:2}
 .sl .nmi{width:86%}
+/* Platznummer vor dem Namen: weiß statt Spielerfarbe, damit sie nie mit Team- oder Spielerfarbe verwechselt wird */
+.sl .nz{display:flex;align-items:center;justify-content:center;gap:3px;width:98%;z-index:2}.sl .nz>*{min-width:0;margin:0;box-sizing:border-box}.sl .nz .nmi{flex:1;width:auto;max-width:none;padding:2px 6px}.sl .nz .nm,.sl .nz .nme{max-width:none}.sl .nr{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;color:#1a0b3a;box-shadow:0 0 0 3px #1a0b3a;font:400 22px/34px Bungee,Impact,sans-serif;text-align:center}.n7 .sl .nr{width:30px;height:30px;font-size:19px;line-height:30px}.n7 .sl .nz .nm,.n7 .sl .nz .nmi,.n7 .sl .nz .nme{padding:2px 7px}
 .fg{position:relative;width:var(--f);height:calc(var(--f)*1.278);margin:-4px 0 calc(var(--f)*-.06)}
 .fg::before{content:'';position:absolute;left:6%;right:6%;top:75%;height:17%;border-radius:50%;background:color-mix(in srgb,var(--c) 70%,#fff);box-shadow:0 6px 0 color-mix(in srgb,var(--c) 55%,#12072f)}
 .sl.rd .fg::before{box-shadow:0 6px 0 color-mix(in srgb,var(--c) 55%,#12072f),0 0 34px var(--c)}
@@ -320,7 +322,7 @@ body.apmenu #tp{display:none}
 <iframe id="fl" allow="autoplay *; gamepad *"></iframe>
 <script>
 /* Texte zentral (für späteres Englisch): TX (Grundausstattung, Hinweise) + TX_UI (Menüs, Spielnamen) */
-var VER='v2026-12-31h';
+var VER='v2026-12-31i';
 /* faire Reihenfolge auslosen (sort mit Zufall bevorzugt die vorderen Plätze, gemessen): mischt die Liste selbst und gibt sie zurück */
 function misch(a){for(let i=a.length;i>1;){const j=Math.random()*i--|0,z=a[i];a[i]=a[j];a[j]=z}return a}
 var TX={gfxL:'Grafik',gfx:['Auto','Niedrig','Mittel','Hoch'],hOk:'{A} OK · {B} Zurück',hPz:'{A} Wählen · {B} Weiterspielen',hcOk:'Alle drücken {A}, wenn sie die Steuerung kennen',bkYes:'Ja, zurück · {A}',bkNo:'Nein · {B}',rmA:'↻ Nochmal · {A}',rmB:'Menü · {B}',tfin:'Zurück zum Menü in ein paar Sekunden · {A}',resT:'Gleich geht es weiter · alle {A} = sofort',resV:'Abstimmung: {A} = nochmal · {B} = Menü · es zählt die Mehrheit',rsq:'Wirklich neu starten? · {A}',trs:' · ◀ ▶ wählen · {A} bestätigen',boCtl:'◀ ▶ laufen · {A} springen · {B} schlagen: Bomben zurückhauen!',
@@ -404,7 +406,7 @@ function wheelStep(p,r,o){const dn=k=>(r&k)&&!(o&k);
  const m=r&99;
  if(m&~p.wh.lm&&!(p.id.startsWith('gp')&&gpx(p.id)>.36)){const dx=(m&2?1:0)-(m&1?1:0),dy=(m&64?1:0)-(m&32?1:0);if(dx||dy){p.wh.sel=Math.round(Math.atan2(dx,-dy)/(Math.PI/4)+8)%8;renderEw()}}
  p.wh.lm=m;return 1}
-function emoIn(p,m){if(fixed(p.id))return;const e=((m.b|0)>>8)&63;if(e===p.eo)return;p.eo=e;const k=e&31;if(!k)return;if(emoGate(p))emoFire(p,EMOS[k-1])}
+function emoIn(p,m){if(fixed(p.id))return;const e=((m.b|0)>>8)&63;if(e===p.eo)return;p.eo=e;const k=e&31;if(!k)return;if(emoGate(p))emoFire(p,EMOS[k-1]);if(st==='lobby'){werHops(p);padBuzz(p,'pick')}}
 GAMES.push(TX_UI.gHs);GAMES.push(TX_UI.gTour);GAMES.push(TX_UI.gFig);GAMES.push(TX_UI.gPu);GAMES[13].opts=TX_UI.opts[13];GAMES.push(TX_UI.gDg);GAMES[14].opts=TX_UI.opts[14];GAMES.push(TX_UI.gAlb);GAMES.push(TX_UI.gRi);GAMES[16].opts=TX_UI.opts[16];GAMES.push(TX_UI.gBu);GAMES[17].opts=TX_UI.opts[17];GAMES.push(TX_UI.gSz);GAMES[18].opts=TX_UI.opts[18];GAMES.push(TX_UI.gGf);GAMES[19].opts=TX_UI.opts[19];GAMES.push(TX_UI.gKk);GAMES[20].opts=TX_UI.opts[20];GAMES.push(TX_UI.gSs);GAMES[21].opts=TX_UI.opts[21];GAMES.push(TX_UI.gNw);GAMES[22].opts=TX_UI.opts[22];GAMES.push(TX_UI.gUc);GAMES[23].opts=TX_UI.opts[23];GAMES[11].opts=TX_UI.opts[11];gset[11]=Object.assign({n:1,pool:0},gset[11]||{});
 /* Spielbare Spiele (Zufall, Turnier „Alle Spiele“) und Turnier-Hauptspiele. Neues Spiel: Platz in TX_UI.games (7 ist der letzte freie gewesen) oder GAMES.push ab 13 belegen und hier eintragen. Menü: MROW = Spielkarten + Nebenleiste; neues Spiel braucht dazu GCOL und eine Szene in MSC */
 /* Reihenfolge im Menü und in der Bestenliste nach Art (Namen: TX_UI.gGr) */
@@ -604,13 +606,15 @@ function lobSlots(l){const now=performance.now(),n=l.length;$('slots').className
  $('slots').innerHTML=(n?'':`<div class="lbE">${TX_UI.lobE}<small>${TX_UI.lobS}</small></div>`)+[0,1,2,3,4,5,6,7].map(i=>{const p=l.find(x=>x.slot===i);if(!p)return '<div class="fr">+</div>';
   const k=[p.ch,p.hat,p.co].join();if(p.lk0!==k){p.aN=p.lk0===undefined?'lbN':'lbH';p.aT=now;p.lk0=k}
   const L=lk(p),K=keysOf(p),ed=ned&&ned.id===p.id,id=p.id,e=now-(p.aT||0),an=e<750?`class="${p.aN}" style="animation-delay:-${e|0}ms"`:'';
-  return `<div class="sl in ${p.rd?'rd':''}" style="--c:${pcol(p)}">${p.crown?'<span class="cw">👑</span>':''}${p.id.startsWith('bot')?'':`<button class="ab hf ${p.hf?'an':''}" onclick="hfTog(P['${id}'])" aria-label="${TX_UI.kid}" title="${TX_UI.kid}">🍀</button>`}<button class="ab lv" onclick="leaveP('${id}')" aria-label="${TX_UI.aRem}" title="${TX_UI.aRem}">✕</button>${ed?nedHtml(p)+'<div class="nmh">'+TX_UI.hatEdit+'</div>':/^(kb|gp)/.test(id)?`<input class="nmi" data-id="${id}" maxlength="16" value="${esc(p.name)}" oninput="nmIn('${id}',this.value)" onchange="nmDone('${id}')" onkeydown="if(event.key==='Enter')this.blur()" aria-label="${TX_UI.aName}"><div class="nmh nmt">${id==='kb'?TOUCHDEV?'':TX_UI.hzKb:TX_UI.hzGp}</div>`:`<div class="nm">${esc(p.name)}</div>`}<div class="fg"><span ${an}><canvas class="pv" width="288" height="368" data-id="${id}" style="animation-delay:-${(now+i*330)%2200|0}ms"></canvas></span></div>`
+  return `<div class="sl in ${p.rd?'rd':''}" style="--c:${pcol(p)}">${p.crown?'<span class="cw">👑</span>':''}${p.id.startsWith('bot')?'':`<button class="ab hf ${p.hf?'an':''}" onclick="hfTog(P['${id}'])" aria-label="${TX_UI.kid}" title="${TX_UI.kid}">🍀</button>`}<button class="ab lv" onclick="leaveP('${id}')" aria-label="${TX_UI.aRem}" title="${TX_UI.aRem}">✕</button><div class="nz"><b class="nr">${i+1}</b>${ed?nedHtml(p)+'</div><div class="nmh">'+TX_UI.hatEdit+'</div>':/^(kb|gp)/.test(id)?`<input class="nmi" data-id="${id}" maxlength="16" value="${esc(p.name)}" oninput="nmIn('${id}',this.value)" onchange="nmDone('${id}')" onkeydown="if(event.key==='Enter')this.blur()" aria-label="${TX_UI.aName}"></div><div class="nmh nmt">${id==='kb'?TOUCHDEV?'':TX_UI.hzKb:TX_UI.hzGp}</div>`:`<div class="nm"${n>6&&p.name.length>8?' style="font-size:.8em;line-height:1.55"':''}>${esc(p.name)}</div></div>`}<div class="fg"><span ${an}><canvas class="pv" width="288" height="368" data-id="${id}" style="animation-delay:-${(now+i*330)%2200|0}ms"></canvas></span></div>`
    +row(p,L,0,`lzCh('${id}',0,`,TX_UI.aChP,TX_UI.aChN,CHN[p.ch])
    +row(p,L,1,`lzCh('${id}',1,`,TX_UI.aHatP,TX_UI.aHatN,p.hat>=0?HATN[p.hat]:TX_UI.noHat)
    +(tmAn()?row(p,L,2,`lzCh('${id}',2,`,TX_UI.aTmP,TX_UI.aTmN,`<b class="tf"${p.tm?` style="--t:${TC[p.tm-1]};--tt:${p.tm>2?'#12250f':'#fff'}"`:''}>${p.tm?n>6?TN[p.tm-1].split(' ').pop():TN[p.tm-1]:TX_UI.noTeam}</b>`,1)
     :row(p,L,2,`lzCh('${id}',2,`,TX_UI.aCoP,TX_UI.aCoN,'<i class="sw"></i>'+CN[p.co]))
    +`<button class="rb ${p.rd?'ok':''} ${ed?'ed':''}" onclick="togRd('${id}')">${ed?K.r+TX_UI.rdDone+K.f+TX_UI.rdAbort:p.rd?TX_UI.rdOk:TX_UI.rdAsk+K.r}</button></div>`}).join('')}
 /* Lobby-Zeilen: p.lz = 0 Figur, 1 Hut, 2 Farbe; sobald jemand ein Team hat, ist Zeile 2 das Team. Unter der letzten Zeile liegt die Knopfleiste. HRW = Wiederholung durch Halten (stoppt am Rand) */
+/* „Wer bin ich?“: bei jedem Druck hüpft die eigene Figur und ihre Nummer wird kurz groß. Direkt am Element, damit die Lobby dafür nicht neu gebaut wird */
+function werHops(p){const v=document.querySelector('#slots .pv[data-id="'+CSS.escape(p.id)+'"]'),s=v&&v.parentNode;if(!s||performance.now()-(p.aT||0)<(p.aN==='lbN'?750:250))return;p.aN='lbH';p.aT=performance.now();s.className='';s.style.animationDelay='0ms';void s.offsetWidth;s.className='lbH';const n=s.closest('.sl').querySelector('.nr');if(n&&n.animate)n.animate([{transform:'none'},{transform:'scale(1.9)',offset:.35},{transform:'none'}],{duration:420,easing:'ease-out'})}
 let HRW=0;const tmAn=()=>list().some(p=>p.tm);
 function lzCh(id,z,d){const p=P[id];if(!p||lk(p))return;p.lz=z;if(z===2&&tmAn()){if(!p.tm)p.tm=d>0?0:5;else if(p.tm+d<1||p.tm+d>4)p.tm=d>0?0:5;return cycTm(id,d)}beep(cfgG.sfx*.4,0,587);cyc(id,['ch','hat','co'][z],d)}
 function lzGo(p,d){const z=(p.lz|0)+d;if(z<0)return;if(z>2)return HRW?0:lbAuf(p);p.lz=z;beep(cfgG.sfx*.4,0,440);render();push1(p)}
@@ -1031,6 +1035,7 @@ function onMsg(m){if(m&&m.b&&typeof m.id==='string'&&!/^bot/.test(m.id))apKindSe
  else if(GS[st]){if(!zsIn(p,dn))GS[st].input(p,dn)}
  else if(st==='res'&&!T&&Date.now()-resT>800){if(dn(4))rvVote(p,'a');else if(dn(8))rvVote(p,'b')}else if(st==='res'&&T&&Date.now()-resT>2500){if(dn(4))resGo(p)}else if(st==='hs'&&(dn(4)||dn(8)))show('menu');else if(st==='alb'){if(dn(4)||dn(8))show('menu');else if(dn(1)||dn(2)){abP+=dn(1)?-1:1;abI=0;abT=Date.now();beep(cfgG.sfx,0,520);abRender()}else if(dn(32)||dn(64)){abI=(abI+(dn(64)?1:ABL.length-1))%ABL.length;abT=Date.now()+6000;abRender()}}else if(st==='trn'){if(T)tipIn(p,dn)}else if(st==='tfin'&&(dn(4)||dn(8))&&Date.now()-tfT>2000)show('menu');
  {const k=p.ch+'/'+p.hat+'/'+p.co;if(p.lp!==k){p.lp=k;push1(p)}}
+ if(st==='lobby'&&!HRW&&!p.id.startsWith('bot')&&P[p.id]===p&&(p.b&~old&0x7c0ff))werHops(p);
  emoIn(p,m)
 }
 function addBot(){if(!list().some(x=>!x.id.startsWith('bot')))return;const id='bot'+(++nb),used=list().map(x=>x.slot),slot=[0,1,2,3,4,5,6,7].find(i=>!used.includes(i));if(slot===undefined)return;
